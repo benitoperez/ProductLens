@@ -62,9 +62,28 @@ def load_results(choice: str) -> dict[str, dict]:
 
     if choice == RESEARCH:
         res = load_primary("primary")
+        # interim fallback while the n=900 run is pending: latest completed full run at the largest size
+        from src.storage import read_jsonl
+
+        runs = [r for r in read_jsonl(C.RUNS_FILE) if r.get("config") == "full" and not r.get("budget_hit")]
+        for k in ("A", "B", "C"):
+            if k in res:
+                continue
+            mine = [r for r in runs if r["pipeline"] == k]
+            if not mine:
+                continue
+            best = max(mine, key=lambda r: (r["sample_size"], r["timestamp"]))
+            pf, tf = C.PREDICTIONS_DIR / f"{best['run_id']}.csv", C.THEMES_DIR / f"{best['run_id']}.json"
+            if pf.exists():
+                p = pd.read_csv(pf, dtype={"feedback_id": str})
+                t = json.loads(tf.read_text(encoding="utf-8")) if tf.exists() else {"themes": []}
+                res[k] = {"predictions": p[["feedback_id", "sentiment_label", "confidence", "status"]],
+                          "assignments": p[["feedback_id", "theme_id"]].fillna({"theme_id": "unassigned"}),
+                          "themes": t.get("themes", []), "meta": t.get("meta", {}),
+                          "partial": f"interim: full run on {best['sample_size']} reviews"}
         quick = load_primary("primary_quick")
-        for k, v in quick.items():  # fall back to quick-run outputs where no full run exists yet
-            res.setdefault(k, {**v, "partial": True})
+        for k, v in quick.items():  # last resort: quick-run outputs (30 reviews)
+            res.setdefault(k, {**v, "partial": "quick-run results only (30 reviews)"})
         return res
     d = analysis_dir(choice)
     out = {}

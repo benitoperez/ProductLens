@@ -308,7 +308,7 @@ with T_OVERVIEW:
     else:
         r = results[pipe_sel]
         st.markdown(f'<div class="pl-note" style="margin-bottom:8px">Showing results from {pipeline_chip(pipe_sel)} '
-                    'Switch the AI approach in the sidebar.' + (" " + badge("quick-run results only (30 reviews)",
+                    'Switch the AI approach in the sidebar.' + (" " + badge(str(r.get("partial")),
                                                                             "pending") if r.get("partial") else "")
                     + '</div>', unsafe_allow_html=True)
         labelled = d.dropna(subset=["sentiment_label"])
@@ -638,7 +638,9 @@ with T_LAB:
                             f"{ov[best]['accuracy']:.0%}" if best else "—",
                             (f"Matched the human label on {ov[best]['correct']} of {ov[best]['n']} reviews "
                              f"(plausible range {ov[best]['ci_low']:.0%} to {ov[best]['ci_high']:.0%}).")
-                            if best else "Needs human labels.", C.PIPELINE_COLORS.get(best, "#94A3B8")),
+                            if best else (f"Needs human labels ({n_lab}/30)." if n_lab < 30 else
+                                          "Labels done; waiting for the full 900-review runs to finish."),
+                            C.PIPELINE_COLORS.get(best, "#94A3B8")),
                     unsafe_allow_html=True)
         v2.markdown(verdict("Fastest", C.PIPELINE_SHORT[fastest["pipeline"]] if fastest is not None else "Pending",
                             f"{fastest['median_throughput']:.1f} reviews/s" if fastest is not None else "—",
