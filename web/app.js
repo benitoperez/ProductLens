@@ -79,6 +79,19 @@ function renderFindings() {
     : card("Cheapest <span class=\"qs\">(per 1,000 reviews)</span>", null, PENDING, "Needs cost data.");
   $("verdicts").innerHTML = v1 + v2 + v3;
 
+  // key takeaway (first person, numbers pulled from the results)
+  const h4 = D.h4 || {}, ha = h4.accuracy || {};
+  const byK = Object.fromEntries(big.map(r => [r.pipeline, r]));
+  const x = (a, b) => byK[a] && byK[b] ? Math.round(byK[a].median_throughput / byK[b].median_throughput) : null;
+  let k = `<div class="tt">Key takeaway</div><p class="takeaway-p">`;
+  if (ov.C && isNum(ha.C) && byK.A && byK.C) {
+    k += `Frontier LLMs are the best at nuance. On the ${h4.n} trickiest reviews (mixed feelings, sarcasm, or a star rating that did not match the words), Claude got ${pct(ha.C)} right, while the specialized model got ${pct(ha.A)} and the local LLM got ${pct(ha.B)}.
+      But accuracy is not the only thing that matters: price and speed matter too. I expected the local LLM to be fast because it runs on my own laptop, but it was the slowest by far.
+      The surprise was the specialized ML model. It was about ${x("A", "C")}x faster than Claude, even though I picked a relatively fast frontier model, and it cost almost nothing to run.
+      Seeing the sentiment results side by side, in the numbers and in the actual reviews, showed me how to balance the two: let the specialized model handle the volume, and use the frontier LLM's judgment only where it changes the answer.`;
+  } else k += PENDING;
+  $("takeaway").innerHTML = k + `</p>`;
+
   let t = `<div class="tt">Major tradeoff</div>`;
   if (accK.length > 1 && fast.length > 1) {
     const hi = accK[0], lo = accK[accK.length - 1];

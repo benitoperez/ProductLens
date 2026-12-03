@@ -188,6 +188,7 @@ def main() -> None:
         "reliability": res.get("reliability"), "consistency": res.get("consistency"),
         "costs": res.get("costs"), "effects": res.get("effects"), "hypotheses": res.get("hypotheses"),
         "hybrid": res.get("hybrid"),
+        "h4": {k: (res.get("h4_subset") or {}).get(k) for k in ("n", "accuracy")},
         "theme_descriptives": res.get("theme_descriptives"), "theme_agreement": res.get("theme_agreement"),
         "hosted_spend_total_usd": res.get("hosted_spend_total_usd"),
         "uncompleted": res.get("uncompleted", []), "hardware": res.get("hardware"), "models": res.get("models"),

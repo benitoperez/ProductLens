@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T21:51:08+00:00",
+ "generated_at": "2026-12-03T22:02:26+00:00",
  "basis": {
   "A": {
    "analysis": "primary run (trial 1, largest sample)",
@@ -1357,6 +1357,14 @@
     "usd_per_1k": 0.0001,
     "reviews_per_s": 103.306
    }
+  }
+ },
+ "h4": {
+  "n": 9,
+  "accuracy": {
+   "A": 0.444,
+   "B": 0.222,
+   "C": 1.0
   }
  },
  "theme_descriptives": {

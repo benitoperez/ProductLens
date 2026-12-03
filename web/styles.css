@@ -255,12 +255,14 @@ table.sig td{vertical-align:middle}
 
 /* #1 topic: bigger score and a faint electric line tracing the card edge */
 @property --sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
-.opp.first{position:relative;isolation:isolate}
+.opp.first,.ring{position:relative;isolation:isolate}
 .opp.first .sc{font-size:26px;font-weight:700;color:#fff}
-.opp.first::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;
+.opp.first::before,.ring::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;
   background:conic-gradient(from var(--sweep),transparent 0deg,rgba(90,180,255,0) 200deg,rgba(90,180,255,.55) 290deg,rgba(150,215,255,.95) 335deg,#E6F5FF 352deg,transparent 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
   filter:drop-shadow(0 0 5px rgba(110,195,255,.75));animation:pl-sweep 5s linear infinite;opacity:.9}
-.opp.first::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 1px rgba(120,200,255,.18),0 0 18px rgba(80,170,255,.08)}
+.opp.first::after,.ring::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 1px rgba(120,200,255,.18),0 0 18px rgba(80,170,255,.08)}
 @keyframes pl-sweep{to{--sweep:360deg}}
-@media (prefers-reduced-motion:reduce){.opp.first::before{animation:none;background:linear-gradient(rgba(120,200,255,.5),rgba(120,200,255,.5))}}
+@media (prefers-reduced-motion:reduce){.opp.first::before,.ring::before{animation:none;background:linear-gradient(rgba(120,200,255,.5),rgba(120,200,255,.5))}}
+
+.takeaway-p{margin:0}
