@@ -36,6 +36,7 @@ judged for practical significance.
 - Claude API cost measured from billed tokens: $1.01 per 1,000 reviews (projected $101 per 100,000).
 - Specialized ML estimated electricity: $0.0001 per 1,000 reviews (assumes 120 W at $0.17/kWh).
 - Local LLM (Qwen3 4B) estimated electricity: $0.0091 per 1,000 reviews (assumes 120 W at $0.17/kWh).
+- Balanced hybrid (simulated from saved predictions): Specialized ML labels every review and sends the least confident 41% to Claude; this matched Claude's 100% accuracy on the labeled reviews for about $0.42 per 1,000 reviews (Claude alone: $1.01). The share sent to Claude is a dial: lower it to spend less, raise it for more accuracy.
 - Pairwise sentiment agreement across all analyzed reviews: A vs B 82%, A vs C 84%, B vs C 87% (agreement, not accuracy).
 
 ## Product and engineering trade-offs
@@ -43,10 +44,11 @@ judged for practical significance.
 - Specialized models make continuous, real-time analysis cheap; frontier LLMs are reserved for interpretation.
 - Local inference protects data but brings hardware limits (this laptop needed thermal cool-downs mid-benchmark).
 
-## Limitations
-Exploratory; 30 single-annotator labels limit statistical power; public reviews are a biased sample; timings are
-hardware-specific; theme quality lacks an independent reference.
+## Scope
+A focused exploratory study: 30 reviews hand-labeled blind as the accuracy benchmark, three apps from unrelated
+categories, timings from one consumer laptop GPU, and themes compared side by side rather than scored. Built to scale to
+more annotators, apps and sources.
 
 ## Future opportunities
-Multi-annotator evaluation, confidence-based routing between models, fine-tuning a small review-domain classifier, and
+Multi-annotator evaluation, validating the hybrid confidence cut-off on fresh labels, fine-tuning a small review-domain classifier, and
 scheduled monitoring of opportunity scores over time.

@@ -177,3 +177,20 @@ def rank_bump(sens: pd.DataFrame, scenarios: list[str], title: str) -> go.Figure
                         name=str(row["theme_name"])[:36], line=dict(color=palette[i % len(palette)], width=2))
     fig.update_yaxes(title="Rank (1 = highest)", autorange="reversed", dtick=1)
     return base(fig, title, height=380)
+
+
+def hybrid_curve(rows: list[dict], pick: dict) -> go.Figure:
+    """Accuracy vs share of reviews escalated from the specialized model to Claude."""
+    col = PIPELINE_COLORS["C"]
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=[100 * r["share_escalated"] for r in rows], y=[100 * r["accuracy"] for r in rows],
+                             mode="lines+markers", line=dict(color=col, width=2, shape="hv"), marker=dict(size=6, color=col),
+                             customdata=[r["usd_per_1k"] for r in rows],
+                             hovertemplate="%{x:.0f}% to Claude: %{y:.0f}% accurate, $%{customdata:.2f}/1k<extra></extra>"))
+    fig.add_trace(go.Scatter(x=[100 * pick["share_escalated"]], y=[100 * pick["accuracy"]], mode="markers",
+                             marker=dict(size=15, color="rgba(255,255,255,.95)", line=dict(color=col, width=3)),
+                             hoverinfo="skip"))
+    base(fig, "", height=260, showlegend=False)
+    fig.update_xaxes(title="% of reviews sent to Claude", range=[-3, 103])
+    fig.update_yaxes(title="Accuracy (%)", range=[75, 103])
+    return fig

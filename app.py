@@ -38,8 +38,44 @@ def api_key() -> str | None:
     return SS.api_key or os.getenv("ANTHROPIC_API_KEY") or None
 
 
-def show(fig):
-    st.plotly_chart(fig, width="stretch", config={"displaylogo": False})
+def show(fig, key: str | None = None):
+    st.plotly_chart(fig, width="stretch", config={"displaylogo": False}, key=key)
+
+
+def hybrid_panel(res: dict, key: str) -> None:
+    """Fast model on every review, Claude only for the ones it is unsure about (simulated from saved predictions)."""
+    hy = res.get("hybrid") or {}
+    cur = (hy.get("curves") or {}).get("C")
+    if not cur:
+        return
+    bal, full = hy["balanced_example"], cur[-1]
+    section("Mix them: fast model first, Claude only when it is unsure",
+            "The specialized model labels every review and scores how sure it is. Reviews below a confidence cut-off "
+            "go to Claude. You choose the cut-off, so you control how much you spend.")
+    labels = [f"{r['share_escalated']:.0%}" for r in cur]
+    pick_lab = st.select_slider("Share of reviews sent to Claude", options=labels,
+                                value=labels[cur.index(next(r for r in cur if r["threshold"] == bal["threshold"]))],
+                                key=f"hybrid_{key}")
+    r = cur[labels.index(pick_lab)]
+    money = lambda v: f"${v:.4f}" if v < 0.01 else f"${v:.2f}"
+    a, b = st.columns([1, 1.25])
+    with a:
+        kpi_row([("Sent to Claude", f"{r['share_escalated']:.0%}", "least confident reviews", C.PIPELINE_COLORS["C"]),
+                 ("Accuracy", f"{r['accuracy']:.0%}", f"{r['correct']} of {r['n']} labeled", "#34D399"),
+                 ("Per 1,000 reviews", money(r["usd_per_1k"]), f"Claude alone {money(full['usd_per_1k'])}", "#FBBF24")])
+        st.markdown('<div class="pl-note">' + (
+            "<b>Balanced setting.</b> " if r["threshold"] == bal["threshold"] else "") + (
+            "Fast model only: cheapest and fastest, least accurate." if r["share_escalated"] == 0 else
+            "Claude on everything: most accurate, highest cost." if r["share_escalated"] == 1 else
+            f"Reviews the fast model is less than {r['threshold']:.0%} sure about go to Claude.") + "</div>",
+            unsafe_allow_html=True)
+    with b:
+        show(ch.hybrid_curve(cur, r), key=f"hybrid_chart_{key}")
+    st.caption(f"One balanced setting: sending the least confident ~{bal['share_escalated']:.0%} of reviews to Claude "
+               f"matched Claude's {bal['accuracy']:.0%} accuracy on the labeled reviews for about "
+               f"{money(bal['usd_per_1k'])} per 1,000 reviews (Claude alone {money(full['usd_per_1k'])}). Simulated from "
+               "saved predictions with no extra model calls; the cut-off was tuned on the same 30 reviews, so confirm "
+               "it on more labels. Sending unsure reviews to the local LLM instead did not raise accuracy.")
 
 
 def table(df, **kw):
@@ -339,6 +375,10 @@ with T_OVERVIEW:
                      f'<div style="font-size:1.05rem;font-weight:600;color:#F8FAFC;margin:2px 0 6px">'
                      f'{esc(top1["theme_name"])}</div><div class="pl-note">{int(top1["n_reviews"])} reviews · '
                      f'{pct(top1["negativity"])} negative · score {top1["score"]:.0f}/100</div>')
+
+        if kind == "real":
+            hybrid_panel(D.cached_results(D.files_signature(), SS.watts, SS.usd_kwh, json.dumps(C.DEFAULT_WEIGHTS)),
+                         "overview")
 
         section("How customers feel", "Share of positive, neutral and negative reviews.")
         o1, o2 = st.columns([1, 1.6])
@@ -663,6 +703,7 @@ with T_LAB:
                            "are different, so the real question is whether the accuracy gap is worth the extra time "
                            "and cost for your use case.")
                         + f' Frontier API cost was ${per1k["C"]:.2f} per 1,000 reviews.</div>', unsafe_allow_html=True)
+        hybrid_panel(res, "lab")
         st.write("")
         if n_lab < 30:
             st.markdown(badge(f"ACCURACY PENDING: {n_lab} of 30 human labels", "pending") +
@@ -813,8 +854,9 @@ with T_LAB:
         section("What we expected vs what we found", "Five hypotheses written before the experiment, each "
                 "classified from the measurements.")
         for h, v in res.get("hypotheses", {}).items():
-            kind_b = {"Supported": "real", "Not supported": "syn", "Inconclusive": "proj"}.get(v["status"].split(" (")[0],
-                                                                                              "pending")
+            stt = v["status"]
+            kind_b = ("syn" if stt.startswith("Not supported") else "real" if stt.startswith("Supported") else
+                      "proj" if stt.startswith("Inconclusive") else "pending")
             st.markdown(f'{badge(h + " · " + v["status"], kind_b)} <span class="pl-note">{esc(v["basis"])}</span>',
                         unsafe_allow_html=True)
 

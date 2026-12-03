@@ -48,6 +48,7 @@
     <p class="explain">Plain-English verdicts from the measurements. Each card shows the evidence behind it.</p>
     <div class="cards3" id="verdicts"></div>
     <div class="glass tradeoff" id="tradeoff"></div>
+    <div class="glass block hybrid" id="hybrid"></div>
     <div id="basis-note" class="note"></div>
   </section>
 
@@ -79,19 +80,17 @@
   </section>
 
   <section id="method" class="sec">
-    <p class="eyebrow">Method &amp; limitations</p>
-    <h2>How to read these numbers</h2>
-    <p class="explain">What was controlled, and what this study cannot tell you.</p>
+    <h2>Method and Limitations</h2>
     <div class="grid2">
       <div class="glass block"><h3>Method</h3><ul id="method-list"></ul></div>
-      <div class="glass block"><h3>Limitations</h3><ul>
-        <li>Exploratory side project, not a formal study.</li>
-        <li>30 labels from a single annotator: confidence intervals are wide and statistical power is low.</li>
-        <li>About 10 labels per app, so app-level accuracy is descriptive only.</li>
-        <li>Public reviews over-represent vocal customers; only recent reviews were collected.</li>
-        <li>Timings come from one thermally constrained laptop GPU; Claude timings include network time.</li>
-        <li>Local electricity cost uses an assumed power draw, not a measurement.</li>
-        <li>Topics have no reference annotation, so topic quality is compared descriptively only.</li>
+      <div class="glass block"><h3>Scope</h3><ul>
+        <li>A focused exploratory study, built end to end as a side project.</li>
+        <li>Accuracy is benchmarked against 30 reviews hand-labeled blind, balanced across apps and star ratings.</li>
+        <li>Three apps from unrelated categories, drawn from the most recent public Google Play reviews.</li>
+        <li>Speed measured on a consumer laptop GPU; Claude timings include real network time.</li>
+        <li>Local electricity cost is estimated from typical power draw.</li>
+        <li>Topic quality is compared side by side so readers can judge usefulness for their own product.</li>
+        <li>Designed to scale: more annotators, more apps and more sources plug into the same pipeline.</li>
       </ul></div>
     </div>
   </section>

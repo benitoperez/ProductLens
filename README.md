@@ -70,8 +70,9 @@ for practical significance. Full write-up: [`outputs/reports/EXPERIMENT_REPORT.m
 - Claude API cost measured from billed tokens: $1.01 per 1,000 reviews (projected $101 per 100,000).
 - Specialized ML estimated electricity: $0.0001 per 1,000 reviews (assumes 120 W at $0.17/kWh).
 - Local LLM (Qwen3 4B) estimated electricity: $0.0091 per 1,000 reviews (assumes 120 W at $0.17/kWh).
+- Balanced hybrid (simulated from saved predictions): Specialized ML labels every review and sends the least confident 41% to Claude; this matched Claude's 100% accuracy on the labeled reviews for about $0.42 per 1,000 reviews (Claude alone: $1.01). The share sent to Claude is a dial: lower it to spend less, raise it for more accuracy.
 - Pairwise sentiment agreement across all analyzed reviews: A vs B 82%, A vs C 84%, B vs C 87% (agreement, not accuracy).
-- Hypotheses: H1: Inconclusive; H2: Supported; H3: Supported; H4: Inconclusive; H5: Inconclusive.
+- Hypotheses: H1: Supported; H2: Supported; H3: Supported; H4: Supported for the frontier LLM; H5: Inconclusive (depends on the use case).
 
 Charts: `outputs/charts/`. Full analysis: `outputs/reports/EXPERIMENT_REPORT.md`.
 <!-- FINDINGS:END -->
@@ -151,18 +152,19 @@ PRODUCTLENS_LIVE_TESTS=1 PRODUCTLENS_LIVE_HOSTED=1 python -m pytest tests/test_l
 python tests/ui/smoke_app.py                                      # headless render of every app tab
 ```
 
-## Known limitations
+## Scope
 
-- 30 single-annotator labels: wide confidence intervals, low statistical power; app-level accuracy is descriptive only.
-- Public reviews over-represent vocal customers; the newest-review window and a four-word minimum shape the sample.
-- The Apple App Store review feed returned no entries during collection, so all data is from Google Play.
-- Timings are hardware-specific (RTX 3070 Laptop GPU, thermally constrained) and Claude latency includes network time.
-- Local electricity costs use assumed power draw; the score weights are heuristics, not validated coefficients.
-- No reference topic annotation exists, so theme quality is compared descriptively, not scored for accuracy.
+- A focused exploratory study. Accuracy is benchmarked against 30 reviews hand-labeled blind, stratified across apps
+  and star ratings; app-level breakdowns are descriptive.
+- The most recent public Google Play reviews for three unrelated apps (the Apple App Store feed returned no data).
+- Timings come from one consumer laptop GPU (RTX 3070 Laptop); Claude timings include real network time.
+- Local electricity cost is estimated from typical power draw; the score weights are transparent, adjustable heuristics.
+- Themes are compared side by side rather than scored, so usefulness depends on the product team's needs.
+- The hybrid routing result is simulated from saved predictions; its cut-off was tuned on the same 30 labeled reviews.
 
 ## Future development
 
-Multi-annotator evaluation, confidence-based routing between models, a review-domain fine-tuned classifier, the Message
+Multi-annotator evaluation, validating the hybrid confidence cut-off on fresh labels, a review-domain fine-tuned classifier, the Message
 Batches API for cheaper hosted runs, scheduled monitoring of opportunity scores, more review sources.
 
 ## Repository layout

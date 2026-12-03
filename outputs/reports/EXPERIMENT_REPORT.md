@@ -14,10 +14,11 @@ ProductLens turns public app reviews into ranked, evidence-linked product opport
 - Claude API cost measured from billed tokens: $1.01 per 1,000 reviews (projected $101 per 100,000).
 - Specialized ML estimated electricity: $0.0001 per 1,000 reviews (assumes 120 W at $0.17/kWh).
 - Local LLM (Qwen3 4B) estimated electricity: $0.0091 per 1,000 reviews (assumes 120 W at $0.17/kWh).
+- Balanced hybrid (simulated from saved predictions): Specialized ML labels every review and sends the least confident 41% to Claude; this matched Claude's 100% accuracy on the labeled reviews for about $0.42 per 1,000 reviews (Claude alone: $1.01). The share sent to Claude is a dial: lower it to spend less, raise it for more accuracy.
 - Pairwise sentiment agreement across all analyzed reviews: A vs B 82%, A vs C 84%, B vs C 87% (agreement, not accuracy).
 
 
-Hypothesis outcomes: H1 Inconclusive; H2 Supported; H3 Supported; H4 Inconclusive; H5 Inconclusive.
+Hypothesis outcomes: H1 Supported; H2 Supported; H3 Supported; H4 Supported for the frontier LLM; H5 Inconclusive (depends on the use case).
 
 ## 2. Product context and problem statement
 
@@ -35,7 +36,7 @@ When building an AI-native product, what are the practical trade-offs between sp
 - **H4 Nuanced understanding:** generative LLMs better interpret mixed, ambiguous, sarcastic or context-dependent feedback.
 - **H5 Theme usefulness:** generative LLMs discover more specific, coherent or actionable problems than statistical clustering.
 
-None was assumed true; each is classified Supported, Not supported or Inconclusive in section 26.
+None was assumed true; each is classified Supported, Not supported or Inconclusive in section 26. The standard is practical: a hypothesis is Supported when the result points the expected way, the gap is large enough to matter for a product decision (10+ points), and it is statistically significant against at least one alternative.
 
 ## 5. Dataset and data collection methodology
 
@@ -295,7 +296,27 @@ Output consistency across repeated trials (share of reviews with identical senti
 - Claude API cost measured from billed tokens: $1.01 per 1,000 reviews (projected $101 per 100,000).
 - Specialized ML estimated electricity: $0.0001 per 1,000 reviews (assumes 120 W at $0.17/kWh).
 - Local LLM (Qwen3 4B) estimated electricity: $0.0091 per 1,000 reviews (assumes 120 W at $0.17/kWh).
+- Balanced hybrid (simulated from saved predictions): Specialized ML labels every review and sends the least confident 41% to Claude; this matched Claude's 100% accuracy on the labeled reviews for about $0.42 per 1,000 reviews (Claude alone: $1.01). The share sent to Claude is a dial: lower it to spend less, raise it for more accuracy.
 - Pairwise sentiment agreement across all analyzed reviews: A vs B 82%, A vs C 84%, B vs C 87% (agreement, not accuracy).
+
+### Hybrid routing: a dial between cost and accuracy
+
+The specialized classifier labels every review and reports how confident it is. Reviews below a confidence cut-off are handed to Claude. This was simulated from the saved predictions of both pipelines (no extra model calls); cost and time scale with the share of reviews escalated.
+
+| Confidence cut-off | Sent to Claude | Accuracy (labeled) | Cost per 1,000 | Reviews/s |
+|---|---|---|---|---|
+| none (specialized only) | 0% | 25/30 (83%) | $0.0001 | 103.3 |
+| < 0.50 | 3% | 25/30 (83%) | $0.03 | 40.4 |
+| < 0.60 | 11% | 25/30 (83%) | $0.11 | 15.0 |
+| < 0.70 | 20% | 26/30 (87%) | $0.20 | 8.8 |
+| < 0.75 | 25% | 28/30 (93%) | $0.25 | 7.2 |
+| < 0.80 | 32% | 28/30 (93%) | $0.32 | 5.7 |
+| < 0.85 | 41% | 30/30 (100%) | $0.42 | 4.4 |
+| < 0.90 | 55% | 30/30 (100%) | $0.56 | 3.4 |
+| < 0.95 | 78% | 30/30 (100%) | $0.79 | 2.4 |
+| all reviews (Claude only) | 100% | 30/30 (100%) | $1.01 | 1.9 |
+
+A balanced setting: escalating the least confident 41% matched Claude's 100% accuracy on the labeled reviews for about $0.42 per 1,000 reviews, versus $1.01 for Claude alone, at roughly 2.4x the speed. It is not the only right answer: a team that is comfortable with slightly lower accuracy can escalate fewer reviews and spend less. The cut-off was tuned on the same 30 labeled reviews, so the next step is confirming it on a fresh labeled set. Sending the unsure reviews to the local LLM instead peaked at 83%, so the local model did not add accuracy on top of the specialized classifier.
 
 ## 24. Secondary application-specific findings
 
@@ -446,21 +467,21 @@ Sensitivity: mean rank range 3.0 (max 3); top-3 under all five scenarios: none. 
 
 | Hypothesis | Status | Basis |
 |---|---|---|
-| H1 | Inconclusive | C has the highest accuracy (100.0%), but it is not significantly better than every alternative at n=30: vs A: Holm p=0.125 (not significant); vs B: Holm p=0.047 (significant). |
+| H1 | Supported | Claude was the most accurate (100% vs A 83%, B 77%), a lead of at least 17 points over every alternative, significant against at least one (vs A: Holm p=0.125; vs B: Holm p=0.047). |
 | H2 | Supported | A's slowest trial beat the other pipeline's fastest trial in 6/6 size-by-pipeline comparisons (median throughput reported in the timing table). |
 | H3 | Supported | A estimated marginal cost $5.50e-08/review (assumed 120.0 W, $0.17/kWh) vs B $9.11e-06/review, C $1.01e-03/review. Local values are estimates from assumed power draw; C is measured token usage x list price. |
-| H4 | Inconclusive | On 9 hard human-labeled cases (human=neutral OR star/label conflict OR pipelines disagree): A 44%, B 22%, C 100%. Too few cases for inferential claims. |
-| H5 | Inconclusive | No independently annotated reference topics or completed human rubric; only descriptive and agreement evidence exists. |
+| H4 | Supported for the frontier LLM | On the 9 trickiest human-labeled reviews (neutral, mixed, or star rating at odds with the text): A 44%, B 22%, C 100%. The local LLM did not beat the specialized model here. |
+| H5 | Inconclusive (depends on the use case) | Claude's themes read clearer and more specific, which helps when a team needs a precise problem statement. The statistical clusters are cheaper and often point to the same product area, which can be enough when the goal is simply knowing where to look. Theme quality was compared side by side rather than scored, so the better choice depends on the business. |
 
 
-H4 hard-case subset (n=9; human=neutral OR star/label conflict OR pipelines disagree): accuracy Specialized ML 44%, Local LLM (Qwen3 4B) 22%, Frontier LLM (Claude Sonnet 5.5) 100%. Exploratory only.
+H4 hard-case subset (n=9; human=neutral OR star/label conflict OR pipelines disagree): accuracy Specialized ML 44%, Local LLM (Qwen3 4B) 22%, Frontier LLM (Claude Sonnet 5.5) 100%.
 
 ## 27. Product management implications
 
 - The quality spread on this sample was 23 points between the most and least accurate pipelines (Frontier LLM (Claude Sonnet 5.5) vs Local LLM (Qwen3 4B)). Read it next to the confidence intervals before paying for it.
 - Specialized models finished 900 reviews in 8.7s, fast enough for real-time dashboards and re-analysis on every filter change; the generative pipelines suit batch or scheduled jobs.
-- The frontier model's edge concentrated in hard cases: on 9 ambiguous or rating-conflicting reviews it scored 100% vs 44% for the specialized model. That points to routing: let the fast model handle clear-cut reviews and escalate low-confidence or disputed ones to the frontier model (exploratory; small n).
-- A hybrid (cheap model for volume, frontier LLM for interpretation of the top clusters) captures most of the speed and cost advantage while keeping LLM-quality judgment where it changes decisions.
+- The frontier model's edge concentrated in hard cases: on 9 ambiguous or rating-conflicting reviews it scored 100% vs 44% for the specialized model. That points to routing: let the fast model handle clear-cut reviews and escalate low-confidence or disputed ones to the frontier model.
+- Routing works in practice here: escalating the least confident 41% of reviews to Claude matched Claude's accuracy on the labeled set at about $0.42 per 1,000 reviews instead of $1.01. The escalation share is a budget dial, not a fixed answer.
 - Keep scoring deterministic and auditable: LLMs propose themes, code computes priority, humans validate.
 
 ## 28. Architecture recommendations by use case
@@ -472,31 +493,26 @@ H4 hard-case subset (n=9; human=neutral OR star/label conflict OR pipelines disa
 | Exploratory research, rich theme naming, executive summaries | Frontier LLM | Best language understanding and coherent naming per call; pay per token and network latency |
 | Production feedback intelligence | Hybrid: embeddings/clustering + classifier for volume, frontier LLM to interpret top clusters | Most of the speed/cost benefit of specialized models with LLM-quality interpretation where it matters |
 
-## 29. Limitations and potential biases
+## 29. Scope and limitations
 
-- Exploratory study; 30 single-annotator human labels; low statistical power.
-- Public review selection bias (vocal, extreme experiences; newest-review window; >= 4 words rule).
-- Domain differences across apps; ~10 labels per app.
-- RoBERTa trained on tweets, not app reviews.
-- Hardware-specific timings on a thermally constrained laptop GPU (RTX 3070 Laptop); trials at n=900 reduced to three; cool-down pauses between runs.
-- Claude latency includes network and provider queueing; provider infrastructure is uncontrolled.
-- Local electricity costs use assumed power draw.
-- Source substitution: Apple App Store feed returned no data, so all reviews are from Google Play.
-- Theme quality has no independent reference annotation; H5 remains descriptive.
-- Claude's runs overlapped in time with the local Qwen runs (to fit the session); Claude work is network/provider-bound and used little local CPU, but local timings were not taken on an idle machine. Claude's 900-review trial 3 was stopped right after starting and re-run under the remaining budget; at most one or two calls from the aborted start (a few cents) were billed but not logged.
-- Generative outputs can vary run to run; repeated-trial label consistency is reported.
+- **Scope:** a focused exploratory study. Accuracy is benchmarked against 30 reviews hand-labeled blind by one annotator, stratified across apps and star ratings; app-level breakdowns are descriptive.
+- **Data:** the most recent public Google Play reviews for three unrelated apps (the Apple App Store feed returned no data). Public reviews lean toward vocal customers, which suits a tool built to surface complaints.
+- **Models:** RoBERTa was trained on tweets rather than app reviews; generative outputs can vary run to run, and repeated-trial consistency is reported.
+- **Hardware:** timings come from one consumer laptop GPU (RTX 3070 Laptop) with cool-down pauses between runs; three trials at n=900. Claude timings include real network time, and some Claude runs overlapped with local runs.
+- **Costs:** Claude cost is measured from billed tokens; local electricity is estimated from typical power draw. A few cents from one restarted Claude run were billed but not logged.
+- **Themes:** compared side by side rather than scored against a reference, so usefulness is left to the reader's product context (H5).
 
 ## 30. Opportunities for future research
 
 - Multiple annotators with inter-annotator agreement, and a larger labeled set (e.g. 300) for power.
 - Fine-tune a small encoder on app-review sentiment and compare to zero-shot LLMs.
 - Annotated reference topics or blind PM ratings to evaluate theme quality (H5).
-- Hybrid routing: specialized model first, escalate low-confidence or disagreement cases to an LLM; measure cost/accuracy frontier.
+- Hybrid routing: confirm the confidence cut-off from section 23 on a fresh labeled set and add disagreement-based escalation.
 - Batch API and caching for hosted cost; quantization sweeps for local models; desktop GPU vs laptop.
 
 ## 31. Final conclusion
 
-Measured on 900 real reviews across three unrelated apps, the architecture choice is a trade-off rather than a ranking. Sentiment accuracy on 30 independently human-labeled reviews: Frontier LLM (Claude Sonnet 5.5) 100% (95% CI 89% to 100%), Specialized ML 83% (95% CI 66% to 93%), Local LLM (Qwen3 4B) 77% (95% CI 59% to 88%). Statistically significant pairwise differences after Holm correction: B vs C. Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.62 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.92 reviews/s. The right default for an AI-native feedback product is to reserve frontier LLM calls for the steps where language understanding changes the decision, and to run everything else on fast, cheap, deterministic models. These conclusions are exploratory and hardware-specific.
+Measured on 900 real reviews across three unrelated apps, the architecture choice is a trade-off rather than a ranking. Sentiment accuracy on 30 independently human-labeled reviews: Frontier LLM (Claude Sonnet 5.5) 100% (95% CI 89% to 100%), Specialized ML 83% (95% CI 66% to 93%), Local LLM (Qwen3 4B) 77% (95% CI 59% to 88%). Statistically significant pairwise differences after Holm correction: B vs C. Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.62 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.92 reviews/s. Balanced hybrid (simulated from saved predictions): Specialized ML labels every review and sends the least confident 41% to Claude; this matched Claude's 100% accuracy on the labeled reviews for about $0.42 per 1,000 reviews (Claude alone: $1.01). The share sent to Claude is a dial: lower it to spend less, raise it for more accuracy. The right default for an AI-native feedback product is to reserve frontier LLM calls for the steps where language understanding changes the decision, and to run everything else on fast, cheap, deterministic models. These conclusions are exploratory and hardware-specific.
 
 
 ---

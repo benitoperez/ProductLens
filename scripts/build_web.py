@@ -125,6 +125,8 @@ def human_eval_fallback(res: dict, df: pd.DataFrame) -> None:
         res["human_eval"] = human_reference_evaluation(human, preds, df)
         res["hypotheses"] = AN.evaluate_hypotheses({**res, "h4_subset": AN._h4_subset(human, preds, df)})
         res["effects"] = AN._effects(res)
+        if "A" in preds:
+            res["hybrid"] = AN.hybrid_routing(preds, human, res.get("costs", {}), res.get("timing", []))
 
 
 def main() -> None:
@@ -185,6 +187,7 @@ def main() -> None:
         "timing": res.get("timing"), "stages": res.get("stages"), "resources": res.get("resources"),
         "reliability": res.get("reliability"), "consistency": res.get("consistency"),
         "costs": res.get("costs"), "effects": res.get("effects"), "hypotheses": res.get("hypotheses"),
+        "hybrid": res.get("hybrid"),
         "theme_descriptives": res.get("theme_descriptives"), "theme_agreement": res.get("theme_agreement"),
         "hosted_spend_total_usd": res.get("hosted_spend_total_usd"),
         "uncompleted": res.get("uncompleted", []), "hardware": res.get("hardware"), "models": res.get("models"),

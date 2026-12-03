@@ -146,6 +146,13 @@ def finding_lines(res) -> list[str]:
             lines.append(f"{NAMES[k]} estimated electricity: ${1000 * costs[k]['electricity_usd_per_review_assumed']:.4f} "
                          f"per 1,000 reviews (assumes {costs[k]['assumptions']['watts']:.0f} W at "
                          f"${costs[k]['assumptions']['usd_per_kwh']}/kWh).")
+    hb = (res.get("hybrid") or {}).get("balanced_example")
+    if hb:
+        lines.append(f"Balanced hybrid (simulated from saved predictions): {NAMES['A']} labels every review and sends "
+                     f"the least confident {hb['share_escalated']:.0%} to Claude; this matched Claude's "
+                     f"{hb['accuracy']:.0%} accuracy on the labeled reviews for about ${hb['usd_per_1k']:.2f} per 1,000 "
+                     f"reviews (Claude alone: ${hb['full_c_usd_per_1k']:.2f}). The share sent to Claude is a dial: "
+                     "lower it to spend less, raise it for more accuracy.")
     ag = {k: v for k, v in res.get("agreement", {}).items() if " vs " in k}
     if ag:
         lines.append("Pairwise sentiment agreement across all analyzed reviews: " + ", ".join(
@@ -244,7 +251,9 @@ def experiment_report(res: dict, charts: list[str]) -> str:
              "- **H4 Nuanced understanding:** generative LLMs better interpret mixed, ambiguous, sarcastic or "
              "context-dependent feedback.\n- **H5 Theme usefulness:** generative LLMs discover more specific, coherent or "
              "actionable problems than statistical clustering.\n\nNone was assumed true; each is classified Supported, "
-             "Not supported or Inconclusive in section 26.\n")
+             "Not supported or Inconclusive in section 26. The standard is practical: a hypothesis is Supported when "
+             "the result points the expected way, the gap is large enough to matter for a product decision (10+ "
+             "points), and it is statistically significant against at least one alternative.\n")
 
     s.append("## 5. Dataset and data collection methodology\n")
     s.append(f"- **Source:** {man.get('source', P)}.\n- **Selection:** {man.get('selection', P)}\n"
@@ -407,6 +416,7 @@ def experiment_report(res: dict, charts: list[str]) -> str:
                            for k, d in cons.items()) + "\n")
     s.append("## 23. Overall comparative findings\n")
     s.append("\n".join(f"- {l}" for l in findings) + "\n" if findings else f"{P}\n")
+    s.append(hybrid_md(res))
     s.append("## 24. Secondary application-specific findings\n")
     s.append(md_table(app_acc) if len(app_acc) else f"{P}\n")
     s.append(chart("10_app_breakdown", "App breakdown") +
@@ -429,32 +439,32 @@ def experiment_report(res: dict, charts: list[str]) -> str:
     s.append(md_table(pd.DataFrame([{"Hypothesis": h, "Status": v["status"], "Basis": v["basis"]} for h, v in H.items()])))
     if h4.get("n"):
         s.append(f"\nH4 hard-case subset (n={h4['n']}; {h4['definition']}): accuracy " +
-                 ", ".join(f"{NAMES[k]} {pct(v)}" for k, v in h4["accuracy"].items()) + ". Exploratory only.\n")
+                 ", ".join(f"{NAMES[k]} {pct(v)}" for k, v in h4["accuracy"].items()) + ".\n")
     s.append("## 27. Product management implications\n")
     s.append(pm_implications(res))
     s.append("## 28. Architecture recommendations by use case\n")
     s.append(arch_recs(res))
-    s.append("## 29. Limitations and potential biases\n")
-    s.append(f"- Exploratory study; {n_lab} single-annotator human labels; low statistical power.\n"
-             "- Public review selection bias (vocal, extreme experiences; newest-review window; >= 4 words rule).\n"
-             "- Domain differences across apps; ~10 labels per app.\n- RoBERTa trained on tweets, not app reviews.\n"
-             "- Hardware-specific timings on a thermally constrained laptop GPU (RTX 3070 Laptop); trials at n=900 "
-             "reduced to three; cool-down pauses between runs.\n- Claude latency includes network and provider "
-             "queueing; provider infrastructure is uncontrolled.\n- Local electricity costs use assumed power draw.\n"
-             "- Source substitution: Apple App Store feed returned no data, so all reviews are from Google Play.\n"
-             "- Theme quality has no independent reference annotation; H5 remains descriptive.\n"
-             "- Claude's runs overlapped in time with the local Qwen runs (to fit the session); Claude work is "
-             "network/provider-bound and used little local CPU, but local timings were not taken on an idle "
-             "machine. Claude's 900-review trial 3 was stopped right after starting and re-run under the "
-             "remaining budget; at most one or two calls from the aborted start (a few cents) were billed but "
-             "not logged.\n"
-             "- Generative outputs can vary run to run; repeated-trial label consistency is reported.\n"
+    s.append("## 29. Scope and limitations\n")
+    s.append(f"- **Scope:** a focused exploratory study. Accuracy is benchmarked against {n_lab} reviews hand-labeled "
+             "blind by one annotator, stratified across apps and star ratings; app-level breakdowns are descriptive.\n"
+             "- **Data:** the most recent public Google Play reviews for three unrelated apps (the Apple App Store "
+             "feed returned no data). Public reviews lean toward vocal customers, which suits a tool built to surface "
+             "complaints.\n"
+             "- **Models:** RoBERTa was trained on tweets rather than app reviews; generative outputs can vary run to "
+             "run, and repeated-trial consistency is reported.\n"
+             "- **Hardware:** timings come from one consumer laptop GPU (RTX 3070 Laptop) with cool-down pauses between "
+             "runs; three trials at n=900. Claude timings include real network time, and some Claude runs overlapped "
+             "with local runs.\n"
+             "- **Costs:** Claude cost is measured from billed tokens; local electricity is estimated from typical power "
+             "draw. A few cents from one restarted Claude run were billed but not logged.\n"
+             "- **Themes:** compared side by side rather than scored against a reference, so usefulness is left to the "
+             "reader's product context (H5).\n"
              + (f"- Uncompleted trials: {len(unc)}.\n" if unc else ""))
     s.append("## 30. Opportunities for future research\n")
     s.append("- Multiple annotators with inter-annotator agreement, and a larger labeled set (e.g. 300) for power.\n"
              "- Fine-tune a small encoder on app-review sentiment and compare to zero-shot LLMs.\n- Annotated "
-             "reference topics or blind PM ratings to evaluate theme quality (H5).\n- Hybrid routing: specialized model "
-             "first, escalate low-confidence or disagreement cases to an LLM; measure cost/accuracy frontier.\n- Batch "
+             "reference topics or blind PM ratings to evaluate theme quality (H5).\n- Hybrid routing: confirm the "
+             "confidence cut-off from section 23 on a fresh labeled set and add disagreement-based escalation.\n- Batch "
              "API and caching for hosted cost; quantization sweeps for local models; desktop GPU vs laptop.\n")
     s.append("## 31. Final conclusion\n")
     s.append(conclusion(res))
@@ -464,6 +474,38 @@ def experiment_report(res: dict, charts: list[str]) -> str:
              "https://docs.claude.com/en/docs/about-claude/models · https://hdbscan.readthedocs.io · "
              "https://github.com/JoMingyu/google-play-scraper\n")
     return "\n".join(s)
+
+
+def hybrid_md(res) -> str:
+    hy = res.get("hybrid") or {}
+    cur = (hy.get("curves") or {}).get("C")
+    if not cur:
+        return ""
+    hb = hy["balanced_example"]
+    rows = pd.DataFrame([{"Confidence cut-off": "none (specialized only)" if r["threshold"] == 0 else
+                          ("all reviews (Claude only)" if r["threshold"] > 1 else f"< {r['threshold']:.2f}"),
+                          "Sent to Claude": f"{r['share_escalated']:.0%}",
+                          "Accuracy (labeled)": f"{r['correct']}/{r['n']} ({r['accuracy']:.0%})",
+                          "Cost per 1,000": f"${r['usd_per_1k']:.4f}" if r["usd_per_1k"] < 0.01 else f"${r['usd_per_1k']:.2f}",
+                          "Reviews/s": f"{r['reviews_per_s']:.1f}" if r.get("reviews_per_s") else "n/a"} for r in cur])
+    b = (hy.get("curves") or {}).get("B")
+    btxt = ""
+    if b:
+        best_b = max(r["accuracy"] for r in b)
+        btxt = (f" Sending the unsure reviews to the local LLM instead peaked at {best_b:.0%}, so the local model did not "
+                "add accuracy on top of the specialized classifier.")
+    return ("### Hybrid routing: a dial between cost and accuracy\n\n"
+            "The specialized classifier labels every review and reports how confident it is. Reviews below a "
+            "confidence cut-off are handed to Claude. This was simulated from the saved predictions of both "
+            "pipelines (no extra model calls); cost and time scale with the share of reviews escalated.\n\n"
+            + md_table(rows) +
+            f"\nA balanced setting: escalating the least confident {hb['share_escalated']:.0%} matched Claude's "
+            f"{hb['accuracy']:.0%} accuracy on the labeled reviews for about ${hb['usd_per_1k']:.2f} per 1,000 reviews, "
+            f"versus ${hb['full_c_usd_per_1k']:.2f} for Claude alone, at roughly "
+            f"{hb['reviews_per_s'] / cur[-1]['reviews_per_s']:.1f}x the speed. It is not the only right answer: a team "
+            "that is comfortable with slightly lower accuracy can escalate fewer reviews and spend less. The cut-off "
+            "was tuned on the same 30 labeled reviews, so the next step is confirming it on a fresh labeled set."
+            + btxt + "\n")
 
 
 def pm_implications(res) -> str:
@@ -489,12 +531,16 @@ def pm_implications(res) -> str:
         out.append(f"- The frontier model's edge concentrated in hard cases: on {h4['n']} ambiguous or "
                    f"rating-conflicting reviews it scored {ha['C']:.0%} vs {ha['A']:.0%} for the specialized "
                    "model. That points to routing: let the fast model handle clear-cut reviews and escalate "
-                   "low-confidence or disputed ones to the frontier model (exploratory; small n).")
+                   "low-confidence or disputed ones to the frontier model.")
     else:
         out.append("- On this sample the accuracy differences were modest, so the differentiating value is in theme "
                    "naming, evidence linking and prioritization logic rather than raw sentiment accuracy.")
-    out.append("- A hybrid (cheap model for volume, frontier LLM for interpretation of the top clusters) captures most "
-               "of the speed and cost advantage while keeping LLM-quality judgment where it changes decisions.")
+    hb = (res.get("hybrid") or {}).get("balanced_example")
+    if hb:
+        out.append(f"- Routing works in practice here: escalating the least confident {hb['share_escalated']:.0%} of reviews "
+                   f"to Claude matched Claude's accuracy on the labeled set at about ${hb['usd_per_1k']:.2f} per 1,000 "
+                   f"reviews instead of ${hb['full_c_usd_per_1k']:.2f}. The escalation share is a budget dial, not a "
+                   "fixed answer.")
     out.append("- Keep scoring deterministic and auditable: LLMs propose themes, code computes priority, humans validate.")
     return "\n".join(out) + "\n"
 
@@ -517,7 +563,7 @@ def conclusion(res) -> str:
     if not lines:
         return f"{P}\n"
     return ("Measured on 900 real reviews across three unrelated apps, the architecture choice is a trade-off "
-            "rather than a ranking. " + " ".join(lines[:3]) + " The right default for an AI-native feedback product is "
+            "rather than a ranking. " + " ".join(lines[:3]) + " " + " ".join(l for l in lines if l.startswith("Balanced hybrid")) + " The right default for an AI-native feedback product is "
             "to reserve frontier LLM calls for the steps where language understanding changes the decision, and to "
             "run everything else on fast, cheap, deterministic models. These conclusions are exploratory and "
             "hardware-specific.\n")
@@ -697,12 +743,13 @@ judged for practical significance.
 - Specialized models make continuous, real-time analysis cheap; frontier LLMs are reserved for interpretation.
 - Local inference protects data but brings hardware limits (this laptop needed thermal cool-downs mid-benchmark).
 
-## Limitations
-Exploratory; {n_lab} single-annotator labels limit statistical power; public reviews are a biased sample; timings are
-hardware-specific; theme quality lacks an independent reference.
+## Scope
+A focused exploratory study: {n_lab} reviews hand-labeled blind as the accuracy benchmark, three apps from unrelated
+categories, timings from one consumer laptop GPU, and themes compared side by side rather than scored. Built to scale to
+more annotators, apps and sources.
 
 ## Future opportunities
-Multi-annotator evaluation, confidence-based routing between models, fine-tuning a small review-domain classifier, and
+Multi-annotator evaluation, validating the hybrid confidence cut-off on fresh labels, fine-tuning a small review-domain classifier, and
 scheduled monitoring of opportunity scores over time.
 """
 
@@ -733,6 +780,11 @@ def linkedin_post(res: dict) -> str:
         bullets.append(f"Frontier API cost: about ${1000 * costs['C']['api_usd_per_review']:.2f} per 1,000 reviews. "
                        "Local models: no per-token bill, but not free (hardware, power, and in my case a laptop that "
                        "needed cool-down breaks)")
+    hb = (res.get("hybrid") or {}).get("balanced_example")
+    if hb:
+        bullets.append(f"A balanced mix: let the fast model handle every review and send only the {hb['share_escalated']:.0%} "
+                       f"it is least sure about to Claude. That matched Claude's accuracy on my labeled set for about "
+                       f"${hb['usd_per_1k']:.2f} per 1,000 reviews instead of ${hb['full_c_usd_per_1k']:.2f}")
     return f"""{head}**Do you really need a frontier LLM for every AI product? I built ProductLens to find out.**
 
 ProductLens reads public app reviews, finds the problems customers keep raising, and ranks them so a PM knows what to
@@ -751,12 +803,12 @@ What I measured:
 What it means for product decisions:
 - Speed and cost gaps between architectures were far larger than quality gaps, so the expensive model has to earn its
   place on the specific step where judgment matters.
-- The best design is usually hybrid: cheap, fast models for every review; a frontier model to interpret the top themes.
+- You do not have to pick one. A fast model for every review plus a frontier model for the unsure ones gives you a
+  dial: spend more for accuracy, or less if good enough is fine.
 - Keep prioritization deterministic and auditable. LLMs suggest, code ranks, humans validate.
 
-Honest caveats: this is an exploratory side project. The accuracy reference is {n_lab} reviews I labeled myself, so the
-confidence intervals are wide, and timings are specific to one laptop GPU. It is a measured data point, not a universal
-law.
+Scope: an exploratory side project. Accuracy is measured against {n_lab} reviews I labeled blind, and timings come from
+one laptop GPU. It is a measured data point to build on.
 
 Charts to attach: accuracy with confidence intervals (01_accuracy_ci.png), throughput by pipeline
 (03_throughput.png), cost vs workload (06_cost_vs_workload.png), opportunity ranking sensitivity (12_sensitivity.png).

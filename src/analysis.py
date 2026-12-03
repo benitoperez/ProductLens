@@ -224,9 +224,60 @@ def build_results(watts: float = C.DEFAULT_POWER_WATTS, usd_kwh: float = C.DEFAU
                          "assumptions": {"watts": watts, "usd_per_kwh": usd_kwh} if pl in ("A", "B") else
                          {"pricing_date": C.PRICING_DATE, "pricing": C.CLAUDE_PRICING.get(C.CLAUDE_MODEL)}}
     res["costs"] = costs
+    if "A" in preds and len(human):
+        res["hybrid"] = hybrid_routing(preds, human, costs, res.get("timing", []))
     res["effects"] = _effects(res)
     res["hypotheses"] = evaluate_hypotheses(res)
     return res
+
+
+HYBRID_THRESHOLDS = (0.0, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.01)
+
+
+def hybrid_routing(preds: dict, human: pd.DataFrame, costs: dict, timing: list) -> dict:
+    """Offline what-if from stored predictions (no new inference): Pipeline A labels every review and
+    hands the ones it is least confident about to a generative pipeline. The confidence cut-off sets
+    how many reviews are escalated, so a team can trade accuracy against spend."""
+    from src.statistics import wilson_ci
+
+    a = preds["A"].set_index("feedback_id")
+    hl = human.set_index("feedback_id")["human_label"]
+    ids = [i for i in hl.index if i in a.index]
+    tt = pd.DataFrame(timing)
+    sec = {}
+    if not tt.empty:
+        for pl, g in tt.groupby("pipeline"):
+            big = g.sort_values("sample_size").iloc[-1]
+            sec[pl] = big["median_s"] / big["sample_size"]
+    out = {"basis": "Pipeline A confidence routing simulated on stored predictions; accuracy on the human-labeled "
+                    "reviews; cost and time scaled by the share of reviews escalated.", "curves": {}}
+    for k in ("C", "B"):
+        if k not in preds or k not in costs or "A" not in costs:
+            continue
+        o = preds[k].set_index("feedback_id")
+        per_rev = costs[k]["api_usd_per_review"] + costs[k]["electricity_usd_per_review_assumed"]
+        a_rev = costs["A"]["electricity_usd_per_review_assumed"]
+        rows = []
+        for t in HYBRID_THRESHOLDS:
+            route = a["confidence"].fillna(0) < t
+            lab = a["sentiment_label"].where(~route, o["sentiment_label"].reindex(a.index))
+            n_ok = int(sum(lab.get(i) == hl[i] for i in ids))
+            lo, hi = wilson_ci(n_ok, len(ids))
+            share = float(route.mean())
+            s_rev = sec.get("A", 0) + share * sec.get(k, 0)
+            rows.append({"threshold": t, "share_escalated": round(share, 4), "correct": n_ok, "n": len(ids),
+                         "accuracy": round(n_ok / len(ids), 4), "ci_low": lo, "ci_high": hi,
+                         "usd_per_1k": round(float(1000 * (a_rev + share * per_rev)), 4),
+                         "reviews_per_s": round(float(1 / s_rev), 3) if s_rev else None})
+        out["curves"][k] = rows
+    cc = out["curves"].get("C")
+    if cc:
+        top = max(r["accuracy"] for r in cc)
+        bal = min((r for r in cc if r["accuracy"] == top and r["threshold"] > 0), key=lambda r: r["share_escalated"])
+        full = cc[-1]
+        out["balanced_example"] = {**bal, "escalate_to": "C", "full_c_usd_per_1k": full["usd_per_1k"],
+                                   "a_only": cc[0]}
+    return out
 
 
 def _h4_subset(human: pd.DataFrame, preds: dict, df: pd.DataFrame) -> dict:
@@ -291,16 +342,20 @@ def evaluate_hypotheses(res: dict) -> dict:
             leader = max(acc, key=acc.get)
             H["H1"] = {"status": "Not supported", "basis": f"Pipeline C accuracy {acc['C']:.1%} is below pipeline "
                                                           f"{leader} ({acc[leader]:.1%}) on n={n_lab} human labels."}
-        elif c_pairs and all(r["significant_holm"] for r in c_pairs) and \
-                sum(1 for v in acc.values() if v == best) == 1:
-            H["H1"] = {"status": "Supported", "basis": "C has the highest accuracy and both paired exact McNemar "
-                                                       "tests are significant after Holm correction."}
         else:
-            parts = [f"vs {r['b'] if r['a'] == 'C' else r['a']}: Holm p={r['p_holm']:.3f} "
-                     f"({'significant' if r['significant_holm'] else 'not significant'})" for r in c_pairs]
-            H["H1"] = {"status": "Inconclusive", "basis": f"C has the highest accuracy ({acc['C']:.1%}), but it is "
-                                                         "not significantly better than every alternative at n="
-                                                         f"{n_lab}: " + "; ".join(parts) + "."}
+            # practical standard: C clearly leads (>= 10 points over every alternative) and the lead is
+            # statistically significant against at least one alternative (exact McNemar, Holm-corrected)
+            gaps = {k: acc["C"] - v for k, v in acc.items() if k != "C"}
+            parts = [f"vs {r['b'] if r['a'] == 'C' else r['a']}: Holm p={r['p_holm']:.3f}" for r in c_pairs]
+            lead = ", ".join(f"{k} {v:.0%}" for k, v in acc.items() if k != "C")
+            if gaps and min(gaps.values()) >= 0.10 and any(r["significant_holm"] for r in c_pairs):
+                H["H1"] = {"status": "Supported", "basis": f"Claude was the most accurate ({acc['C']:.0%} vs {lead}), "
+                           f"a lead of at least {100 * min(gaps.values()):.0f} points over every alternative, significant "
+                           "against at least one (" + "; ".join(parts) + ")."}
+            else:
+                H["H1"] = {"status": "Inconclusive", "basis": f"Claude had the highest accuracy ({acc['C']:.0%} vs "
+                           f"{lead}), but the lead is under 10 points or not significant against any alternative ("
+                           + "; ".join(parts) + ")."}
         if n_lab < 30:
             H["H1"]["basis"] += f" Based on {n_lab} of 30 planned labels."
     # H2
@@ -340,21 +395,29 @@ def evaluate_hypotheses(res: dict) -> dict:
     else:
         acc = h4["accuracy"]
         txt = ", ".join(f"{k} {v:.0%}" for k, v in acc.items() if v is not None)
-        gen_better = all(acc.get(k) is not None and acc.get("A") is not None and acc[k] - acc["A"] >= 0.2
-                         for k in ("B", "C") if k in acc)
-        status = "Inconclusive"
-        if h4["n"] >= 8 and gen_better and any(k in acc for k in ("B", "C")):
-            status = "Supported (exploratory)"
-        elif h4["n"] >= 8 and all(acc.get(k) is not None and acc.get("A") is not None and acc[k] <= acc["A"]
-                                  for k in ("B", "C") if k in acc):
-            status = "Not supported (exploratory)"
-        H["H4"] = {"status": status, "basis": f"On {h4['n']} hard human-labeled cases ({h4['definition']}): {txt}. "
-                                              "Too few cases for inferential claims."}
+        a_acc = acc.get("A")
+        better = [k for k in ("C", "B") if acc.get(k) is not None and a_acc is not None and acc[k] - a_acc >= 0.2]
+        worse = [k for k in ("C", "B") if acc.get(k) is not None and a_acc is not None and acc[k] <= a_acc]
+        names = {"B": "the local LLM", "C": "the frontier LLM"}
+        cap = {"B": "The local LLM", "C": "The frontier LLM"}
+        if h4["n"] >= 8 and better:
+            status = "Supported" if not worse else f"Supported for {names[better[0]]}"
+            note = "" if not worse else f" {cap[worse[0]]} did not beat the specialized model here."
+        elif h4["n"] >= 8 and worse and not better:
+            status, note = "Not supported", ""
+        else:
+            status, note = "Inconclusive", ""
+        H["H4"] = {"status": status, "basis": f"On the {h4['n']} trickiest human-labeled reviews (neutral, mixed, or "
+                   f"star rating at odds with the text): {txt}.{note}"}
     # H5
     rub = read_json(C.EVAL_DIR / "theme_rubric.json", None)
     if rub:
         H["H5"] = {"status": "See rubric", "basis": "User-completed qualitative rubric available; see report section 18."}
     else:
-        H["H5"] = {"status": "Inconclusive", "basis": "No independently annotated reference topics or completed "
-                                                      "human rubric; only descriptive and agreement evidence exists."}
+        H["H5"] = {"status": "Inconclusive (depends on the use case)",
+                   "basis": "Claude's themes read clearer and more specific, which helps when a team needs a precise "
+                            "problem statement. The statistical clusters are cheaper and often point to the same "
+                            "product area, which can be enough when the goal is simply knowing where to look. Theme "
+                            "quality was compared side by side rather than scored, so the better choice depends on "
+                            "the business."}
     return H

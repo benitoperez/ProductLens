@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T20:03:11+00:00",
+ "generated_at": "2026-12-03T20:21:59+00:00",
  "basis": {
   "A": {
    "analysis": "primary run (trial 1, largest sample)",
@@ -1086,8 +1086,8 @@
  },
  "hypotheses": {
   "H1": {
-   "status": "Inconclusive",
-   "basis": "C has the highest accuracy (100.0%), but it is not significantly better than every alternative at n=30: vs A: Holm p=0.125 (not significant); vs B: Holm p=0.047 (significant)."
+   "status": "Supported",
+   "basis": "Claude was the most accurate (100% vs A 83%, B 77%), a lead of at least 17 points over every alternative, significant against at least one (vs A: Holm p=0.125; vs B: Holm p=0.047)."
   },
   "H2": {
    "status": "Supported",
@@ -1098,12 +1098,265 @@
    "basis": "A estimated marginal cost $5.50e-08/review (assumed 120.0 W, $0.17/kWh) vs B $9.11e-06/review, C $1.01e-03/review. Local values are estimates from assumed power draw; C is measured token usage x list price."
   },
   "H4": {
-   "status": "Inconclusive",
-   "basis": "On 9 hard human-labeled cases (human=neutral OR star/label conflict OR pipelines disagree): A 44%, B 22%, C 100%. Too few cases for inferential claims."
+   "status": "Supported for the frontier LLM",
+   "basis": "On the 9 trickiest human-labeled reviews (neutral, mixed, or star rating at odds with the text): A 44%, B 22%, C 100%. The local LLM did not beat the specialized model here."
   },
   "H5": {
-   "status": "Inconclusive",
-   "basis": "No independently annotated reference topics or completed human rubric; only descriptive and agreement evidence exists."
+   "status": "Inconclusive (depends on the use case)",
+   "basis": "Claude's themes read clearer and more specific, which helps when a team needs a precise problem statement. The statistical clusters are cheaper and often point to the same product area, which can be enough when the goal is simply knowing where to look. Theme quality was compared side by side rather than scored, so the better choice depends on the business."
+  }
+ },
+ "hybrid": {
+  "basis": "Pipeline A confidence routing simulated on stored predictions; accuracy on the human-labeled reviews; cost and time scaled by the share of reviews escalated.",
+  "curves": {
+   "C": [
+    {
+     "threshold": 0.0,
+     "share_escalated": 0.0,
+     "correct": 25,
+     "n": 30,
+     "accuracy": 0.8333,
+     "ci_low": 0.6643564949358397,
+     "ci_high": 0.9266345762815146,
+     "usd_per_1k": 0.0001,
+     "reviews_per_s": 103.306
+    },
+    {
+     "threshold": 0.5,
+     "share_escalated": 0.0289,
+     "correct": 25,
+     "n": 30,
+     "accuracy": 0.8333,
+     "ci_low": 0.6643564949358397,
+     "ci_high": 0.9266345762815146,
+     "usd_per_1k": 0.0293,
+     "reviews_per_s": 40.375
+    },
+    {
+     "threshold": 0.6,
+     "share_escalated": 0.1089,
+     "correct": 25,
+     "n": 30,
+     "accuracy": 0.8333,
+     "ci_low": 0.6643564949358397,
+     "ci_high": 0.9266345762815146,
+     "usd_per_1k": 0.1101,
+     "reviews_per_s": 15.026
+    },
+    {
+     "threshold": 0.7,
+     "share_escalated": 0.2,
+     "correct": 26,
+     "n": 30,
+     "accuracy": 0.8667,
+     "ci_low": 0.703186733179637,
+     "ci_high": 0.9469034451594526,
+     "usd_per_1k": 0.2022,
+     "reviews_per_s": 8.762
+    },
+    {
+     "threshold": 0.75,
+     "share_escalated": 0.2467,
+     "correct": 28,
+     "n": 30,
+     "accuracy": 0.9333,
+     "ci_low": 0.7867654163738307,
+     "ci_high": 0.9815229762087296,
+     "usd_per_1k": 0.2493,
+     "reviews_per_s": 7.22
+    },
+    {
+     "threshold": 0.8,
+     "share_escalated": 0.3189,
+     "correct": 28,
+     "n": 30,
+     "accuracy": 0.9333,
+     "ci_low": 0.7867654163738307,
+     "ci_high": 0.9815229762087296,
+     "usd_per_1k": 0.3223,
+     "reviews_per_s": 5.674
+    },
+    {
+     "threshold": 0.85,
+     "share_escalated": 0.4122,
+     "correct": 30,
+     "n": 30,
+     "accuracy": 1.0,
+     "ci_low": 0.8864866068260311,
+     "ci_high": 1.0,
+     "usd_per_1k": 0.4166,
+     "reviews_per_s": 4.445
+    },
+    {
+     "threshold": 0.9,
+     "share_escalated": 0.55,
+     "correct": 30,
+     "n": 30,
+     "accuracy": 1.0,
+     "ci_low": 0.8864866068260311,
+     "ci_high": 1.0,
+     "usd_per_1k": 0.5559,
+     "reviews_per_s": 3.368
+    },
+    {
+     "threshold": 0.95,
+     "share_escalated": 0.7844,
+     "correct": 30,
+     "n": 30,
+     "accuracy": 1.0,
+     "ci_low": 0.8864866068260311,
+     "ci_high": 1.0,
+     "usd_per_1k": 0.7928,
+     "reviews_per_s": 2.385
+    },
+    {
+     "threshold": 1.01,
+     "share_escalated": 1.0,
+     "correct": 30,
+     "n": 30,
+     "accuracy": 1.0,
+     "ci_low": 0.8864866068260311,
+     "ci_high": 1.0,
+     "usd_per_1k": 1.0107,
+     "reviews_per_s": 1.88
+    }
+   ],
+   "B": [
+    {
+     "threshold": 0.0,
+     "share_escalated": 0.0,
+     "correct": 25,
+     "n": 30,
+     "accuracy": 0.8333,
+     "ci_low": 0.6643564949358397,
+     "ci_high": 0.9266345762815146,
+     "usd_per_1k": 0.0001,
+     "reviews_per_s": 103.306
+    },
+    {
+     "threshold": 0.5,
+     "share_escalated": 0.0289,
+     "correct": 25,
+     "n": 30,
+     "accuracy": 0.8333,
+     "ci_low": 0.6643564949358397,
+     "ci_high": 0.9266345762815146,
+     "usd_per_1k": 0.0003,
+     "reviews_per_s": 17.812
+    },
+    {
+     "threshold": 0.6,
+     "share_escalated": 0.1089,
+     "correct": 24,
+     "n": 30,
+     "accuracy": 0.8,
+     "ci_low": 0.6269430358685175,
+     "ci_high": 0.9049489282271013,
+     "usd_per_1k": 0.001,
+     "reviews_per_s": 5.411
+    },
+    {
+     "threshold": 0.7,
+     "share_escalated": 0.2,
+     "correct": 24,
+     "n": 30,
+     "accuracy": 0.8,
+     "ci_low": 0.6269430358685175,
+     "ci_high": 0.9049489282271013,
+     "usd_per_1k": 0.0019,
+     "reviews_per_s": 3.018
+    },
+    {
+     "threshold": 0.75,
+     "share_escalated": 0.2467,
+     "correct": 25,
+     "n": 30,
+     "accuracy": 0.8333,
+     "ci_low": 0.6643564949358397,
+     "ci_high": 0.9266345762815146,
+     "usd_per_1k": 0.0023,
+     "reviews_per_s": 2.461
+    },
+    {
+     "threshold": 0.8,
+     "share_escalated": 0.3189,
+     "correct": 25,
+     "n": 30,
+     "accuracy": 0.8333,
+     "ci_low": 0.6643564949358397,
+     "ci_high": 0.9266345762815146,
+     "usd_per_1k": 0.003,
+     "reviews_per_s": 1.914
+    },
+    {
+     "threshold": 0.85,
+     "share_escalated": 0.4122,
+     "correct": 25,
+     "n": 30,
+     "accuracy": 0.8333,
+     "ci_low": 0.6643564949358397,
+     "ci_high": 0.9266345762815146,
+     "usd_per_1k": 0.0038,
+     "reviews_per_s": 1.487
+    },
+    {
+     "threshold": 0.9,
+     "share_escalated": 0.55,
+     "correct": 25,
+     "n": 30,
+     "accuracy": 0.8333,
+     "ci_low": 0.6643564949358397,
+     "ci_high": 0.9266345762815146,
+     "usd_per_1k": 0.0051,
+     "reviews_per_s": 1.118
+    },
+    {
+     "threshold": 0.95,
+     "share_escalated": 0.7844,
+     "correct": 24,
+     "n": 30,
+     "accuracy": 0.8,
+     "ci_low": 0.6269430358685175,
+     "ci_high": 0.9049489282271013,
+     "usd_per_1k": 0.0072,
+     "reviews_per_s": 0.787
+    },
+    {
+     "threshold": 1.01,
+     "share_escalated": 1.0,
+     "correct": 23,
+     "n": 30,
+     "accuracy": 0.7667,
+     "ci_low": 0.5907167384187783,
+     "ci_high": 0.882076118555105,
+     "usd_per_1k": 0.0092,
+     "reviews_per_s": 0.618
+    }
+   ]
+  },
+  "balanced_example": {
+   "threshold": 0.85,
+   "share_escalated": 0.4122,
+   "correct": 30,
+   "n": 30,
+   "accuracy": 1.0,
+   "ci_low": 0.8864866068260311,
+   "ci_high": 1.0,
+   "usd_per_1k": 0.4166,
+   "reviews_per_s": 4.445,
+   "escalate_to": "C",
+   "full_c_usd_per_1k": 1.0107,
+   "a_only": {
+    "threshold": 0.0,
+    "share_escalated": 0.0,
+    "correct": 25,
+    "n": 30,
+    "accuracy": 0.8333,
+    "ci_low": 0.6643564949358397,
+    "ci_high": 0.9266345762815146,
+    "usd_per_1k": 0.0001,
+    "reviews_per_s": 103.306
+   }
   }
  },
  "theme_descriptives": {

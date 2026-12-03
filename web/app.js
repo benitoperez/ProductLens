@@ -11,7 +11,7 @@ const state = {app: null, pipe: null};
 
 fetch("data/results.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
   D = d; P = d.pipelines;
-  renderOverview(); renderFindings(); setupOpps(); renderBenchmark(); renderMethod(); setupNav();
+  renderOverview(); renderFindings(); renderHybrid(); setupOpps(); renderBenchmark(); renderMethod(); setupNav();
   $("footer-text").textContent = `Read-only snapshot generated ${new Date(d.generated_at).toUTCString().slice(5, 22)} UTC; interactive app runs locally.`;
 }).catch(e => {
   document.querySelector("main").insertAdjacentHTML("afterbegin", `<p class="note">Could not load results.json (${esc(e)}).</p>`);
@@ -71,13 +71,61 @@ function renderFindings() {
     const speedup = fast.length > 1 ? fast[0].median_throughput / fast[fast.length - 1].median_throughput : null;
     t = `<b>The trade-off:</b> ` + (gap !== null ? `accuracy differed by ${gap.toFixed(0)} points between the best and worst pipeline, ` : "") +
         (speedup ? `while speed differed by about ${speedup >= 10 ? Math.round(speedup) : speedup.toFixed(1)}x. ` : "") +
-        `Speed and cost gaps were much larger than quality gaps, so a more expensive model has to earn its place on the specific step where judgment matters.` +
+        `Speed and cost gaps were much larger than quality gaps, so a more expensive model has to earn its place on the specific step where judgment matters. One way to get both is shown below.` +
         (missingC ? ` <span class="pending">Claude results are pending; this sentence will update.</span>` : "");
   } else t = `<b>The trade-off:</b> ${PENDING}`;
   $("tradeoff").innerHTML = t;
   const b = D.basis || {};
   const notes = Object.entries(b).map(([k, v]) => `${pipeName(k)}: topics from ${esc(v.analysis || "n/a")}; accuracy from ${esc(v.accuracy || "n/a")}`);
   $("basis-note").textContent = notes.length ? "Data basis. " + notes.join(". ") + "." : "";
+}
+
+/* ---------- hybrid routing ---------- */
+function renderHybrid() {
+  const H = D.hybrid, el = $("hybrid");
+  const cur = H && H.curves && H.curves.C;
+  if (!cur || !cur.length) { el.style.display = "none"; return; }
+  const bal = H.balanced_example, full = cur[cur.length - 1];
+  const money = v => "$" + (v < 0.01 ? v.toFixed(4) : v.toFixed(2));
+  const start = Math.max(0, cur.findIndex(r => r.threshold === bal.threshold));
+  el.innerHTML = `<h3>Mix them: fast model first, Claude only when it is unsure</h3>
+    <p class="sub">The specialized model labels every review and scores how sure it is. Reviews below a confidence cut-off go to Claude.
+    You choose the cut-off, so you control how much you spend.</p>
+    <div class="hy-grid"><div>
+      <div class="hy-stats">
+        <div><b id="hy-share"></b><span>of reviews sent to Claude</span></div>
+        <div><b id="hy-acc"></b><span>accuracy (30 labels)</span></div>
+        <div><b id="hy-cost"></b><span>per 1,000 reviews</span></div>
+      </div>
+      <input type="range" id="hy-range" min="0" max="${cur.length - 1}" step="1" value="${start}" aria-label="Share of reviews sent to Claude">
+      <div class="hy-ticks"><span>Fast model only</span><span>Claude only</span></div>
+      <p class="sub" id="hy-msg" style="margin-top:12px"></p>
+    </div><div id="hy-chart" class="hy-chart"></div></div>
+    <p class="note">One balanced setting: sending the least confident ~${Math.round(100 * bal.share_escalated)}% of reviews to Claude matched Claude's
+    ${pct(bal.accuracy)} accuracy on the labeled reviews for about ${money(bal.usd_per_1k)} per 1,000 reviews, versus ${money(full.usd_per_1k)} for Claude alone,
+    and ran about ${(bal.reviews_per_s / full.reviews_per_s).toFixed(1)}x faster. Simulated from saved predictions; the cut-off was tuned on the same 30 reviews,
+    so treat it as a promising setup to confirm on more labels. Sending unsure reviews to the local LLM instead did not raise accuracy.</p>`;
+  const show = i => {
+    const r = cur[i];
+    $("hy-share").textContent = Math.round(100 * r.share_escalated) + "%";
+    $("hy-acc").textContent = pct(r.accuracy);
+    $("hy-cost").textContent = money(r.usd_per_1k);
+    $("hy-msg").innerHTML = r.share_escalated === 0 ? "Fast model only: cheapest and fastest, least accurate."
+      : r.share_escalated === 1 ? "Claude on everything: most accurate, highest cost."
+      : (r.threshold === bal.threshold ? `<b>Balanced setting.</b> ` : "") + `Reviews the fast model is less than ${Math.round(100 * r.threshold)}% sure about go to Claude (${r.correct} of ${r.n} labeled reviews correct).`;
+    if (window.Plotly && $("hy-chart").data) Plotly.restyle("hy-chart", {x: [[100 * r.share_escalated]], y: [[100 * r.accuracy]]}, [1]);
+  };
+  plot("hy-chart", [
+    {type: "scatter", mode: "lines+markers", x: cur.map(r => 100 * r.share_escalated), y: cur.map(r => 100 * r.accuracy),
+      line: {color: P.C.color, width: 2, shape: "hv"}, marker: {size: 6, color: P.C.color},
+      customdata: cur.map(r => money(r.usd_per_1k)), hovertemplate: "%{x:.0f}% to Claude: %{y:.0f}% accurate, %{customdata}/1k<extra></extra>"},
+    {type: "scatter", mode: "markers", x: [100 * cur[start].share_escalated], y: [100 * cur[start].accuracy],
+      marker: {size: 15, color: "rgba(255,255,255,.95)", line: {color: P.C.color, width: 3}}, hoverinfo: "skip"}],
+    {showlegend: false, margin: {l: 48, r: 14, t: 8, b: 42},
+     xaxis: Object.assign({}, LAYOUT.xaxis, {title: "% of reviews sent to Claude", range: [-3, 103]}),
+     yaxis: Object.assign({}, LAYOUT.yaxis, {title: "Accuracy (%)", range: [75, 103]})});
+  $("hy-range").oninput = e => show(+e.target.value);
+  show(start);
 }
 
 /* ---------- opportunities ---------- */
@@ -194,7 +242,7 @@ function renderBenchmark() {
 
   const H = D.hypotheses || {};
   const label = {H1: "Frontier LLM is most accurate", H2: "Specialized ML is fastest", H3: "Specialized ML is cheapest at scale",
-    H4: "LLMs handle nuance better", H5: "LLMs find more useful topics"};
+    H4: "LLMs handle tricky, mixed reviews better", H5: "Which topics are more useful to a product team"};
   const cls = s => s.startsWith("Supported") ? "sup" : s.startsWith("Not supported") ? "not" : s.startsWith("Pending") ? "pen" : "inc";
   $("hyp").innerHTML = Object.entries(H).map(([h, v]) => `<div class="hyp"><div><span class="st ${cls(v.status)}">${esc(v.status)}</span></div>
     <div><div class="t">${h} · ${esc(label[h] || "")}</div><p>${esc(v.basis)}</p></div></div>`).join("");
@@ -211,6 +259,8 @@ function renderMethod() {
     `Timing: repeated warm trials with model loading measured separately; pipeline order rotated each trial.`,
     `Claude pricing: $${D.pricing.per_mtok ? D.pricing.per_mtok.input : "?"} / $${D.pricing.per_mtok ? D.pricing.per_mtok.output : "?"} per million input/output tokens (verified ${esc(D.pricing.date)}).`,
   ];
+  items.push(`Hypotheses: called Supported when the result points the expected way, the gap is large enough to matter in practice (10+ points), and it is statistically significant against at least one alternative.`);
+  items.push(`Hybrid what-if: simulated from the saved predictions, with no extra model calls. The confidence cut-off was tuned on the same 30 labeled reviews.`);
   if (D.uncompleted && D.uncompleted.length) items.push(`${D.uncompleted.length} planned trials were not completed (see the full report).`);
   $("method-list").innerHTML = items.map(i => `<li>${i}</li>`).join("");
 }
