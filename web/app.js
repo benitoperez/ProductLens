@@ -85,10 +85,9 @@ function renderFindings() {
   const x = (a, b) => byK[a] && byK[b] ? Math.round(byK[a].median_throughput / byK[b].median_throughput) : null;
   let k = `<div class="tt">Key takeaway</div><p class="takeaway-p">`;
   if (ov.C && isNum(ha.C) && byK.A && byK.C) {
-    k += `Frontier LLMs are the best at nuance. On the ${h4.n} trickiest reviews (mixed feelings, sarcasm, or a star rating that did not match the words), Claude got ${pct(ha.C)} right, while the specialized model got ${pct(ha.A)} and the local LLM got ${pct(ha.B)}.
-      But accuracy is not the only thing that matters: price and speed matter too. I expected the local LLM to be fast because it runs on my own laptop, but it was the slowest by far.
-      The surprise was the specialized ML model. It was about ${x("A", "C")}x faster than Claude, even though I picked a relatively fast frontier model, and it cost almost nothing to run.
-      Seeing the sentiment results side by side, in the numbers and in the actual reviews, showed me how to balance the two: let the specialized model handle the volume, and use the frontier LLM's judgment only where it changes the answer.`;
+    k += `Claude was the only model that read nuance reliably: ${pct(ha.C)} on the ${h4.n} trickiest reviews, versus ${pct(ha.A)} for the specialized model and ${pct(ha.B)} for the local LLM.
+      But the specialized model was the surprise, about ${x("A", "C")}x faster than Claude at almost no cost, while the local LLM I expected to be quick was the slowest by far.
+      <span class="thesis">The right AI is not the most powerful model. It is the one that fits the context: pay for nuance where it changes the decision, and win on speed and cost everywhere else.</span>`;
   } else k += PENDING;
   $("takeaway").innerHTML = k + `</p>`;
 

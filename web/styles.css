@@ -266,3 +266,4 @@ table.sig td{vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.opp.first::before,.ring::before{animation:none;background:linear-gradient(rgba(120,200,255,.5),rgba(120,200,255,.5))}}
 
 .takeaway-p{margin:0}
+.thesis{display:block;margin-top:12px;text-align:center;color:#fff;font-weight:600;font-size:16px}
