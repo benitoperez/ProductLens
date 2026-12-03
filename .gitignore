@@ -11,3 +11,9 @@ outputs/benchmarks/*.log
 outputs/benchmarks/_tmp*
 *.lock
 .DS_Store
+# user-uploaded (potentially private) feedback and its analyses
+data/raw/uploads/
+outputs/analyses/
+outputs/benchmarks/ui_run.log
+*.env
+!.env.example
