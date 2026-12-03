@@ -288,7 +288,8 @@ def run_benchmark(cfg: C.BenchmarkConfig, df: pd.DataFrame | None = None, log: L
                 if (key, int(size), trial) in done:
                     log(f"[{batch_id}] skip size={size} trial={trial} pipeline={key}: already completed (resume)")
                     continue
-                temp_before = wait_for_cool_gpu(log=log)
+                # thermal guard only for pipelines that load the local GPU (C runs on provider hardware)
+                temp_before = wait_for_cool_gpu(log=log) if key in ("A", "B") else None
                 log(f"[{batch_id}] size={size} trial={trial}/{cfg.trials} pipeline={key}")
                 rec = _run_once(pipes[key], key, sdf, size, trial, cfg, batch_id, ds_hash, dataset_identifier, hw,
                                 deps, load_times[key], log, temp_before)

@@ -18,3 +18,5 @@ outputs/benchmarks/ui_run.log
 *.env
 !.env.example
 .playwright-mcp/
+.vercel/
+web/.vercel/
