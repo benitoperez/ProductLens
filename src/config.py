@@ -112,7 +112,7 @@ class BenchmarkConfig:
     pipelines: tuple[str, ...] = ("A", "B", "C")
     spend_limit_usd: float = API_SPEND_LIMIT
     sentiment_batch_size: int = 20
-    theme_batch_size: int = 50
+    theme_batch_size: int = 40
     seed: int = RANDOM_SEED
     extra: dict = field(default_factory=dict)
 

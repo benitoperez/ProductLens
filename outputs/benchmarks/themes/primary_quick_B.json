@@ -1,0 +1,297 @@
+{
+  "themes": [
+    {
+      "theme_id": "B-cal_ai-b1t2",
+      "theme_name": "Subscription pricing and requirements",
+      "theme_description": "Issues with subscription pricing and mandatory purchases for basic features",
+      "keywords": [
+        "subscription",
+        "pay for scanning",
+        "start tracking without purchase"
+      ],
+      "associated_feedback_ids": [
+        "cal-dd87ed5477",
+        "cal-8a99835196",
+        "cal-efb6b6cae7"
+      ],
+      "representative_feedback_ids": [
+        "cal-dd87ed5477",
+        "cal-8a99835196"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-b1t3",
+      "theme_name": "Streak loss and support response",
+      "theme_description": "Loss of streaks and lack of support response",
+      "keywords": [
+        "streak loss",
+        "support email",
+        "no response"
+      ],
+      "associated_feedback_ids": [
+        "cal-b59df739e9"
+      ],
+      "representative_feedback_ids": [
+        "cal-b59df739e9"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-b1t4",
+      "theme_name": "AI scanner accuracy",
+      "theme_description": "Inaccurate food scanning by AI",
+      "keywords": [
+        "scanner",
+        "ridiculous numbers",
+        "calorie miscount"
+      ],
+      "associated_feedback_ids": [
+        "cal-2a4df35b73"
+      ],
+      "representative_feedback_ids": [
+        "cal-2a4df35b73"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-espn_fantasy-b1t1",
+      "theme_name": "App load speed issues",
+      "theme_description": "The app takes excessive time to load or gets stuck on loading screens",
+      "keywords": [
+        "slow load",
+        "stuck loading",
+        "loading screen"
+      ],
+      "associated_feedback_ids": [
+        "esp-677be1ca1c",
+        "esp-93d297a2f7",
+        "esp-f6d1f93e28",
+        "esp-3e96b730af"
+      ],
+      "representative_feedback_ids": [
+        "esp-677be1ca1c",
+        "esp-93d297a2f7",
+        "esp-f6d1f93e28"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-b1t2",
+      "theme_name": "App crashes",
+      "theme_description": "The app crashes unexpectedly, requiring uninstall/reinstall",
+      "keywords": [
+        "crashes",
+        "uninstall reinstall",
+        "fix please"
+      ],
+      "associated_feedback_ids": [
+        "esp-ea49286923"
+      ],
+      "representative_feedback_ids": [
+        "esp-ea49286923"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-b1t3",
+      "theme_name": "User interface issues",
+      "theme_description": "The app's interface is not intuitive or user-friendly",
+      "keywords": [
+        "user-friendly",
+        "NFL fantasy site",
+        "bench"
+      ],
+      "associated_feedback_ids": [
+        "esp-f8be11d6fb",
+        "esp-e4ff4f80ac"
+      ],
+      "representative_feedback_ids": [
+        "esp-e4ff4f80ac",
+        "esp-f8be11d6fb"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-b1t4",
+      "theme_name": "Overall sentiment",
+      "theme_description": "General positive or negative sentiment about the app",
+      "keywords": [
+        "good",
+        "fun",
+        "enjoyable",
+        "worst"
+      ],
+      "associated_feedback_ids": [
+        "esp-b383b501f1",
+        "esp-ab7284e14e",
+        "esp-1b89d9b638"
+      ],
+      "representative_feedback_ids": [
+        "esp-ab7284e14e",
+        "esp-1b89d9b638",
+        "esp-b383b501f1"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-snapchat-b1t1",
+      "theme_name": "Age limitation for kids",
+      "theme_description": "App restricts access to younger users",
+      "keywords": [
+        "teenager",
+        "kids",
+        "join snapchat"
+      ],
+      "associated_feedback_ids": [
+        "sna-13b393c81d"
+      ],
+      "representative_feedback_ids": [
+        "sna-13b393c81d"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-b1t2",
+      "theme_name": "Filter quality",
+      "theme_description": "Visual filters are praised for aesthetics",
+      "keywords": [
+        "filters",
+        "beautiful",
+        "amazing"
+      ],
+      "associated_feedback_ids": [
+        "sna-89dfa73ff4"
+      ],
+      "representative_feedback_ids": [
+        "sna-89dfa73ff4"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-b1t3",
+      "theme_name": "Notification spam",
+      "theme_description": "Excessive notifications from app",
+      "keywords": [
+        "spamming",
+        "notification categories"
+      ],
+      "associated_feedback_ids": [
+        "sna-d5d6021296"
+      ],
+      "representative_feedback_ids": [
+        "sna-d5d6021296"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-b1t4",
+      "theme_name": "Update issues",
+      "theme_description": "Problems with recent app updates",
+      "keywords": [
+        "updates",
+        "bad",
+        "old features"
+      ],
+      "associated_feedback_ids": [
+        "sna-2006064b6a"
+      ],
+      "representative_feedback_ids": [
+        "sna-2006064b6a"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-b1t5",
+      "theme_name": "User experience degradation",
+      "theme_description": "App functionality deteriorated after updates",
+      "keywords": [
+        "issues",
+        "aggressive ads",
+        "redirection"
+      ],
+      "associated_feedback_ids": [
+        "sna-e9805e2a13"
+      ],
+      "representative_feedback_ids": [
+        "sna-e9805e2a13"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-b1t6",
+      "theme_name": "Camera compatibility",
+      "theme_description": "Camera features not recognized by app",
+      "keywords": [
+        "camera",
+        "show",
+        "vivo phone"
+      ],
+      "associated_feedback_ids": [
+        "sna-eea4dd1c7e"
+      ],
+      "representative_feedback_ids": [
+        "sna-eea4dd1c7e"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-b1t7",
+      "theme_name": "Photo quality",
+      "theme_description": "Low-quality photo capture",
+      "keywords": [
+        "photo",
+        "not click",
+        "hd"
+      ],
+      "associated_feedback_ids": [
+        "sna-c588b15379"
+      ],
+      "representative_feedback_ids": [
+        "sna-c588b15379"
+      ],
+      "product_id": "snapchat"
+    }
+  ],
+  "meta": {
+    "cal_ai": {
+      "batches": 1,
+      "batch_size": 50,
+      "max_chars": 500,
+      "truncated_reviews": 0,
+      "missing_ids": 0,
+      "invalid_entries": 0,
+      "unknown_theme_refs": 0,
+      "failed_batches": 0,
+      "consolidated": false,
+      "consolidation_failed": false,
+      "budget_hit": false
+    },
+    "espn_fantasy": {
+      "batches": 1,
+      "batch_size": 50,
+      "max_chars": 500,
+      "truncated_reviews": 0,
+      "missing_ids": 0,
+      "invalid_entries": 0,
+      "unknown_theme_refs": 0,
+      "failed_batches": 0,
+      "consolidated": false,
+      "consolidation_failed": false,
+      "budget_hit": false
+    },
+    "snapchat": {
+      "batches": 1,
+      "batch_size": 50,
+      "max_chars": 500,
+      "truncated_reviews": 0,
+      "missing_ids": 0,
+      "invalid_entries": 0,
+      "unknown_theme_refs": 0,
+      "failed_batches": 0,
+      "consolidated": false,
+      "consolidation_failed": false,
+      "budget_hit": false
+    }
+  }
+}

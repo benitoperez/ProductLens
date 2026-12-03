@@ -56,8 +56,12 @@ def main() -> None:
     if "C" in cfg.pipelines and est["estimated_total_usd"] > cfg.spend_limit_usd:
         print(f"NOTE: estimate ${est['estimated_total_usd']:.2f} exceeds limit ${cfg.spend_limit_usd:.2f}; "
               "Claude runs will stop when the guard trips and remaining trials are reported as uncompleted.")
+    # The stored analytical result ("primary") is always trial 1 at the largest configured size
+    # (900 in full mode), even when sizes are run in separate invocations.
+    primary = max(base.sample_sizes) if args.mode == "full" else None
     summary = run_benchmark(cfg, df=df, api_key=os.getenv("ANTHROPIC_API_KEY"),
-                            authorize_hosted=args.authorize_hosted, dataset_identifier=f"experiment_dataset:{args.mode}")
+                            authorize_hosted=args.authorize_hosted, primary_size=primary,
+                            dataset_identifier=f"experiment_dataset:{args.mode}")
     print(json.dumps(summary, indent=2))
 
 

@@ -69,7 +69,17 @@ class PipelineA:
     def available(self) -> tuple[bool, str]:
         return True, "ok"
 
+    def download(self) -> float:
+        """Fetch weights into the local HF cache (no-op when cached). Timed separately from loading."""
+        from huggingface_hub import snapshot_download
+
+        t0 = time.perf_counter()
+        for mid in (C.SENTIMENT_MODEL, C.EMBEDDING_MODEL):
+            snapshot_download(mid)
+        return time.perf_counter() - t0
+
     def load(self) -> float:
+        self.download_seconds = self.download()
         return self.clf.load() + self.emb.load()
 
     def warmup(self) -> None:
@@ -319,6 +329,7 @@ def _run_once(pipe, key, sdf, size, trial, cfg, batch_id, ds_hash, ds_ident, hw,
         "apps": sorted(sdf["product_id"].unique().tolist()), "sample_size": int(size), "random_seed": cfg.seed,
         "pipeline": key, "pipeline_name": C.PIPELINES[key], **ident, "hardware_configuration": hw,
         "dependency_versions": deps, "trial_number": trial, "model_loading_time": round(load_s, 3),
+        "model_download_time": getattr(pipe, "download_seconds", None),
         "stage_timings": {k: round(v, 4) for k, v in timer.stages.items()},
         "total_processing_time": round(total, 4),
         "throughput": round(n_ok / total, 3) if total > 0 else None,

@@ -1,0 +1,23 @@
+{
+  "batch_id": "quick-20261203-045446",
+  "config": "quick",
+  "sizes": [
+    30
+  ],
+  "trials": 1,
+  "pipelines_run": [
+    "A",
+    "B"
+  ],
+  "pipelines_skipped": {},
+  "load_times_s": {
+    "A": 54.766557900002226,
+    "B": 9.649293099995703
+  },
+  "runs": 2,
+  "uncompleted": [],
+  "hosted_spend_usd": 0.0,
+  "spend_limit_usd": 0.5,
+  "dataset_hash": "9208795a5325a3dd",
+  "finished_at": "2026-12-03T09:55:25+00:00"
+}
