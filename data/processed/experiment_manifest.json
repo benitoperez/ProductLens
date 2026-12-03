@@ -1,0 +1,62 @@
+{
+  "apps": {
+    "cal_ai": {
+      "product_name": "Cal AI",
+      "google_play_id": "com.viraldevelopment.calai",
+      "raw_fetched": 1600,
+      "after_cleaning": 1167,
+      "selected": 300,
+      "target": 300,
+      "date_min": "2026-01-07T10:41:25+00:00",
+      "date_max": "2026-11-26T13:41:54+00:00",
+      "rating_counts": {
+        "1": 109,
+        "2": 31,
+        "3": 30,
+        "4": 27,
+        "5": 103
+      }
+    },
+    "snapchat": {
+      "product_name": "Snapchat",
+      "google_play_id": "com.snapchat.android",
+      "raw_fetched": 1600,
+      "after_cleaning": 1193,
+      "selected": 300,
+      "target": 300,
+      "date_min": "2026-11-26T12:10:42+00:00",
+      "date_max": "2026-12-02T03:42:59+00:00",
+      "rating_counts": {
+        "1": 109,
+        "2": 15,
+        "3": 12,
+        "4": 18,
+        "5": 146
+      }
+    },
+    "espn_fantasy": {
+      "product_name": "ESPN Fantasy",
+      "google_play_id": "com.espn.fantasy.lm.football",
+      "raw_fetched": 1600,
+      "after_cleaning": 1468,
+      "selected": 300,
+      "target": 300,
+      "date_min": "2026-09-03T20:30:32+00:00",
+      "date_max": "2026-11-29T13:40:46+00:00",
+      "rating_counts": {
+        "1": 161,
+        "2": 47,
+        "3": 31,
+        "4": 21,
+        "5": 40
+      }
+    }
+  },
+  "source": "Google Play public review listings (google-play-scraper), lang=en, country=us, sort=NEWEST",
+  "selection": "Newest-review pool per app, cleaned and deduplicated; reviews with >= 4 words; seeded simple random sample (seed=20261203) of up to target size.",
+  "collected_at": "2026-12-03T09:52:29+00:00",
+  "n_total": 900,
+  "dataset_hash": "fd27bc070b236b59",
+  "raw_pool_file": "data/raw/google_play_pool_2026-12-03T095229+0000.csv",
+  "apple_app_store_rss_status": "Checked 2026-12-03: HTTP 200 but zero review entries for all three apps; not usable as a source."
+}

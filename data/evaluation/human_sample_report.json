@@ -1,0 +1,60 @@
+{
+  "seed": 20261203,
+  "per_app": 10,
+  "apps": {
+    "cal_ai": {
+      "quota": {
+        "1-2 stars": 4,
+        "3 stars": 3,
+        "4-5 stars": 3
+      },
+      "selected_by_stratum": {
+        "1-2 stars": 4,
+        "3 stars": 3,
+        "4-5 stars": 3
+      },
+      "available_by_stratum": {
+        "1-2 stars": 140,
+        "4-5 stars": 130,
+        "3 stars": 30
+      },
+      "n": 10
+    },
+    "espn_fantasy": {
+      "quota": {
+        "1-2 stars": 4,
+        "3 stars": 3,
+        "4-5 stars": 3
+      },
+      "selected_by_stratum": {
+        "1-2 stars": 4,
+        "3 stars": 3,
+        "4-5 stars": 3
+      },
+      "available_by_stratum": {
+        "1-2 stars": 208,
+        "4-5 stars": 61,
+        "3 stars": 31
+      },
+      "n": 10
+    },
+    "snapchat": {
+      "quota": {
+        "1-2 stars": 4,
+        "3 stars": 3,
+        "4-5 stars": 3
+      },
+      "selected_by_stratum": {
+        "1-2 stars": 4,
+        "3 stars": 3,
+        "4-5 stars": 3
+      },
+      "available_by_stratum": {
+        "4-5 stars": 164,
+        "1-2 stars": 124,
+        "3 stars": 12
+      },
+      "n": 10
+    }
+  }
+}
