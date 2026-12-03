@@ -1,12 +1,14 @@
 """Dark analytical-terminal theme: blurred infrastructure-style backdrop, liquid-glass tabs,
-translucent cards, restrained glow. Animations are only rendered while real work is running.
+translucent cards. Animations are only rendered while real work is running.
 
-The background is pure CSS (layered radial gradients that read as out-of-focus server-rack
-lights behind frosted glass) so no stock imagery is bundled. Respects prefers-reduced-motion.
+The background is the project's ML image (web/assets/bg.jpg, darkened and blurred), fixed behind
+every layer. Respects prefers-reduced-motion.
 """
 from __future__ import annotations
 
+import base64
 import html
+from pathlib import Path
 
 import streamlit as st
 
@@ -14,7 +16,7 @@ from src.config import PIPELINE_COLORS, PIPELINE_SHORT
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 :root{
   --bg:#05070d; --panel:rgba(17,24,39,.55); --panel-strong:rgba(17,24,39,.78); --border:rgba(148,163,184,.16);
   --border-strong:rgba(148,163,184,.28); --text:#E5E7EB; --muted:#94A3B8; --faint:#64748B;
@@ -24,16 +26,9 @@ CSS = """
 html, body, [data-testid="stAppViewContainer"]{ background:var(--bg) !important; color:var(--text);
   font-family:'Inter',system-ui,sans-serif; }
 [data-testid="stAppViewContainer"]::before{
-  content:""; position:fixed; inset:-10%; z-index:0; pointer-events:none; filter:blur(48px) saturate(115%);
-  background:
-    radial-gradient(18% 30% at 8% 18%, rgba(56,189,248,.22), transparent 70%),
-    radial-gradient(14% 24% at 22% 70%, rgba(14,165,233,.12), transparent 70%),
-    radial-gradient(20% 34% at 86% 14%, rgba(167,139,250,.26), transparent 70%),
-    radial-gradient(16% 26% at 74% 82%, rgba(245,158,11,.10), transparent 70%),
-    repeating-linear-gradient(90deg, rgba(148,163,184,.07) 0 3px, transparent 3px 140px),
-    repeating-linear-gradient(0deg, rgba(56,189,248,.10) 0 2px, transparent 2px 9px, transparent 9px 64px),
-    repeating-linear-gradient(0deg, rgba(56,189,248,.045) 0 1px, transparent 1px 22px),
-    linear-gradient(180deg, #070b16 0%, #05070d 60%, #04060a 100%);
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background-color:var(--bg);
+  background-image:linear-gradient(180deg, rgba(5,7,13,.08) 0%, rgba(5,7,13,.22) 55%, rgba(5,7,13,.45) 100%), url(__BG__);
+  background-size:cover; background-position:center;
 }
 [data-testid="stAppViewContainer"]::after{ content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
   background:radial-gradient(120% 90% at 50% 0%, transparent 40%, rgba(2,4,8,.75) 100%); }
@@ -88,7 +83,8 @@ small, .muted{ color:var(--muted); }
 .pl-quote{ border-left:2px solid rgba(56,189,248,.45); padding:8px 14px; margin:8px 0; color:#CBD5E1;
   font-size:.92rem; line-height:1.55; background:rgba(255,255,255,.025); border-radius:0 12px 12px 0; }
 .pl-hero{ margin:2px 0 14px; }
-.pl-hero .title{ font-size:1.6rem; font-weight:700; color:#F8FAFC; letter-spacing:-.02em; }
+.pl-hero .title{ font-size:1.6rem; font-weight:600; color:#F8FAFC; letter-spacing:-.02em; display:flex; align-items:center; gap:12px; }
+.pl-hero .title img{ width:36px; height:36px; }
 .pl-hero .tag{ color:var(--muted); font-size:.95rem; margin-top:2px; }
 .pl-section{ font-size:1.02rem; font-weight:600; color:#F1F5F9; margin:28px 0 4px; padding-top:14px;
   border-top:1px solid rgba(255,255,255,.06); }
@@ -107,7 +103,7 @@ small, .muted{ color:var(--muted); }
 .pl-step{ padding:14px 16px; border-radius:16px; border:1px solid rgba(255,255,255,.07);
   background:rgba(255,255,255,.03); backdrop-filter:blur(18px); }
 .pl-step .n{ width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
-  font-size:.78rem; font-weight:700; color:#05070d; background:#38BDF8; margin-right:8px; }
+  font-size:.78rem; font-weight:600; color:#05070d; background:#38BDF8; margin-right:8px; }
 .pl-step .t{ font-weight:600; color:#F1F5F9; font-size:.92rem; }
 .pl-step .d{ color:var(--muted); font-size:.82rem; margin-top:6px; line-height:1.45; }
 /* verdict cards */
@@ -115,7 +111,7 @@ small, .muted{ color:var(--muted); }
   background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); backdrop-filter:blur(22px); }
 .pl-verdict .k{ font-size:.8rem; color:var(--muted); }
 .pl-verdict .w{ font-size:1.2rem; font-weight:650; margin-top:4px; }
-.pl-verdict .m{ font-size:1.9rem; font-weight:700; color:#F8FAFC; margin-top:6px; font-variant-numeric:tabular-nums; }
+.pl-verdict .m{ font-size:1.9rem; font-weight:600; color:#F8FAFC; margin-top:6px; font-variant-numeric:tabular-nums; }
 .pl-verdict .e{ font-size:.82rem; color:#CBD5E1; margin-top:6px; line-height:1.45; }
 @media (max-width: 900px){ .pl-steps{ grid-template-columns:1fr; } }
 
@@ -142,7 +138,7 @@ small, .muted{ color:var(--muted); }
   background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); color:#F1F5F9;
   transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease; }
 .stButton>button:hover, .stDownloadButton>button:hover{ border-color:rgba(56,189,248,.6);
-  box-shadow:0 0 16px rgba(56,189,248,.18); transform:translateY(-1px); }
+  }
 .stButton>button[kind="primary"]{ background:linear-gradient(180deg, rgba(56,189,248,.35), rgba(56,189,248,.15));
   border-color:rgba(56,189,248,.55); }
 [data-testid="stDataFrame"], [data-testid="stTable"]{ border:1px solid var(--border); border-radius:12px; }
@@ -154,8 +150,23 @@ div[data-baseweb="select"]>div, .stTextInput input, .stNumberInput input, .stTex
 """
 
 
+ASSETS = Path(__file__).resolve().parents[2] / "web" / "assets"
+
+
+def _data_uri(name: str, mime: str) -> str:
+    f = ASSETS / name
+    return f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode() if f.exists() else ""
+
+
+LOGO = _data_uri("logo-64.png", "image/png")
+
+
 def inject() -> None:
-    st.markdown(CSS, unsafe_allow_html=True)
+    st.markdown(CSS.replace("__BG__", _data_uri("bg.jpg", "image/jpeg")), unsafe_allow_html=True)
+
+
+def logo_img(size: int = 36) -> str:
+    return f'<img src="{LOGO}" alt="" width="{size}" height="{size}">' if LOGO else ""
 
 
 def esc(x) -> str:

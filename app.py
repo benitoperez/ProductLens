@@ -17,9 +17,9 @@ import streamlit as st
 from src import config as C
 from src.ui import charts as ch
 from src.ui import data as D
-from src.ui.styles import badge, card, esc, inject, intro, kpi_row, pipeline_chip, section, steps, verdict, working
+from src.ui.styles import badge, card, esc, inject, intro, logo_img, kpi_row, pipeline_chip, section, steps, verdict, working
 
-st.set_page_config(page_title="ProductLens", page_icon="◎", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="ProductLens", page_icon=str(Path(__file__).parent / "web" / "assets" / "logo-64.png"), layout="wide", initial_sidebar_state="expanded")
 inject()
 
 ROOT = Path(__file__).resolve().parent
@@ -93,7 +93,7 @@ PIPE_HELP = ("A = Specialized ML: small purpose-built models (fast, cheap). "
 
 with st.sidebar:
     st.markdown('<div class="pl-hero" style="margin-bottom:8px"><div class="title" style="font-size:1.25rem">'
-                'ProductLens</div><div class="tag" style="font-size:.8rem">Customer feedback → product priorities'
+                + logo_img(28) + 'ProductLens</div><div class="tag" style="font-size:.8rem">Customer feedback → product priorities'
                 '</div></div>', unsafe_allow_html=True)
     choice = st.selectbox("Dataset", D.list_datasets(), help="Real research data, your uploads, or a clearly "
                                                               "labeled synthetic demo.")
@@ -143,7 +143,7 @@ def themed_frame(pipe: str) -> pd.DataFrame:
     return d
 
 
-st.markdown('<div class="pl-hero"><div class="title">ProductLens</div><div class="tag">Find out what customers '
+st.markdown('<div class="pl-hero"><div class="title">' + logo_img(40) + 'ProductLens</div><div class="tag">Find out what customers '
             'keep complaining about, rank what to fix first, and see how three kinds of AI compare at doing it.'
             '</div></div>', unsafe_allow_html=True)
 T_OVERVIEW, T_OPP, T_FEED, T_LAB, T_STUDIO = st.tabs(

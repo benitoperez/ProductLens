@@ -6,10 +6,11 @@
 <title>ProductLens: AI product intelligence &amp; model benchmark</title>
 <meta name="description" content="Evidence-backed product opportunities from 900 public app reviews, and a measured comparison of specialized ML, a local LLM and a frontier LLM.">
 <meta name="theme-color" content="#05070d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2713%27 fill=%27%2338BDF8%27/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8" defer></script>
 <script src="app.js" defer></script>
@@ -18,7 +19,7 @@
 <div class="ambient" aria-hidden="true"></div>
 
 <header class="top">
-  <div class="brand"><span class="dot" aria-hidden="true"></span>ProductLens</div>
+  <div class="brand"><img src="assets/logo-64.png" alt="" width="32" height="32">ProductLens</div>
   <nav class="seg" aria-label="Sections">
     <a href="#overview" class="active">Overview</a>
     <a href="#findings">Findings</a>
@@ -31,7 +32,7 @@
 <main>
   <section id="overview" class="sec">
     <p class="eyebrow">Overview</p>
-    <h1>What customers complain about, and which AI is worth paying for to find out.</h1>
+    <h1>What customers complain about, and which AI is worth paying for to find out</h1>
     <p class="lede">ProductLens reads public app reviews and turns them into a ranked list of product problems, each linked to the reviews behind it. It analyzed <b data-k="n_reviews">900</b> real Google Play reviews for three unrelated apps. Along the way it measured how three kinds of AI compare when doing exactly the same job.</p>
     <div class="steps">
       <div class="glass step"><span class="num">1</span><h3>Collect</h3><p>Recent public reviews for Cal AI, Snapchat and ESPN Fantasy, cleaned and frozen so every model sees identical text.</p></div>
@@ -72,11 +73,11 @@
     <div class="grid2">
       <div class="glass chart-card"><h3>Sentiment accuracy</h3><p class="sub">Bars: accuracy vs human labels. Whiskers: 95% confidence interval.</p><div id="ch-acc" class="chart"></div></div>
       <div class="glass chart-card"><h3>Throughput</h3><p class="sub">Reviews processed per second (log scale). Higher is faster.</p><div id="ch-thr" class="chart"></div></div>
-      <div class="glass chart-card"><h3>Time vs workload</h3><p class="sub">End-to-end processing time as the number of reviews grows.</p><div id="ch-size" class="chart"></div></div>
+      <div class="glass chart-card"><h3>Time vs workload</h3><p class="sub">End-to-end processing time as the number of reviews grows</p><div id="ch-size" class="chart"></div></div>
       <div class="glass chart-card"><h3>Cost per 1,000 reviews</h3><p class="sub">Claude: billed tokens × list price. Local: electricity at an assumed power draw.</p><div id="cost-table"></div></div>
     </div>
     <div class="glass block"><h3>Is the accuracy gap real?</h3><p class="sub">Exact McNemar tests on the same 30 reviews, Holm-corrected. With 30 labels only large gaps can be detected; "no" does not mean the pipelines are equal.</p><div id="sig-table"></div></div>
-    <div class="glass block"><h3>Hypotheses</h3><p class="sub">Each one was stated before measuring, then classified from the evidence.</p><div id="hyp"></div></div>
+    <div class="glass block"><h3>Hypotheses</h3><p class="sub">Each one was stated before measuring, then classified from the evidence</p><div id="hyp"></div></div>
   </section>
 
   <section id="method" class="sec">
