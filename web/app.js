@@ -87,7 +87,7 @@ function renderFindings() {
   if (ov.C && isNum(ha.C) && byK.A && byK.C) {
     k += `Claude was the only model that read nuance reliably: ${pct(ha.C)} on the ${h4.n} trickiest reviews, versus ${pct(ha.A)} for the specialized model and ${pct(ha.B)} for the local LLM.
       But the specialized model was the surprise, about ${x("A", "C")}x faster than Claude at almost no cost, while the local LLM I expected to be quick was the slowest by far.
-      <span class="thesis">The right AI is not the most powerful model. It is the one that fits the context: pay for nuance where it changes the decision, and win on speed and cost everywhere else.</span>`;
+      <span class="thesis">The right AI isn't just the most powerful model. It's the one that best fits your objective and constraints, whether that means paying for nuance or prioritizing speed and cost.</span>`;
   } else k += PENDING;
   $("takeaway").innerHTML = k + `</p>`;
 
