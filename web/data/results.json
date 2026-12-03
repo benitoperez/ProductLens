@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T20:21:59+00:00",
+ "generated_at": "2026-12-03T21:51:08+00:00",
  "basis": {
   "A": {
    "analysis": "primary run (trial 1, largest sample)",
@@ -2956,6 +2956,1703 @@
         "date": "2026-10-21"
        }
       ]
+     },
+     {
+      "rank": 9,
+      "theme_name": "Lack of flexibility for international users",
+      "score": 51.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "international",
+       "USA",
+       "flexibility"
+      ],
+      "description": "The app is not suitable for users outside the USA",
+      "quotes": [
+       {
+        "id": "cal-c07bba6d46",
+        "text": "Not flexible enough. I think it is more geared toward the USA.",
+        "date": "2026-07-10"
+       }
+      ]
+     },
+     {
+      "rank": 10,
+      "theme_name": "Customer support responsiveness",
+      "score": 51.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "support",
+       "help desk",
+       "unresponsive",
+       "remedy"
+      ],
+      "description": "Customer support is unresponsive or ineffective, leading to unresolved issues",
+      "quotes": [
+       {
+        "id": "cal-88cf260f86",
+        "text": "the app is not keeping my edits. the help desk that I emailed are not helpful at all!",
+        "date": "2026-07-20"
+       }
+      ]
+     },
+     {
+      "rank": 11,
+      "theme_name": "App performance and speed",
+      "score": 51.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "lag",
+       "slow",
+       "performance",
+       "speed"
+      ],
+      "description": "The app is slow, laggy, and has performance issues that affect user experience",
+      "quotes": [
+       {
+        "id": "cal-fe1eef7de3",
+        "text": "it's lagging more then most apps like cronometer etc like not worth it just use cronometer free version way better ai camera is only for simple simple foods like apple type which is still not as accurate but overall not worth it",
+        "date": "2026-07-12"
+       }
+      ]
+     },
+     {
+      "rank": 12,
+      "theme_name": "Calorie calculation errors",
+      "score": 51.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "calorie calculation",
+       "inaccurate",
+       "missing foods"
+      ],
+      "description": "Issues with the app's accuracy in calculating calories, including incorrect totals and missing food items",
+      "quotes": [
+       {
+        "id": "cal-80234a0ca2",
+        "text": "The app can't even do basic math to add up the calories correctly. I inputted 2 meals each around 400 calories and it calculate that to be a total if over 3,000 calories.",
+        "date": "2026-07-01"
+       }
+      ]
+     },
+     {
+      "rank": 13,
+      "theme_name": "Login problems",
+      "score": 51.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "login",
+       "stuck",
+       "page"
+      ],
+      "description": "Login problems",
+      "quotes": [
+       {
+        "id": "cal-679bc02e5b",
+        "text": "The app gets stuck on the login page. I can never log in",
+        "date": "2026-07-24"
+       }
+      ]
+     },
+     {
+      "rank": 14,
+      "theme_name": "Free trial issues",
+      "score": 51.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "free trial",
+       "charged",
+       "immediately"
+      ],
+      "description": "Problems with free trial periods",
+      "quotes": [
+       {
+        "id": "cal-9cb84017e6",
+        "text": "Went to use the free trial period and was imediatley charged for the month.",
+        "date": "2026-07-02"
+       }
+      ]
+     },
+     {
+      "rank": 15,
+      "theme_name": "App crashes after update",
+      "score": 47.5,
+      "n_reviews": 4,
+      "share": 0.013333333333333334,
+      "negativity": 1.0,
+      "recency": 0.5,
+      "frequency": 0.1,
+      "n_negative": 4,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "crashes",
+       "update",
+       "lag"
+      ],
+      "description": "The app becomes unstable or crashes after updates",
+      "quotes": [
+       {
+        "id": "cal-57e93b0212",
+        "text": "Absolute garbage. Is what I hate to say, because taking a photo of your good and (always correcting the results) being conscious of what you eat became my habit. The app lags more and more with each update to the point it's no longer convenient.",
+        "date": "2026-02-26"
+       },
+       {
+        "id": "cal-9228602f03",
+        "text": "I lost my streak for no reason. I never skipped a day, the app has bugs",
+        "date": "2026-09-10"
+       },
+       {
+        "id": "cal-2f9c9e4c29",
+        "text": "honestly tired of the lagging and glitches on this app. when im paying for an app for the whole year, I expect things to work correctly. its lame that its constantly acting up and glitching out.",
+        "date": "2026-07-02"
+       }
+      ]
+     },
+     {
+      "rank": 16,
+      "theme_name": "Calorie calculation inaccuracies",
+      "score": 47.5,
+      "n_reviews": 4,
+      "share": 0.013333333333333334,
+      "negativity": 1.0,
+      "recency": 0.5,
+      "frequency": 0.1,
+      "n_negative": 4,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "calories",
+       "inaccurate",
+       "miscalculation",
+       "reset"
+      ],
+      "description": "The app's calorie tracking or calculation is incorrect",
+      "quotes": [
+       {
+        "id": "cal-b8486a1417",
+        "text": "Does not calculate calories correctly. Showed calorie totals over the daily goal even though the food scanned in did not reflect that. Constantly having to re-adjust meals because for some reason it would reset each ingredient to a full serving. Clunky design that does not flow.\u2026",
+        "date": "2026-09-09"
+       },
+       {
+        "id": "cal-98b10d3245",
+        "text": "An absolute trash of an app presented with a nice UI. Seems to be quickly developed without thorough validation of data. The nutrition values are not calculated correctly most of the time. Changing values like protein amounts or calories sometimes doesn't work, and if it does it\u2026",
+        "date": "2026-03-27"
+       },
+       {
+        "id": "cal-3a50e326b7",
+        "text": "Extremely buggy. The AI gets the information completely wrong about 60% of the time, and fixing it becomes a giant struggle since half the behaviors break. I've reported many different bugs, some that'd be extremely easy to fix, yet they've fixed none. This is feeling more and\u2026",
+        "date": "2026-03-28"
+       }
+      ]
+     },
+     {
+      "rank": 17,
+      "theme_name": "Data loss and account issues",
+      "score": 45.0,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.5,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "data loss",
+       "account deleted",
+       "information gone"
+      ],
+      "description": "Problems with account data being deleted or lost after app usage",
+      "quotes": [
+       {
+        "id": "cal-52632fac44",
+        "text": "This app was accidentally deleted from my phone, I redownloaded it and logged into the account I pay for and all of my information is gone. I double checked and made sure it's the correct email with the subscription and all of my entries from over a month of recording, meals,\u2026",
+        "date": "2026-08-15"
+       },
+       {
+        "id": "cal-684c457c83",
+        "text": "Why don't you let me try out at least ONE ai picture analysis? So: Account deleted, App uninstalled, I might never come back. Waste of time.",
+        "date": "2026-04-17"
+       }
+      ]
+     },
+     {
+      "rank": 18,
+      "theme_name": "Customer support failures",
+      "score": 45.0,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.5,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "support issues",
+       "no response",
+       "email support broken"
+      ],
+      "description": "Poor customer support response and communication",
+      "quotes": [
+       {
+        "id": "cal-231a60ef41",
+        "text": "Pretty underbaked app. The set-up wizard was good, initial food logging seemed so-so. Weirdly inaccurate for stuff with available nutrition labels. When I tried to go into the settings to change my weight goal and see why the tracker wasn't updating my calorie goal with activity\u2026",
+        "date": "2026-03-30"
+       },
+       {
+        "id": "cal-8c8afd7f25",
+        "text": "terrible app and garbage customer support i have a problem with this app and they said they would look into it when I messaged them back 2 weeks later because I didn't hear anything from them they ignored me and didn't respond",
+        "date": "2026-09-09"
+       }
+      ]
+     },
+     {
+      "rank": 19,
+      "theme_name": "Widget functionality issues",
+      "score": 45.0,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.5,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "widget",
+       "calories",
+       "glitches",
+       "inconsistent"
+      ],
+      "description": "The widget feature is unreliable, with inconsistent calorie displays and frequent glitches",
+      "quotes": [
+       {
+        "id": "cal-932c72961a",
+        "text": "This needs a lot of work before it is worth $27 for the year. I paid the full year so now I feel like I have to use it even though it would be much more efficient and accurate if I just spoke my food into chatgpt. also the widget just quit working so now I no longer have that\u2026",
+        "date": "2026-09-12"
+       },
+       {
+        "id": "cal-9bc29cf9c5",
+        "text": "Is this app entirely ran on AI?? The widget feature is a nightmare, one day it shows 900 calories left and the other day it'll be 10k calories left?? Sometimes the app glitches so badly it's actually crazy. I won't use this app next year!!",
+        "date": "2026-05-17"
+       }
+      ]
+     },
+     {
+      "rank": 20,
+      "theme_name": "Food scanning and recognition problems",
+      "score": 45.0,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.5,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "food scanning",
+       "barcode recognition",
+       "image recognition"
+      ],
+      "description": "Issues with the app's ability to scan food items, recognize barcodes, or identify food from images",
+      "quotes": [
+       {
+        "id": "cal-94ab7ba172",
+        "text": "absolutely garbage tracker been using it for about 4 weeks now Ai is okay however bar codes are way off all the time .",
+        "date": "2026-04-13"
+       },
+       {
+        "id": "cal-54a93ece48",
+        "text": "worked great, until today. can't even scan spaghetti and tell what it is. trash app, trash company, don't waste your money on the premium.",
+        "date": "2026-10-19"
+       }
+      ]
+     },
+     {
+      "rank": 21,
+      "theme_name": "App crashes after update",
+      "score": 45.0,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.5,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "crashes",
+       "update",
+       "open"
+      ],
+      "description": "App crashes after update",
+      "quotes": [
+       {
+        "id": "cal-dc135c1744",
+        "text": "It was helpful for a little while now I can't even open it. It crashes every time I try to open it.",
+        "date": "2026-01-26"
+       },
+       {
+        "id": "cal-910be1ee59",
+        "text": "Downloaded and installed the app. Liked it enough to pay the $26/yr fee. Used it for about 6 months and it suddenly stopped working! Lost all my saved data! Reinstalled it and tried to log in. Just sits and spins. How do I get it fixed? I really liked it when it was working, but\u2026",
+        "date": "2026-10-04"
+       }
+      ]
+     },
+     {
+      "rank": 22,
+      "theme_name": "Inaccurate calorie counting",
+      "score": 45.0,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.5,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "inaccurate",
+       "calorie",
+       "count"
+      ],
+      "description": "Inaccurate calorie counting",
+      "quotes": [
+       {
+        "id": "cal-d8d43588bb",
+        "text": "Terrible product, gives such inaccurate calorie and volume count based on the photos given. Isn't that the whole point of this app? Requested a refund within 24 hours of purchase and the customer rep was useless, said they couldn't find the transaction even though I sent them\u2026",
+        "date": "2026-08-18"
+       },
+       {
+        "id": "cal-df057ba477",
+        "text": "calorie counts wildly inaccurate. no notification before ending free trial is tantamount to stealing imo. 0/10.",
+        "date": "2026-05-03"
+       }
+      ]
+     },
+     {
+      "rank": 23,
+      "theme_name": "Subscription pricing",
+      "score": 44.25,
+      "n_reviews": 5,
+      "share": 0.016666666666666666,
+      "negativity": 1.0,
+      "recency": 0.2,
+      "frequency": 0.125,
+      "n_negative": 5,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "subscription",
+       "paid",
+       "trial"
+      ],
+      "description": "Subscription pricing is problematic",
+      "quotes": [
+       {
+        "id": "cal-efb6b6cae7",
+        "text": "It says you have to pay for scanning.",
+        "date": "2026-02-18"
+       },
+       {
+        "id": "cal-a204d7edc1",
+        "text": "makes you go through a whole process then tells you you have to pay",
+        "date": "2026-01-14"
+       },
+       {
+        "id": "cal-ed560a483e",
+        "text": "the app was not bad but when I switched to Android from iPhone they forced me to purchase an extra annual subscription. this is robbing.",
+        "date": "2026-07-12"
+       }
+      ]
+     },
+     {
+      "rank": 24,
+      "theme_name": "Payment required after free trial",
+      "score": 44.17,
+      "n_reviews": 6,
+      "share": 0.02,
+      "negativity": 0.8333333333333334,
+      "recency": 0.5,
+      "frequency": 0.15,
+      "n_negative": 5,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "payment",
+       "free trial",
+       "paywall"
+      ],
+      "description": "Customers report being charged after a free trial period or not realizing payment is needed upfront",
+      "quotes": [
+       {
+        "id": "cal-571ed2675a",
+        "text": "annoying. puts you through all the info steps and then paywall. deleted",
+        "date": "2026-01-08"
+       },
+       {
+        "id": "cal-ae342cc025",
+        "text": "another required account and payment. these apps were free to use a year a go",
+        "date": "2026-04-05"
+       },
+       {
+        "id": "cal-8a8d4e553e",
+        "text": "js another one of those apps asking u to pay \u263a\ufe0f\u263a\ufe0f",
+        "date": "2026-10-11"
+       }
+      ]
+     },
+     {
+      "rank": 25,
+      "theme_name": "Inaccurate calorie scanning",
+      "score": 43.75,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 1.0,
+      "recency": 0.3333333333333333,
+      "frequency": 0.075,
+      "n_negative": 3,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "scans",
+       "inaccurate",
+       "wrong"
+      ],
+      "description": "Calorie scanning is inaccurate",
+      "quotes": [
+       {
+        "id": "cal-0d7ee71587",
+        "text": "I thought I had a trial period. I was charged $27 for a full year. This app isn't worth $5. The AI search is often wrong & hangs. Eating home made recipes you add each ingredient one by one. If you use ground turkey you have to edit every meal and then the calorie, fat and\u2026",
+        "date": "2026-08-29"
+       },
+       {
+        "id": "cal-5cddd81a60",
+        "text": "Inaccurate, basically just a wrapper of ChatGPT",
+        "date": "2026-02-10"
+       },
+       {
+        "id": "cal-37120be273",
+        "text": "AI sucks on this. I often have to adjust the info on it. even when it scans bar codes. definitely not worth paying for, you might as well just log it all yourself at this point.",
+        "date": "2026-01-15"
+       }
+      ]
+     },
+     {
+      "rank": 26,
+      "theme_name": "App crashes after update",
+      "score": 43.75,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 1.0,
+      "recency": 0.3333333333333333,
+      "frequency": 0.075,
+      "n_negative": 3,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "crashes",
+       "update",
+       "reinstall"
+      ],
+      "description": "The app crashes after updates, causing data loss and requiring reinstallation",
+      "quotes": [
+       {
+        "id": "cal-8e124243f2",
+        "text": "The App keeps crashing everytime I try to manually input my food intake. I have to keep uninstalling then reinstalling for it to work. The app finally stopped crashing!!! As of this week 2/5/2026",
+        "date": "2026-02-09"
+       },
+       {
+        "id": "cal-0632206e6b",
+        "text": "I continually lose my Daily streak even though I have logged meals from the previous day, it takes way too long to load saved information, and now it has changed my goal calories without me asking and will not save when I change them back.",
+        "date": "2026-07-22"
+       },
+       {
+        "id": "cal-a6cb80cf02",
+        "text": "can't sign in. give me my money back",
+        "date": "2026-04-15"
+       }
+      ]
+     },
+     {
+      "rank": 27,
+      "theme_name": "AI food scanning inaccuracies",
+      "score": 42.5,
+      "n_reviews": 4,
+      "share": 0.013333333333333334,
+      "negativity": 0.75,
+      "recency": 0.75,
+      "frequency": 0.1,
+      "n_negative": 3,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "scanning inaccurate",
+       "photo results off",
+       "food scanning useless"
+      ],
+      "description": "Issues with the AI-powered food scanning feature providing inaccurate nutritional data",
+      "quotes": [
+       {
+        "id": "cal-be774e74e7",
+        "text": "I took a picture of 3 eggs and it said there was 2... I tried to contact support about canceling and getting a refund (after only a few days of using this app) and they have not responded over a week later. Do not recommend. Also it does not let you choose the exact grams of the\u2026",
+        "date": "2026-01-09"
+       },
+       {
+        "id": "cal-2e6a4e1158",
+        "text": "I have been using this app for almost 3 months on Premium. It has helped me track and be mindful of my calories however, the AI scanner doesn't work super well. I have to correct most things which is easy enough but a bit tedious. I don't think it's very good at calculating\u2026",
+        "date": "2026-08-27"
+       },
+       {
+        "id": "cal-ee48a5568c",
+        "text": "Awful. AI photos feature results are WAAAYYY off! I really wanted to like this app so I didn't have to weigh all my ingredients but it simply doesn't work. 9 out of 10 times I've used the photo feature I've been really surprised by the results and when cross checking against\u2026",
+        "date": "2026-08-08"
+       }
+      ]
+     },
+     {
+      "rank": 28,
+      "theme_name": "Subscription and payment problems",
+      "score": 41.67,
+      "n_reviews": 12,
+      "share": 0.04,
+      "negativity": 0.5833333333333334,
+      "recency": 0.4166666666666667,
+      "frequency": 0.3,
+      "n_negative": 7,
+      "n_neutral": 5,
+      "n_positive": 0,
+      "keywords": [
+       "subscription issues",
+       "payment problems",
+       "billing errors"
+      ],
+      "description": "Issues with subscription payments, billing, and payment processing",
+      "quotes": [
+       {
+        "id": "cal-a60e7303e5",
+        "text": "DO NOT SUBS! Worst app ever 1/5 - i had worst experience on their email support. wont give me refund. their free 3 day trial is a trap. $26 is not something you could earn here in 1 day. it would take at least whole week to earn that. I have to do OT's and weekend shift just to\u2026",
+        "date": "2026-03-14"
+       },
+       {
+        "id": "cal-403a847ba9",
+        "text": "app is garbage. doesn't work the day you pay for it. $30 wasted!",
+        "date": "2026-01-12"
+       },
+       {
+        "id": "cal-526d1efeb2",
+        "text": "the application is great, but i really need the possibility just to type to the ai(without photo or logged meal).",
+        "date": "2026-02-25"
+       }
+      ]
+     },
+     {
+      "rank": 29,
+      "theme_name": "Subscription pricing model",
+      "score": 41.67,
+      "n_reviews": 6,
+      "share": 0.02,
+      "negativity": 0.8333333333333334,
+      "recency": 0.3333333333333333,
+      "frequency": 0.15,
+      "n_negative": 5,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "subscription",
+       "pay",
+       "trial",
+       "refund"
+      ],
+      "description": "Issues with the cost of the subscription or payment model",
+      "quotes": [
+       {
+        "id": "cal-289535aed9",
+        "text": "you have to put in your credit card info to use the app, even if trying for free scummy practice to capture payment in hopes you will forget to cancel the trial",
+        "date": "2026-10-22"
+       },
+       {
+        "id": "cal-e023c829db",
+        "text": "the fact that you have to pay for this app just proves the goal isn't to actually help people but to just get their money. disgusting. it's quite a shame as i really needed an app like this. this creator needs to lower their ego. its not like this app is solving world hunger\u2026",
+        "date": "2026-01-22"
+       },
+       {
+        "id": "cal-93e8e617bd",
+        "text": "didn't even get past logging in. $10-30 a month for something you can do with a pen and paper, or that other apps do just as well for free is insane.",
+        "date": "2026-10-19"
+       }
+      ]
+     },
+     {
+      "rank": 30,
+      "theme_name": "App functionality after update",
+      "score": 39.45,
+      "n_reviews": 25,
+      "share": 0.08333333333333333,
+      "negativity": 0.2,
+      "recency": 0.08,
+      "frequency": 0.625,
+      "n_negative": 5,
+      "n_neutral": 5,
+      "n_positive": 15,
+      "keywords": [
+       "update",
+       "functionality",
+       "broken"
+      ],
+      "description": "App functionality after update",
+      "quotes": [
+       {
+        "id": "cal-90b09fc34f",
+        "text": "It is a very Good app they help me to lose weight in 1 month",
+        "date": "2026-03-01"
+       },
+       {
+        "id": "cal-0ac0c61f63",
+        "text": "I thinks it's good for me and you",
+        "date": "2026-01-13"
+       },
+       {
+        "id": "cal-b16ded60f3",
+        "text": "nice very informative app",
+        "date": "2026-04-10"
+       }
+      ]
+     },
+     {
+      "rank": 31,
+      "theme_name": "App performance and stability issues",
+      "score": 38.75,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.075,
+      "n_negative": 3,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "slow loading",
+       "crashes",
+       "data loss"
+      ],
+      "description": "Slow loading, crashes, freezes, or data loss during app usage",
+      "quotes": [
+       {
+        "id": "cal-5da40e8331",
+        "text": "It works like it says but logging food and taking pictures takes quite a bit of time recently, and most of the time, after opening the app everything takes a while for it to load the hot streak and foods you already uploaded. It's very annoying and gets old really fast.\u2026",
+        "date": "2026-05-11"
+       },
+       {
+        "id": "cal-d45211dac6",
+        "text": "The app works great and I find the estimates quite accurate compared to when I weigh things precisely on my food scale, and I like how it also integrates to my fitness apps to credit calories burned. However, I'm only giving 4 stars because it frequently gets stuck at 90% and I\u2026",
+        "date": "2026-01-30"
+       },
+       {
+        "id": "cal-21d79fe3a9",
+        "text": "hello? hellooooo. anybody going to help? widget won't install. for $25, widget needs to work. no good. may ask for money back",
+        "date": "2026-05-06"
+       }
+      ]
+     },
+     {
+      "rank": 32,
+      "theme_name": "Subscription billing issues",
+      "score": 38.75,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.075,
+      "n_negative": 3,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "billing",
+       "subscription",
+       "refund"
+      ],
+      "description": "Subscription billing issues",
+      "quotes": [
+       {
+        "id": "cal-ab07506760",
+        "text": "Having issues with the app not storing info and customer support doesn't offer any support or solution to my issues. Waste of money and time. Now the time has lapsed for a refund and they will not help with the refund.",
+        "date": "2026-06-10"
+       },
+       {
+        "id": "cal-f73da7b650",
+        "text": "Extremely disappointed with the billing and refund process! I was charged THB 1,100.00 for a yearly subscription I didn't intend to keep. When I contacted support, they just pushed me to Google Play. Then Google Play denied the refund request. It's a frustrating loop where\u2026",
+        "date": "2026-01-28"
+       },
+       {
+        "id": "cal-908b49f4a8",
+        "text": "the recurring bill of $29.99 per month even after you quit using the App they keep charging you til you can find a way to unsubscribe. good luck with that. stay away from this App. it's trash",
+        "date": "2026-01-16"
+       }
+      ]
+     },
+     {
+      "rank": 33,
+      "theme_name": "User interface and navigation",
+      "score": 37.5,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "interface",
+       "navigation",
+       "sorting",
+       "cumbersome"
+      ],
+      "description": "The app's interface is cumbersome, with poor navigation and sorting options",
+      "quotes": [
+       {
+        "id": "cal-b823d4d4e4",
+        "text": "Please update the app to allow us to filter and sort our saved foods. I have 70 saved entries and counting and every day I have to scroll all over the place to locate certain things. At the very least there needs to be a way to sort alphabetically.",
+        "date": "2026-04-16"
+       },
+       {
+        "id": "cal-15cd240c94",
+        "text": "Constant mistakes, cumbersome interface, bad detection",
+        "date": "2026-06-03"
+       }
+      ]
+     },
+     {
+      "rank": 34,
+      "theme_name": "Login and account creation problems",
+      "score": 37.5,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "login",
+       "account creation",
+       "skip account"
+      ],
+      "description": "Difficulties with creating accounts, logging in, or skipping account setup steps",
+      "quotes": [
+       {
+        "id": "cal-af6c4348cb",
+        "text": "im having trouble skiping the create an account thing. i tried to make one but it does not work and when i try to skip it also deas not work. im waiting for you guys to fix this",
+        "date": "2026-06-28"
+       },
+       {
+        "id": "cal-f60a23f0e8",
+        "text": "buggy, why does it search with every key press? just let me hit enter.",
+        "date": "2026-06-10"
+       }
+      ]
+     },
+     {
+      "rank": 35,
+      "theme_name": "Excessive push notifications",
+      "score": 37.5,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "push",
+       "notifications",
+       "frequency"
+      ],
+      "description": "Excessive push notifications",
+      "quotes": [
+       {
+        "id": "cal-596b26b375",
+        "text": "Would be 5 until latest update, but now I get a push to use the app so frequently I'm starting to resent it. And you can't turn it off in the app! Update 05/27. Oh my god. Stop sending me the SAME SEVEN PUSH NOTIFICATIONS.",
+        "date": "2026-05-27"
+       },
+       {
+        "id": "cal-ed7a80d108",
+        "text": "What happened to this app? I loved this app. Not 100% accurate but close enough for me.... but what's with all the push notifications all of a sudden. Every 15 minutes I get a notification that Chelsea lost 15 lbs....I dont give a damn what Chelsea lost. And additionally. The\u2026",
+        "date": "2026-05-12"
+       }
+      ]
+     },
+     {
+      "rank": 36,
+      "theme_name": "Image recognition accuracy",
+      "score": 37.5,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "image recognition",
+       "accuracy",
+       "wrong labels"
+      ],
+      "description": "Accuracy of food image recognition",
+      "quotes": [
+       {
+        "id": "cal-76ccf99b2e",
+        "text": "This has to be some of the worst image recognition AI I've ever seen. It's been consistently wrong, unable to parse most labels (try different lighting/ angles). Not allowed to update/correct most of the incorrect data, for unknown reasons. In comparison, I have given my food\u2026",
+        "date": "2026-01-10"
+       },
+       {
+        "id": "cal-dccd77473a",
+        "text": "doesn't know how to correctly count the amount of food you have in plates.",
+        "date": "2026-03-09"
+       }
+      ]
+     },
+     {
+      "rank": 37,
+      "theme_name": "Missing features",
+      "score": 37.08,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 0.6666666666666666,
+      "recency": 0.6666666666666666,
+      "frequency": 0.075,
+      "n_negative": 2,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "missing",
+       "water tracking",
+       "fluid ounces",
+       "basic features"
+      ],
+      "description": "The app lacks essential features that users expect",
+      "quotes": [
+       {
+        "id": "cal-328aea74c7",
+        "text": "doesn't track half of the stuff. Water doesn't work either for tracking daily fluid ounces. Pretty basic stuff that doesn't seem to work",
+        "date": "2026-07-25"
+       },
+       {
+        "id": "cal-9e96676c35",
+        "text": "NEVER USE A FOOD CALCULATOR THAT ASKS YOU TO PAY A SUBSCRIPTION FEE. Calculating your own nutrition intake is something you can do easily with the notepad app, or even a pen and paper. Yes it will take a little more time and yes you have to do math, but it's worth saving over 40\u2026",
+        "date": "2026-01-07"
+       },
+       {
+        "id": "cal-601be29ecb",
+        "text": "can we get the app free with no ai?",
+        "date": "2026-09-10"
+       }
+      ]
+     },
+     {
+      "rank": 38,
+      "theme_name": "Sync issues with health platforms",
+      "score": 36.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "sync",
+       "Samsung",
+       "health"
+      ],
+      "description": "App doesn't sync with health platforms",
+      "quotes": [
+       {
+        "id": "cal-b2ce36d7ec",
+        "text": "doesn't sync with Samsung health",
+        "date": "2026-04-24"
+       }
+      ]
+     },
+     {
+      "rank": 39,
+      "theme_name": "Photo feature limitations",
+      "score": 36.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "photo",
+       "scanning",
+       "AI detection",
+       "accuracy"
+      ],
+      "description": "Issues with the app's photo scanning or food recognition feature",
+      "quotes": [
+       {
+        "id": "cal-4f291cbce5",
+        "text": "you must pay to use the photo feature",
+        "date": "2026-01-19"
+       }
+      ]
+     },
+     {
+      "rank": 40,
+      "theme_name": "UI/UX design issues",
+      "score": 36.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "UI",
+       "UX",
+       "clunky",
+       "design"
+      ],
+      "description": "Problems with the user interface or user experience",
+      "quotes": [
+       {
+        "id": "cal-581d8d8fa3",
+        "text": "hi team just wanted to let you know that when I downloaded the app all of the text was white which merged in with the white background and so it was SUPER hard to read and answer the questions , even in the calorie tracking thing when I try to take a pic , the screen goes\u2026",
+        "date": "2026-06-03"
+       }
+      ]
+     },
+     {
+      "rank": 41,
+      "theme_name": "Data loss and account issues",
+      "score": 36.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "data loss",
+       "account",
+       "persistence",
+       "edits"
+      ],
+      "description": "Customers experience data loss, account issues, and problems with data persistence",
+      "quotes": [
+       {
+        "id": "cal-615fbaaf3b",
+        "text": "I have no idea what happened. but, after one week, I lost all the food I recorded. None, nada is saved in my app. They already took one year worth of membership fee. My next fee is due March 31st, 2027. I don't even know what to think. Especially when there are two apps doing\u2026",
+        "date": "2026-04-08"
+       }
+      ]
+     },
+     {
+      "rank": 42,
+      "theme_name": "Feature limitations for students",
+      "score": 36.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "students",
+       "subscription",
+       "price",
+       "access"
+      ],
+      "description": "Students face limitations due to the subscription model, making the app inaccessible without payment",
+      "quotes": [
+       {
+        "id": "cal-6933ed1b22",
+        "text": "to use it you need money, not applicable for students like me",
+        "date": "2026-01-23"
+       }
+      ]
+     },
+     {
+      "rank": 43,
+      "theme_name": "Meal planning and recipe features",
+      "score": 36.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "meal planning",
+       "meal maker",
+       "ingredient amounts"
+      ],
+      "description": "Issues with meal planning, recipe generation, or ingredient tracking in meal prep scenarios",
+      "quotes": [
+       {
+        "id": "cal-caea180120",
+        "text": "App works good except the one thing I wanted to do. I started meal prepping and wanted to use the meal maker option. When the meal is made, it uses the default ingredient amounts rather than the inputted amounts which throws off the calorie tracker. I contacted support about\u2026",
+        "date": "2026-04-14"
+       }
+      ]
+     },
+     {
+      "rank": 44,
+      "theme_name": "Unintended subscription conversion",
+      "score": 36.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "subscription",
+       "free",
+       "trial"
+      ],
+      "description": "Unintended subscription conversion",
+      "quotes": [
+       {
+        "id": "cal-6f3c46024a",
+        "text": "forced to subscribe when opting for free trial. I went through the sign up for free trial journey but instead of doing so it signed me up for the yearly subscription.",
+        "date": "2026-02-21"
+       }
+      ]
+     },
+     {
+      "rank": 45,
+      "theme_name": "Missing feature: Edit food entries",
+      "score": 36.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "edit",
+       "food",
+       "entries"
+      ],
+      "description": "Missing feature: Edit food entries",
+      "quotes": [
+       {
+        "id": "cal-1cdfae6ad8",
+        "text": "love this app and the ease of using it however when you make an entry but need to change some of the totals for nutrition such as protein, carbs or fat, the grand total for daily allowance is still showing what the app initially entered, not what your revision is. makes\u2026",
+        "date": "2026-04-23"
+       }
+      ]
+     },
+     {
+      "rank": 46,
+      "theme_name": "App performance issues",
+      "score": 36.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "lag",
+       "slow",
+       "stuck"
+      ],
+      "description": "App performance issues",
+      "quotes": [
+       {
+        "id": "cal-fe6cd806b4",
+        "text": "Absolute waste of money. I subscribed for a year and I\u2019m already disappointed after just one month. Barcode scanning barely works, the app lags constantly, and even opening it takes too long. Photo analysis often disappears after leaving the app, and macro calculations are\u2026",
+        "date": "2026-02-03"
+       }
+      ]
+     },
+     {
+      "rank": 47,
+      "theme_name": "App crashes after update",
+      "score": 35.0,
+      "n_reviews": 4,
+      "share": 0.013333333333333334,
+      "negativity": 0.75,
+      "recency": 0.25,
+      "frequency": 0.1,
+      "n_negative": 3,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "crashes",
+       "update",
+       "resetting"
+      ],
+      "description": "The app crashes after update",
+      "quotes": [
+       {
+        "id": "cal-2a4df35b73",
+        "text": "i like the setup and the input and goal system. but its constantly crashing, and the ai scanner about half the time puts in ridiculous number, like 1000 cal for a glass of milk or 2 cal for a burger or something. i dont mind manually editing but the crashing and resetting my\u2026",
+        "date": "2026-01-26"
+       },
+       {
+        "id": "cal-1bad384577",
+        "text": "The app is very glitchy and inconsistent. It's a 50/50 hit or miss a lot of the time. It might not be able to tell the difference between a chunk of pork and a bread roll. You can also enter the same meal multiple times and the calorie count will be different each time sometimes\u2026",
+        "date": "2026-09-18"
+       },
+       {
+        "id": "cal-24b0279e02",
+        "text": "I would be interested in purchasing the yearly subscription if the app wouldn't crash every time I try to open it.",
+        "date": "2026-01-18"
+       }
+      ]
+     },
+     {
+      "rank": 48,
+      "theme_name": "Missing or broken features",
+      "score": 35.0,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 0.5,
+      "recency": 1.0,
+      "frequency": 0.05,
+      "n_negative": 1,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "missing features",
+       "broken features",
+       "no options"
+      ],
+      "description": "Features that are missing or not functioning as expected",
+      "quotes": [
+       {
+        "id": "cal-449b02934a",
+        "text": "I want to know where the feature for changing the speed of which you can lose weight? initially set it for moderate then changed it to a little slower, now there in no option anywhere to change it.",
+        "date": "2026-10-07"
+       },
+       {
+        "id": "cal-f71ccddc5d",
+        "text": "Great app but there's a bug when you create meal. The serving multiplier doesn't seem to work properly. For example, if I want 1.5 servings of a certain item in my meal and I create the meal with that 1.5 servings, it'll calculate the macros and calories correctly for that meal.\u2026",
+        "date": "2026-09-07"
+       }
+      ]
+     },
+     {
+      "rank": 49,
+      "theme_name": "Streak reset and tracking errors",
+      "score": 32.08,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 0.6666666666666666,
+      "recency": 0.3333333333333333,
+      "frequency": 0.075,
+      "n_negative": 2,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "streak reset",
+       "calorie tracking errors",
+       "tracking issues"
+      ],
+      "description": "Problems with streaks resetting and inaccurate calorie tracking",
+      "quotes": [
+       {
+        "id": "cal-b59df739e9",
+        "text": "After weeks of use, this app has become buggy and slow to load. Despite religiously entering my meals every day, I also kept losing my streak. I tried raising my concern through the support email feature, but I never received a response. Definitely a disappointing experience and\u2026",
+        "date": "2026-09-08"
+       },
+       {
+        "id": "cal-c144a5fb37",
+        "text": "the break downs has been off I have had to go in and change them but all in all I really like it because I thought I was eating better than I was but alot of food didnt have as much protein and fiber as I thought which I needed",
+        "date": "2026-04-06"
+       },
+       {
+        "id": "cal-2f119e0fe1",
+        "text": "things don't add up! as I log food, when I add up a macro or calories given on the food log, it's far off from the day's total summary given at the top. IE: app said I'd had 1368 calories but when I add up the calories from all my logged food it was actually 1133. it said 144\u2026",
+        "date": "2026-03-11"
+       }
+      ]
+     },
+     {
+      "rank": 50,
+      "theme_name": "Inaccurate food tracking",
+      "score": 32.08,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 0.6666666666666666,
+      "recency": 0.3333333333333333,
+      "frequency": 0.075,
+      "n_negative": 2,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "inaccurate",
+       "food tracking",
+       "detection",
+       "portion"
+      ],
+      "description": "The app's food tracking features are inaccurate, with poor recognition of food items and portion sizes",
+      "quotes": [
+       {
+        "id": "cal-727962a6ae",
+        "text": "Honestly don't see much reason to use this. The so called \"AI\" consistently wrongly identify dishes and portion size, that it's more efficient inputting food data manually. The nutrition database have way too many data for food item with similar name, but ironically lacked info\u2026",
+        "date": "2026-03-08"
+       },
+       {
+        "id": "cal-46ad28919a",
+        "text": "app is okay for calorie counting but not accurate. I am also currently having issues with the step counter it almost triples my steps,so that's useless, and customer service is no help. It has been 3 weeks, and updates on remedy",
+        "date": "2026-03-09"
+       },
+       {
+        "id": "cal-8549327bdf",
+        "text": "it's nice when it works. it doesn't always let you add food",
+        "date": "2026-09-07"
+       }
+      ]
+     },
+     {
+      "rank": 51,
+      "theme_name": "Pricing model",
+      "score": 32.08,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 0.6666666666666666,
+      "recency": 0.3333333333333333,
+      "frequency": 0.075,
+      "n_negative": 2,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "price",
+       "money",
+       "cost"
+      ],
+      "description": "Payment model and cost structure",
+      "quotes": [
+       {
+        "id": "cal-20e81c4277",
+        "text": "verry bad is it if it not tack money it will be good app but it is soo help full i can not try it because I not have much money \ud83e\udd79\ud83e\udd79\ud83e\udd79\ud83e\udd79",
+        "date": "2026-09-04"
+       },
+       {
+        "id": "cal-ce05979bd6",
+        "text": "it's a paid app",
+        "date": "2026-01-24"
+       },
+       {
+        "id": "cal-67e230fe22",
+        "text": "it's not free and very boring",
+        "date": "2026-04-22"
+       }
+      ]
+     },
+     {
+      "rank": 52,
+      "theme_name": "Positive feedback on app",
+      "score": 30.45,
+      "n_reviews": 22,
+      "share": 0.07333333333333333,
+      "negativity": 0.045454545454545456,
+      "recency": 0.09090909090909091,
+      "frequency": 0.55,
+      "n_negative": 1,
+      "n_neutral": 6,
+      "n_positive": 15,
+      "keywords": [
+       "good",
+       "helped",
+       "easy"
+      ],
+      "description": "Positive feedback on app functionality",
+      "quotes": [
+       {
+        "id": "cal-fc23769a03",
+        "text": "great app helped me lose weight",
+        "date": "2026-02-10"
+       },
+       {
+        "id": "cal-31787b9a59",
+        "text": "helped me a lot",
+        "date": "2026-05-31"
+       },
+       {
+        "id": "cal-8f15cd701d",
+        "text": "it is a good application for best diet purpose",
+        "date": "2026-02-10"
+       }
+      ]
+     },
+     {
+      "rank": 53,
+      "theme_name": "App features and user experience",
+      "score": 28.63,
+      "n_reviews": 21,
+      "share": 0.07,
+      "negativity": 0.047619047619047616,
+      "recency": 0.047619047619047616,
+      "frequency": 0.525,
+      "n_negative": 1,
+      "n_neutral": 5,
+      "n_positive": 15,
+      "keywords": [
+       "easy use",
+       "user experience",
+       "helpful"
+      ],
+      "description": "Positive feedback on the app's design, ease of use, or helpful features",
+      "quotes": [
+       {
+        "id": "cal-7a12661f11",
+        "text": "best app for calorie tracker",
+        "date": "2026-05-17"
+       },
+       {
+        "id": "cal-e9add3b1e8",
+        "text": "very nice worth it",
+        "date": "2026-04-09"
+       },
+       {
+        "id": "cal-0854a8d7cd",
+        "text": "Really useful because they ask every purposefull point",
+        "date": "2026-03-13"
+       }
+      ]
+     },
+     {
+      "rank": 54,
+      "theme_name": "Streak tracking inaccuracies",
+      "score": 27.5,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 0.5,
+      "recency": 0.5,
+      "frequency": 0.05,
+      "n_negative": 1,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "streak tracking",
+       "broken streaks",
+       "incorrect streaks"
+      ],
+      "description": "Problems with the app's streak tracking system, where streaks are broken incorrectly or not reported",
+      "quotes": [
+       {
+        "id": "cal-f005c3eef4",
+        "text": "I has a bad habit of breaking streaks of logging food even tho it shows I never broke it",
+        "date": "2026-08-09"
+       },
+       {
+        "id": "cal-00800934e6",
+        "text": "thought it would be better, gets a lot of things wrong. keeps some macros after editing results. keeps dropping my streak even though I'm not missing days. does get some things right and I'm still going to use it though",
+        "date": "2026-06-09"
+       }
+      ]
+     },
+     {
+      "rank": 55,
+      "theme_name": "App functionality for specific user groups",
+      "score": 27.5,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 0.5,
+      "recency": 0.5,
+      "frequency": 0.05,
+      "n_negative": 1,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "user groups",
+       "kids",
+       "genz"
+      ],
+      "description": "Issues related to the app's suitability for certain demographics or user needs",
+      "quotes": [
+       {
+        "id": "cal-1c7d5492e0",
+        "text": "u have to pay money and I don't have that because I am a kid",
+        "date": "2026-11-16"
+       },
+       {
+        "id": "cal-0e3712a01f",
+        "text": "this app is very good for genz",
+        "date": "2026-05-18"
+       }
+      ]
+     },
+     {
+      "rank": 56,
+      "theme_name": "Poor photo scanning",
+      "score": 27.5,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 0.5,
+      "recency": 0.5,
+      "frequency": 0.05,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 1,
+      "keywords": [
+       "scanning",
+       "photo",
+       "food"
+      ],
+      "description": "Poor photo scanning",
+      "quotes": [
+       {
+        "id": "cal-b6cbac1f28",
+        "text": "poor picture scanning feature, couldn't get my food scanned well",
+        "date": "2026-09-25"
+       },
+       {
+        "id": "cal-9a3606a7a5",
+        "text": "I love it but you can't type in food and sometimes the app can't calculate the food you scan. You can't tell the app if you ate less than a serving. It's pretty fun though.",
+        "date": "2026-03-05"
+       }
+      ]
+     },
+     {
+      "rank": 57,
+      "theme_name": "Positive user experience",
+      "score": 27.25,
+      "n_reviews": 20,
+      "share": 0.06666666666666667,
+      "negativity": 0.0,
+      "recency": 0.15,
+      "frequency": 0.5,
+      "n_negative": 0,
+      "n_neutral": 4,
+      "n_positive": 16,
+      "keywords": [
+       "helpful",
+       "easy",
+       "effective",
+       "good"
+      ],
+      "description": "Users find the app helpful, easy to use, or effective",
+      "quotes": [
+       {
+        "id": "cal-084939c1ce",
+        "text": "other tracking apps were trash and asked for premium but cal Ai made it easier for me to bulk",
+        "date": "2026-06-08"
+       },
+       {
+        "id": "cal-ad8a5fb7b3",
+        "text": "the best tracking app",
+        "date": "2026-06-13"
+       },
+       {
+        "id": "cal-91536404ac",
+        "text": "the best \ud83d\udc4c app",
+        "date": "2026-05-15"
+       }
+      ]
+     },
+     {
+      "rank": 58,
+      "theme_name": "Positive feedback on weight loss",
+      "score": 25.42,
+      "n_reviews": 15,
+      "share": 0.05,
+      "negativity": 0.13333333333333333,
+      "recency": 0.13333333333333333,
+      "frequency": 0.375,
+      "n_negative": 2,
+      "n_neutral": 1,
+      "n_positive": 12,
+      "keywords": [
+       "weight loss",
+       "health",
+       "improvement",
+       "success"
+      ],
+      "description": "Customers report positive outcomes in weight loss and health improvements",
+      "quotes": [
+       {
+        "id": "cal-db142bd8f3",
+        "text": "It's a great app for someone tht need to gain there weight",
+        "date": "2026-03-03"
+       },
+       {
+        "id": "cal-8bfcaf50d3",
+        "text": "I can't wait to loss 7kgs",
+        "date": "2026-01-25"
+       },
+       {
+        "id": "cal-19da1e3efa",
+        "text": "this app is really good and it helps you lose weight i was 203 pounds at 13 and now im at 165 at 13 I set my goal at 173 but I went more down then that",
+        "date": "2026-03-15"
+       }
+      ]
+     },
+     {
+      "rank": 59,
+      "theme_name": "Subscription pricing",
+      "score": 20.0,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 0.5,
+      "recency": 0.0,
+      "frequency": 0.05,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 1,
+      "keywords": [
+       "subscription",
+       "price",
+       "paid"
+      ],
+      "description": "Pricing and payment model for subscriptions",
+      "quotes": [
+       {
+        "id": "cal-46db5d9421",
+        "text": "will say this app is great. was skeptical at first because I tried another app and it wasn't right. It set the calorie and carbs so high that I wasn't losing weight. this app is great and the yearly subscription is 29.99, but I have lost a lot of weight since having it 20+ lbs\u2026",
+        "date": "2026-01-18"
+       },
+       {
+        "id": "cal-dd87ed5477",
+        "text": "Seem legit but to money hungry and does not allow you to start tracking without purchasing their subscription.",
+        "date": "2026-05-10"
+       }
+      ]
+     },
+     {
+      "rank": 60,
+      "theme_name": "Positive feedback on weight loss",
+      "score": 18.75,
+      "n_reviews": 15,
+      "share": 0.05,
+      "negativity": 0.0,
+      "recency": 0.0,
+      "frequency": 0.375,
+      "n_negative": 0,
+      "n_neutral": 5,
+      "n_positive": 10,
+      "keywords": [
+       "weight loss",
+       "helped",
+       "good for losing weight"
+      ],
+      "description": "General praise for the app's effectiveness in weight loss",
+      "quotes": [
+       {
+        "id": "cal-17653e9137",
+        "text": "it helped me , thanks cal AI \ud83d\udd25\ud83d\udc9e",
+        "date": "2026-06-08"
+       },
+       {
+        "id": "cal-d35d818722",
+        "text": "I am trying it from all content creature so i am trying just so i can loss some weight i be doing this for 30 days and will bring the result to you guys by the end of my journey",
+        "date": "2026-03-07"
+       },
+       {
+        "id": "cal-bcfc0bee02",
+        "text": "best for losing weight",
+        "date": "2026-01-21"
+       }
+      ]
+     },
+     {
+      "rank": 61,
+      "theme_name": "User experience and interface",
+      "score": 10.0,
+      "n_reviews": 8,
+      "share": 0.02666666666666667,
+      "negativity": 0.0,
+      "recency": 0.0,
+      "frequency": 0.2,
+      "n_negative": 0,
+      "n_neutral": 5,
+      "n_positive": 3,
+      "keywords": [
+       "confusing",
+       "interface",
+       "easy"
+      ],
+      "description": "Usability and interface design issues",
+      "quotes": [
+       {
+        "id": "cal-57c0ae2bc1",
+        "text": "Decent App but confusing to use at times",
+        "date": "2026-06-10"
+       },
+       {
+        "id": "cal-446a75a167",
+        "text": "this is good app If u want to lose weight and I recommend it",
+        "date": "2026-01-29"
+       },
+       {
+        "id": "cal-9ba6af7f31",
+        "text": "I'm going to test this out and give future review if it worked!",
+        "date": "2026-04-16"
+       }
+      ]
      }
     ],
     "weights_used": {
@@ -3405,6 +5102,473 @@
         "date": "2026-10-18"
        }
       ]
+     },
+     {
+      "rank": 9,
+      "theme_name": "Font size and readability problems",
+      "score": 37.12,
+      "n_reviews": 5,
+      "share": 0.016666666666666666,
+      "negativity": 0.8,
+      "recency": 0.4,
+      "frequency": 0.0625,
+      "n_negative": 4,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "font size",
+       "readability",
+       "zoom"
+      ],
+      "description": "Small font sizes that make the app difficult to read, requiring zoom.",
+      "quotes": [
+       {
+        "id": "esp-c97140cdec",
+        "text": "Fonts are way too small. Gives users option to zoom in or make font bigger. it's the only app on my phone that I have issues reading properly due to font size.",
+        "date": "2026-09-14"
+       },
+       {
+        "id": "esp-380e34083d",
+        "text": "font is too small. offer a service to auto set team before the first game of week just like the previous NFL app",
+        "date": "2026-09-15"
+       },
+       {
+        "id": "esp-618aa6cbe4",
+        "text": "the ui is not great.. small font and can't do the projections for the season.. not good",
+        "date": "2026-09-16"
+       }
+      ]
+     },
+     {
+      "rank": 10,
+      "theme_name": "Lack of updates or improvements",
+      "score": 36.88,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.0375,
+      "n_negative": 3,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "updates",
+       "improvements",
+       "lack of updates"
+      ],
+      "description": "The app has not received meaningful updates or improvements since the last version.",
+      "quotes": [
+       {
+        "id": "esp-8dc8025f73",
+        "text": "It's complete trash compared to the greatness of the NFL Fantasy App. Difficult to use I can't find anything. It's just so bland, no flavor at all in the app. It's literally burnt toast! We as a strong Fantasy community did not ask for anything new, we loved that app, everything\u2026",
+        "date": "2026-09-18"
+       },
+       {
+        "id": "esp-7378c4614a",
+        "text": "Forced to use this app after ESPN acquired the NFL Fantasy app. NFL was a far superior app. It was clean and easy to navigate. This ESPN app is over complicated. I've used other fantasy apps as well, and this is probably the worst.",
+        "date": "2026-09-24"
+       },
+       {
+        "id": "esp-4446389c68",
+        "text": "A massive downgrade from the old nfl fantasy app. Who designed the UI and UX should be sacked",
+        "date": "2026-09-06"
+       }
+      ]
+     },
+     {
+      "rank": 11,
+      "theme_name": "Notification problems",
+      "score": 36.25,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.025,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "notifications",
+       "spam",
+       "overwhelming",
+       "inappropriate"
+      ],
+      "description": "Excessive or irrelevant notifications that interfere with user experience.",
+      "quotes": [
+       {
+        "id": "esp-f2f3c36d6c",
+        "text": "It would be great if I could pick and choose which notifications I get. I don't need league news about players I don't have on my team, I don't need literally 25+ notifications on Sunday afternoon because one of my players is in the redzone, I don't need the notification I got\u2026",
+        "date": "2026-09-23"
+       },
+       {
+        "id": "esp-f75f83d9a3",
+        "text": "Notifications are designed to allow ESPN to advertise their nonsense in order for you to get breaking news updates on players. Additionally Sleeper has the better UI and better stats/filtering. Stop telling me to make weekly picks or set my lineup for the Steelers Browns game. I\u2026",
+        "date": "2026-10-01"
+       }
+      ]
+     },
+     {
+      "rank": 12,
+      "theme_name": "Accessibility features limitations",
+      "score": 35.62,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.0125,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "accessibility",
+       "zoom",
+       "vision impaired"
+      ],
+      "description": "Lack of features to assist users with visual impairments.",
+      "quotes": [
+       {
+        "id": "esp-e9f6562dcb",
+        "text": "This app is very hard to read, especially with the background colors that are used with more darkness than light. There is No ZOOM feature to make it easier for those who have vision impaired issues to read the content. I preferred the NFL App over this ESPN application \ud83d\udcaf\u203c\ufe0f",
+        "date": "2026-09-23"
+       }
+      ]
+     },
+     {
+      "rank": 13,
+      "theme_name": "Subscription and pricing concerns",
+      "score": 35.62,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 0.0,
+      "frequency": 0.0125,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "subscription",
+       "payment",
+       "cost"
+      ],
+      "description": "Problems with subscription models, pricing, or payment processes.",
+      "quotes": [
+       {
+        "id": "esp-d22a720cab",
+        "text": "The video player is still trash, and I cant believe they still run ads on with an active ESPN+ subscription. This year, the app wont even open unless I restart my phone. ive tried clearing my memory and closing all background services but nothing other than restarting works.\u2026",
+        "date": "2026-09-25"
+       }
+      ]
+     },
+     {
+      "rank": 14,
+      "theme_name": "Team management challenges",
+      "score": 30.21,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 0.6666666666666666,
+      "recency": 0.3333333333333333,
+      "frequency": 0.0375,
+      "n_negative": 2,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "team management",
+       "adjusting teams",
+       "lineup issues"
+      ],
+      "description": "Problems with managing teams, such as adjusting lineups or team settings.",
+      "quotes": [
+       {
+        "id": "esp-a96a90abd3",
+        "text": "went out of the country and the app stopped working completely. my team couldnt be adjusted and I lost because of it",
+        "date": "2026-10-17"
+       },
+       {
+        "id": "esp-f9d0127f57",
+        "text": "Typical draft. My players got selected one or two spots ahead of me.",
+        "date": "2026-09-08"
+       },
+       {
+        "id": "esp-4a70752ab7",
+        "text": "my leagues just made the switch from NFL to this ESPN fantasy app and I can name my team 2 Stroke Scrotes in one league BUT I can't name my other team ShamaLama Ding Dongs cuz apparently the word DONG is inappropriate. ok ESPN ok \ud83d\ude06 \ud83e\udd23... ALSO, when selecting claims for waivers\u2026",
+        "date": "2026-09-29"
+       }
+      ]
+     },
+     {
+      "rank": 15,
+      "theme_name": "App user experience",
+      "score": 29.46,
+      "n_reviews": 14,
+      "share": 0.04666666666666667,
+      "negativity": 0.5,
+      "recency": 0.21428571428571427,
+      "frequency": 0.17500000000000002,
+      "n_negative": 7,
+      "n_neutral": 2,
+      "n_positive": 5,
+      "keywords": [
+       "user experience",
+       "aesthetics",
+       "easily"
+      ],
+      "description": "App user experience",
+      "quotes": [
+       {
+        "id": "esp-8c9c285e1b",
+        "text": "This app is the worst for fantasy football. So many problems. I have to go to other apps to conduct research, and the insights provided here are the equivalent of a fortune cookie. Truly pathetic.",
+        "date": "2026-10-18"
+       },
+       {
+        "id": "esp-15f073771a",
+        "text": "The absolute worst fantasy app I've used. I have used CBS, nfl network, Yahoo, sleeper. Had to close out the app and go back in way too much. I didn't even make my final 5 picks because of that. The aesthetics is aweful. Ease of use, selections and overall only proves why its\u2026",
+        "date": "2026-09-04"
+       },
+       {
+        "id": "esp-1b89d9b638",
+        "text": "fun, great, overall enjoyable",
+        "date": "2026-09-29"
+       }
+      ]
+     },
+     {
+      "rank": 16,
+      "theme_name": "Draft process limitations",
+      "score": 18.54,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 0.3333333333333333,
+      "recency": 0.3333333333333333,
+      "frequency": 0.0375,
+      "n_negative": 1,
+      "n_neutral": 2,
+      "n_positive": 0,
+      "keywords": [
+       "draft",
+       "position selection",
+       "injury report"
+      ],
+      "description": "Issues with the draft system that make it difficult to create or manage leagues.",
+      "quotes": [
+       {
+        "id": "esp-d231e996e5",
+        "text": "the auto draft needs a lot of work. otherwise app is serves it's purpose just fine.",
+        "date": "2026-09-08"
+       },
+       {
+        "id": "esp-de5fc13450",
+        "text": "offline draft is absolutely horrible. ESPN you should be ashamed.",
+        "date": "2026-09-08"
+       },
+       {
+        "id": "esp-334d3becbd",
+        "text": "I like it but I don't know how to get me and my friends to do a draft because we use messenger kids",
+        "date": "2026-11-29"
+       }
+      ]
+     },
+     {
+      "rank": 17,
+      "theme_name": "Data accuracy and reliability issues",
+      "score": 15.62,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 0.0,
+      "recency": 1.0,
+      "frequency": 0.0125,
+      "n_negative": 0,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "incorrect data",
+       "wrong scores",
+       "mismatched stats"
+      ],
+      "description": "Inaccurate or incorrect data, such as mismatched scores or stats.",
+      "quotes": [
+       {
+        "id": "esp-40dbd4a7d2",
+        "text": "there are issues with the espn fantasy hockey scoring. I believe there are glitches . please fix",
+        "date": "2026-10-19"
+       }
+      ]
+     },
+     {
+      "rank": 18,
+      "theme_name": "Positive feedback on fantasy experience",
+      "score": 11.25,
+      "n_reviews": 8,
+      "share": 0.02666666666666667,
+      "negativity": 0.125,
+      "recency": 0.125,
+      "frequency": 0.1,
+      "n_negative": 1,
+      "n_neutral": 3,
+      "n_positive": 4,
+      "keywords": [
+       "fantasy experience",
+       "enjoy",
+       "look forward"
+      ],
+      "description": "Positive feedback on fantasy experience",
+      "quotes": [
+       {
+        "id": "esp-a107fdffa1",
+        "text": "I really enjoy the fantasy experience. I like that it gives me something to look forward too throughout the week.",
+        "date": "2026-09-19"
+       },
+       {
+        "id": "esp-51f8fa3db0",
+        "text": "very fun with the right group!!",
+        "date": "2026-09-21"
+       },
+       {
+        "id": "esp-925ea6172f",
+        "text": "nice app for fantasy football",
+        "date": "2026-11-08"
+       }
+      ]
+     },
+     {
+      "rank": 19,
+      "theme_name": "Positive feedback",
+      "score": 8.75,
+      "n_reviews": 6,
+      "share": 0.02,
+      "negativity": 0.0,
+      "recency": 0.3333333333333333,
+      "frequency": 0.075,
+      "n_negative": 0,
+      "n_neutral": 0,
+      "n_positive": 6,
+      "keywords": [
+       "great",
+       "fun",
+       "easy",
+       "amazing"
+      ],
+      "description": "Users praise the app for its functionality, ease of use, or overall experience.",
+      "quotes": [
+       {
+        "id": "esp-d0b123f3dd",
+        "text": "Its a big help keeping up with the NFL. Fun too@",
+        "date": "2026-09-22"
+       },
+       {
+        "id": "esp-92f5e5141b",
+        "text": "All my friends and some teachers from school do this thank you for this amazing opportunity to use this app",
+        "date": "2026-10-19"
+       },
+       {
+        "id": "esp-6992f2f425",
+        "text": "solid app! I've been using it for years for my work league.",
+        "date": "2026-09-05"
+       }
+      ]
+     },
+     {
+      "rank": 20,
+      "theme_name": "General praise",
+      "score": 8.75,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 0.0,
+      "recency": 0.5,
+      "frequency": 0.025,
+      "n_negative": 0,
+      "n_neutral": 0,
+      "n_positive": 2,
+      "keywords": [
+       "user-friendly",
+       "good",
+       "start"
+      ],
+      "description": "Positive feedback about the app's usability and initial experience.",
+      "quotes": [
+       {
+        "id": "esp-2590305206",
+        "text": "Very user-friendly interface to help navigate a league and make quick time decisions",
+        "date": "2026-11-04"
+       },
+       {
+        "id": "esp-772212661d",
+        "text": "im just starting to get used to this Fantasy game. so far,so good.",
+        "date": "2026-09-16"
+       }
+      ]
+     },
+     {
+      "rank": 21,
+      "theme_name": "Positive feedback on app",
+      "score": 6.25,
+      "n_reviews": 6,
+      "share": 0.02,
+      "negativity": 0.0,
+      "recency": 0.16666666666666666,
+      "frequency": 0.075,
+      "n_negative": 0,
+      "n_neutral": 0,
+      "n_positive": 6,
+      "keywords": [
+       "fun",
+       "good",
+       "polished",
+       "recommend"
+      ],
+      "description": "App is enjoyable and functional for some users",
+      "quotes": [
+       {
+        "id": "esp-021e1acf2f",
+        "text": "fun to play with friends",
+        "date": "2026-10-01"
+       },
+       {
+        "id": "esp-63e20645b6",
+        "text": "really good app to fo fantasy on",
+        "date": "2026-09-15"
+       },
+       {
+        "id": "esp-53fd3cb940",
+        "text": "Really fun with friends! Adds more depth and another reason to stay in tune with your favorite sports.",
+        "date": "2026-10-30"
+       }
+      ]
+     },
+     {
+      "rank": 22,
+      "theme_name": "User experience improvements",
+      "score": 6.25,
+      "n_reviews": 6,
+      "share": 0.02,
+      "negativity": 0.0,
+      "recency": 0.16666666666666666,
+      "frequency": 0.075,
+      "n_negative": 0,
+      "n_neutral": 2,
+      "n_positive": 4,
+      "keywords": [
+       "easy to use",
+       "helpful tips",
+       "good content"
+      ],
+      "description": "Positive feedback on the app's usability and features",
+      "quotes": [
+       {
+        "id": "esp-ed3276ab5c",
+        "text": "it is fun with friends",
+        "date": "2026-09-25"
+       },
+       {
+        "id": "esp-6a29680393",
+        "text": "helpful tips and articles",
+        "date": "2026-09-09"
+       },
+       {
+        "id": "esp-814f4e30ca",
+        "text": "Great App for Fantasy Football.",
+        "date": "2026-09-16"
+       }
+      ]
      }
     ],
     "weights_used": {
@@ -3845,6 +6009,222 @@
         "id": "sna-d30584dfe4",
         "text": "they keep blocking my account \ud83d\ude12",
         "date": "2026-11-27"
+       }
+      ]
+     },
+     {
+      "rank": 9,
+      "theme_name": "Feature limitations and missing functionality",
+      "score": 34.89,
+      "n_reviews": 11,
+      "share": 0.03666666666666667,
+      "negativity": 0.7272727272727273,
+      "recency": 0.2727272727272727,
+      "frequency": 0.10679611650485438,
+      "n_negative": 8,
+      "n_neutral": 3,
+      "n_positive": 0,
+      "keywords": [
+       "feature missing",
+       "import media",
+       "spot light"
+      ],
+      "description": "Specific features that are absent or not working as expected",
+      "quotes": [
+       {
+        "id": "sna-fc78df54ae",
+        "text": "i enjoy the app but don't enjoy the lack of jewelry options such as necklaces and ring. i also have problems with having to individually go to each person's story to mute notifications. it's annoying.",
+        "date": "2026-11-30"
+       },
+       {
+        "id": "sna-4d88a0bc71",
+        "text": "please just bring back the \" import media\" on the spot light",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-c8ad695430",
+        "text": "i can't remov posts in spot light but old days a cannot be again remov but now no more support",
+        "date": "2026-11-27"
+       }
+      ]
+     },
+     {
+      "rank": 10,
+      "theme_name": "Camera and video functionality problems",
+      "score": 31.63,
+      "n_reviews": 27,
+      "share": 0.09,
+      "negativity": 0.48148148148148145,
+      "recency": 0.1111111111111111,
+      "frequency": 0.2621359223300971,
+      "n_negative": 13,
+      "n_neutral": 7,
+      "n_positive": 7,
+      "keywords": [
+       "camera",
+       "video recording",
+       "camera quality"
+      ],
+      "description": "Issues with camera quality, features, and compatibility across devices",
+      "quotes": [
+       {
+        "id": "sna-eea4dd1c7e",
+        "text": "my vivo v70 has ultra wide camera and telephoto camera, But it doesn't show on snapchat so please add theses to snapchat in all vivo phone origin os",
+        "date": "2026-12-01"
+       },
+       {
+        "id": "sna-fc5f1936f0",
+        "text": "STOP TURNING ALL MY NOTIFICATIONS BACK ON. I swear to god I have turned off all the extra b.s. trending story and snap notifications at least three times now, and every time the app updates, it's magically back on. Sorry but I literally do not care about anyone who isn't my\u2026",
+        "date": "2026-11-27"
+       },
+       {
+        "id": "sna-4d04fb4029",
+        "text": "quality of snaps is too bad , i have new phone and camera quality is good but snaps quality is too ewww \ud83d\ude2dpls try to improve snapchat \ud83d\udc7b",
+        "date": "2026-11-28"
+       }
+      ]
+     },
+     {
+      "rank": 11,
+      "theme_name": "Content moderation and safety concerns",
+      "score": 30.54,
+      "n_reviews": 7,
+      "share": 0.023333333333333334,
+      "negativity": 0.7142857142857143,
+      "recency": 0.14285714285714285,
+      "frequency": 0.0679611650485437,
+      "n_negative": 5,
+      "n_neutral": 2,
+      "n_positive": 0,
+      "keywords": [
+       "content moderation",
+       "inappropriate content",
+       "safety"
+      ],
+      "description": "Problems with content moderation, inappropriate content, and safety features",
+      "quotes": [
+       {
+        "id": "sna-e6fa78e02c",
+        "text": "very cheap app .. which shares all your privacy and not safe.. doing cheap activities.. please trust",
+        "date": "2026-11-26"
+       },
+       {
+        "id": "sna-bccb57d65a",
+        "text": "Extremely Disappointing Experience with Snapchat! Snapchat has suspended 3 of my videos without providing a clear or reasonable explanation. All three videos were reviewed, yet they were restricted despite not containing any harmful, violent, or inappropriate content. It is\u2026",
+        "date": "2026-11-27"
+       },
+       {
+        "id": "sna-6d577eea35",
+        "text": "less the 1 star. not safe. zero regard for safety despite requiring full date of birth and age. zero interaction or reach with local people.",
+        "date": "2026-11-30"
+       }
+      ]
+     },
+     {
+      "rank": 12,
+      "theme_name": "App updates and compatibility issues",
+      "score": 26.43,
+      "n_reviews": 5,
+      "share": 0.016666666666666666,
+      "negativity": 0.6,
+      "recency": 0.2,
+      "frequency": 0.04854368932038835,
+      "n_negative": 3,
+      "n_neutral": 2,
+      "n_positive": 0,
+      "keywords": [
+       "update issues",
+       "glitching",
+       "device inconsistency"
+      ],
+      "description": "Problems with app updates causing instability, crashes, or device-specific issues",
+      "quotes": [
+       {
+        "id": "sna-96e45b6e59",
+        "text": "filter bug, select nhi ho rha hai plss fix this bug...",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-2006064b6a",
+        "text": "aye din faltu me update dalte rehte hai app me kuch badalta to hai nai or agr badalta hai to koi na koi old feature gayap ho jata hai",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-92aa02943d",
+        "text": "extra app not needed at All \ud83d\ude45",
+        "date": "2026-11-28"
+       }
+      ]
+     },
+     {
+      "rank": 13,
+      "theme_name": "Account suspension and bans",
+      "score": 22.63,
+      "n_reviews": 18,
+      "share": 0.06,
+      "negativity": 0.2777777777777778,
+      "recency": 0.2777777777777778,
+      "frequency": 0.17475728155339806,
+      "n_negative": 5,
+      "n_neutral": 3,
+      "n_positive": 10,
+      "keywords": [
+       "suspension",
+       "ban",
+       "account disabled"
+      ],
+      "description": "Issues with account being suspended or banned without explanation",
+      "quotes": [
+       {
+        "id": "sna-06751fa92c",
+        "text": "take out 15 year old boys and girls on Snapchat. I am trying to find 21 year old girls on Snapchat to get to know and talk to. get 15 year olds OFF THE APP EFFECTIVE IMMEDIATELY",
+        "date": "2026-11-27"
+       },
+       {
+        "id": "sna-31a01ee99d",
+        "text": "no one my friend on this app",
+        "date": "2026-11-30"
+       },
+       {
+        "id": "sna-1ad780167b",
+        "text": "bahut accha hai per agar ya Istra ki tarah hota to or accha hota isko instragram ki tarah bano",
+        "date": "2026-11-28"
+       }
+      ]
+     },
+     {
+      "rank": 14,
+      "theme_name": "Feature requests for improvements",
+      "score": 20.79,
+      "n_reviews": 11,
+      "share": 0.03666666666666667,
+      "negativity": 0.36363636363636365,
+      "recency": 0.18181818181818182,
+      "frequency": 0.10679611650485438,
+      "n_negative": 4,
+      "n_neutral": 3,
+      "n_positive": 4,
+      "keywords": [
+       "streak option",
+       "more front texting",
+       "colors"
+      ],
+      "description": "Specific suggestions for new features or improvements to existing functionality",
+      "quotes": [
+       {
+        "id": "sna-17decaa5ce",
+        "text": "I love Snapchat \u2764\ufe0f I love i can change the texting front however I wish there was more front texting like maybe each letter / numbers be a different colors i think that will be cool hopefully next time I update it there be more front of texting and colors & since Christmas is\u2026",
+        "date": "2026-11-26"
+       },
+       {
+        "id": "sna-a9a2790a47",
+        "text": "Love snap, i use it as my main communication app. a suggestion I have for sending snaps is a streak option. it'd be kind of like how you can send a photo to all of your best friends but instead it would just be everybody you have a streak with. it would just make it a lot easier",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-bb53f1018e",
+        "text": "Dear Snapchat Team, My phone is Vivo V60, and it supports a 0.6x Ultra Wide Camera. However, Snapchat does not provide the 0.6x zoom option on my device. Please add 0.6x Ultra Wide Camera support for Vivo V60 in a future update. I hope you will consider my request. Thank you! \u2764\ufe0f",
+        "date": "2026-11-29"
        }
       ]
      }
@@ -4320,6 +6700,160 @@
         "date": "2026-08-23"
        }
       ]
+     },
+     {
+      "rank": 9,
+      "theme_name": "Weight-Loss & Fitness Success",
+      "score": 42.11,
+      "n_reviews": 51,
+      "share": 0.17,
+      "negativity": 0.0196078431372549,
+      "recency": 0.0196078431372549,
+      "frequency": 0.8225806451612904,
+      "n_negative": 1,
+      "n_neutral": 5,
+      "n_positive": 45,
+      "keywords": [
+       "lose weight",
+       "fitness",
+       "motivation",
+       "bulk",
+       "helped",
+       "goals"
+      ],
+      "description": "Users credit the app with helping them lose weight, build muscle, stay motivated and reach health goals.",
+      "quotes": [
+       {
+        "id": "cal-bcfc0bee02",
+        "text": "best for losing weight",
+        "date": "2026-01-21"
+       },
+       {
+        "id": "cal-d35d818722",
+        "text": "I am trying it from all content creature so i am trying just so i can loss some weight i be doing this for 30 days and will bring the result to you guys by the end of my journey",
+        "date": "2026-03-07"
+       },
+       {
+        "id": "cal-419edec4e3",
+        "text": "I trust it'll be great in helping me better myself!",
+        "date": "2026-04-03"
+       }
+      ]
+     },
+     {
+      "rank": 10,
+      "theme_name": "Missing Features, Settings & Safety Concerns",
+      "score": 40.06,
+      "n_reviews": 10,
+      "share": 0.03333333333333333,
+      "negativity": 0.7,
+      "recency": 0.5,
+      "frequency": 0.16129032258064516,
+      "n_negative": 7,
+      "n_neutral": 1,
+      "n_positive": 2,
+      "keywords": [
+       "change goal",
+       "settings",
+       "grams",
+       "sort filter",
+       "dangerous",
+       "suspicious"
+      ],
+      "description": "Requests for flexible goals, exact gram or text entry, sorting, serving fixes, plus concerns about unsafe calorie targets, privacy, spam and trust.",
+      "quotes": [
+       {
+        "id": "cal-449b02934a",
+        "text": "I want to know where the feature for changing the speed of which you can lose weight? initially set it for moderate then changed it to a little slower, now there in no option anywhere to change it.",
+        "date": "2026-10-07"
+       },
+       {
+        "id": "cal-526d1efeb2",
+        "text": "the application is great, but i really need the possibility just to type to the ai(without photo or logged meal).",
+        "date": "2026-02-25"
+       },
+       {
+        "id": "cal-f71ccddc5d",
+        "text": "Great app but there's a bug when you create meal. The serving multiplier doesn't seem to work properly. For example, if I want 1.5 servings of a certain item in my meal and I create the meal with that 1.5 servings, it'll calculate the macros and calories correctly for that meal.\u2026",
+        "date": "2026-09-07"
+       }
+      ]
+     },
+     {
+      "rank": 11,
+      "theme_name": "Alternatives Preferred / Not Worth It",
+      "score": 30.75,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 0.6666666666666666,
+      "recency": 0.3333333333333333,
+      "frequency": 0.04838709677419355,
+      "n_negative": 2,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "Google Fit",
+       "free alternatives",
+       "waste of time",
+       "not worth",
+       "CalyFit"
+      ],
+      "description": "Users dismiss the app as a waste of time or money and recommend free or competing apps.",
+      "quotes": [
+       {
+        "id": "cal-2a3573bd06",
+        "text": "insted of this use Google fit which free and more better than this",
+        "date": "2026-03-04"
+       },
+       {
+        "id": "cal-01293e5d62",
+        "text": "don't waste your time broo",
+        "date": "2026-07-14"
+       },
+       {
+        "id": "cal-3d91e886de",
+        "text": "CalyFit AI is Better",
+        "date": "2026-02-05"
+       }
+      ]
+     },
+     {
+      "rank": 12,
+      "theme_name": "New Users & Vague Feedback",
+      "score": 19.38,
+      "n_reviews": 20,
+      "share": 0.06666666666666667,
+      "negativity": 0.05,
+      "recency": 0.1,
+      "frequency": 0.3225806451612903,
+      "n_negative": 1,
+      "n_neutral": 13,
+      "n_positive": 6,
+      "keywords": [
+       "just started",
+       "haven't tried",
+       "hopefully",
+       "ok",
+       "not useful"
+      ],
+      "description": "Reviews from people just starting, not yet tried, hopeful, or leaving no specific or mixed feedback.",
+      "quotes": [
+       {
+        "id": "cal-5eefc8fc79",
+        "text": "this is my first time that i try calories app I hope this will help me for my body to be fit by using this app",
+        "date": "2026-02-23"
+       },
+       {
+        "id": "cal-5c0684cf62",
+        "text": "haven't tried it yet and they are asking for a review",
+        "date": "2026-06-17"
+       },
+       {
+        "id": "cal-b1b6b006e4",
+        "text": "hope this works bro.",
+        "date": "2026-02-14"
+       }
+      ]
      }
     ],
     "weights_used": {
@@ -4791,6 +7325,199 @@
         "id": "esp-784792950b",
         "text": "don't believe the match percentage. it changes it with out anything changing. garbage. hard to navigate as well. terrible app",
         "date": "2026-10-03"
+       }
+      ]
+     },
+     {
+      "rank": 9,
+      "theme_name": "Accessibility, device and network compatibility",
+      "score": 39.78,
+      "n_reviews": 11,
+      "share": 0.03666666666666667,
+      "negativity": 0.8181818181818182,
+      "recency": 0.2727272727272727,
+      "frequency": 0.14102564102564102,
+      "n_negative": 9,
+      "n_neutral": 1,
+      "n_positive": 1,
+      "keywords": [
+       "font small",
+       "zoom",
+       "tablet",
+       "VPN",
+       "vision impaired",
+       "device"
+      ],
+      "description": "Small fonts, no zoom, poor readability, and issues on specific devices, tablets, VPNs, or abroad limit usability.",
+      "quotes": [
+       {
+        "id": "esp-c97140cdec",
+        "text": "Fonts are way too small. Gives users option to zoom in or make font bigger. it's the only app on my phone that I have issues reading properly due to font size.",
+        "date": "2026-09-14"
+       },
+       {
+        "id": "esp-751952530f",
+        "text": "can't change the profile pic of your own choosing is silly. the layout is ok and is improving but still feels a step behind other platforms like yahoo. Also this app needs a version for folding phones/tablet on android. and the ability to change profile picture from our photos.",
+        "date": "2026-09-06"
+       },
+       {
+        "id": "esp-c473dbb94f",
+        "text": "I'm not a fan of needing to turn off my vpn every time I want to open the app",
+        "date": "2026-10-25"
+       }
+      ]
+     },
+     {
+      "rank": 10,
+      "theme_name": "Ads, popups and unwanted promotions",
+      "score": 38.11,
+      "n_reviews": 12,
+      "share": 0.04,
+      "negativity": 0.8333333333333334,
+      "recency": 0.08333333333333333,
+      "frequency": 0.15384615384615385,
+      "n_negative": 10,
+      "n_neutral": 2,
+      "n_positive": 0,
+      "keywords": [
+       "ads",
+       "popups",
+       "promotions",
+       "notifications",
+       "Disney advertising",
+       "ad blocker"
+      ],
+      "description": "Intrusive ads, popups, promotions, and notification spam clutter the screen and interfere with use.",
+      "quotes": [
+       {
+        "id": "esp-def72c91ae",
+        "text": "everytime I scroll up to look at my team a large bar of Disney advertising pops up covering the bottom of the screen so I cant see everything at once like I want.",
+        "date": "2026-09-30"
+       },
+       {
+        "id": "esp-80ace6227f",
+        "text": "App won't load because the ad they force display upon first loading won't load. Takes about 4-10 tries before the ad finally loads in so I can close out and get to the app. What a world we have created. Can't even get apps to work because the ads won't load properly. But other\u2026",
+        "date": "2026-10-13"
+       },
+       {
+        "id": "esp-51d5eee8a6",
+        "text": "Honestly, I find it an appalling app. I can't even use it without turn my ad and tracker blocker off. But I have to use it because of the friends I'm playing with.",
+        "date": "2026-09-06"
+       }
+      ]
+     },
+     {
+      "rank": 11,
+      "theme_name": "Login, account and invite problems",
+      "score": 38.01,
+      "n_reviews": 6,
+      "share": 0.02,
+      "negativity": 0.8333333333333334,
+      "recency": 0.3333333333333333,
+      "frequency": 0.07692307692307693,
+      "n_negative": 5,
+      "n_neutral": 0,
+      "n_positive": 1,
+      "keywords": [
+       "login",
+       "sign in",
+       "locked out",
+       "Disney login",
+       "invite",
+       "league code"
+      ],
+      "description": "Users face sign-in failures, lockouts, Disney account/family issues, and league invite link problems.",
+      "quotes": [
+       {
+        "id": "esp-eeabddba73",
+        "text": "Incredibly annoying trying to invite people into my league through the app. Links work maybe 5% of the time and no way of just typing in a league code and password",
+        "date": "2026-09-05"
+       },
+       {
+        "id": "esp-261c4d5bab",
+        "text": "links do not work and they have no easy support",
+        "date": "2026-09-04"
+       },
+       {
+        "id": "esp-ae8dfb6fad",
+        "text": "just want to say thanks to disney for locking me out this year for 4 weeks during the fantasy draft for my work. Some how while I was logged out and couldnt get in or recover this app I logged in, signed up, and auto drafted my team. How is that possible? Also, I dont remember\u2026",
+        "date": "2026-09-28"
+       }
+      ]
+     },
+     {
+      "rank": 12,
+      "theme_name": "Positive praise and ease of use",
+      "score": 29.23,
+      "n_reviews": 39,
+      "share": 0.13,
+      "negativity": 0.0,
+      "recency": 0.28205128205128205,
+      "frequency": 0.5,
+      "n_negative": 0,
+      "n_neutral": 2,
+      "n_positive": 37,
+      "keywords": [
+       "easy to use",
+       "fun with friends",
+       "great app",
+       "user friendly",
+       "love",
+       "solid"
+      ],
+      "description": "Users enjoy the app, find it easy to use, and have fun playing with friends.",
+      "quotes": [
+       {
+        "id": "esp-64543494ef",
+        "text": "ESPN is a great app for fantasy games",
+        "date": "2026-09-06"
+       },
+       {
+        "id": "esp-074bac36c9",
+        "text": "I use it every year for my fantasy football",
+        "date": "2026-09-13"
+       },
+       {
+        "id": "esp-da2a4e7ed5",
+        "text": "not bad, im not used to this set up, user friendly, plu and play,week one win, lets goooooo!",
+        "date": "2026-09-15"
+       }
+      ]
+     },
+     {
+      "rank": 13,
+      "theme_name": "Unrelated or league chatter",
+      "score": 6.92,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 0.0,
+      "recency": 0.3333333333333333,
+      "frequency": 0.038461538461538464,
+      "n_negative": 0,
+      "n_neutral": 1,
+      "n_positive": 2,
+      "keywords": [
+       "league",
+       "players",
+       "rule",
+       "spam"
+      ],
+      "description": "Reviews about the user's own league or spam that give no app feedback.",
+      "quotes": [
+       {
+        "id": "esp-e8ec069aab",
+        "text": "I rule this league",
+        "date": "2026-09-30"
+       },
+       {
+        "id": "esp-d55326e2e2",
+        "text": "I think I have great players",
+        "date": "2026-09-05"
+       },
+       {
+        "id": "esp-b4c25ff0a5",
+        "text": "loser takes 2 rhino pills and runs a milk mile in skinny jeans",
+        "date": "2026-11-21"
        }
       ]
      }
@@ -5267,6 +7994,201 @@
         "id": "sna-5d845ac108",
         "text": "its just a mid version of the sms on your phone",
         "date": "2026-11-30"
+       }
+      ]
+     },
+     {
+      "rank": 9,
+      "theme_name": "Camera, filters and media quality",
+      "score": 36.23,
+      "n_reviews": 41,
+      "share": 0.13666666666666666,
+      "negativity": 0.24390243902439024,
+      "recency": 0.21951219512195122,
+      "frequency": 0.488095238095238,
+      "n_negative": 10,
+      "n_neutral": 9,
+      "n_positive": 22,
+      "keywords": [
+       "filters",
+       "lens",
+       "camera",
+       "ultra wide",
+       "snap quality",
+       "no sound"
+      ],
+      "description": "Feedback on filters, lenses and camera hardware support, plus snap, video and audio quality problems.",
+      "quotes": [
+       {
+        "id": "sna-eea4dd1c7e",
+        "text": "my vivo v70 has ultra wide camera and telephoto camera, But it doesn't show on snapchat so please add theses to snapchat in all vivo phone origin os",
+        "date": "2026-12-01"
+       },
+       {
+        "id": "sna-4128bdf160",
+        "text": ".5x is not there for android",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-823db494bb",
+        "text": "all fillters are very good and this all about are good",
+        "date": "2026-11-30"
+       }
+      ]
+     },
+     {
+      "rank": 10,
+      "theme_name": "Spam, safety and unwanted contact",
+      "score": 34.64,
+      "n_reviews": 12,
+      "share": 0.04,
+      "negativity": 0.75,
+      "recency": 0.08333333333333333,
+      "frequency": 0.14285714285714285,
+      "n_negative": 9,
+      "n_neutral": 2,
+      "n_positive": 1,
+      "keywords": [
+       "spam",
+       "bots",
+       "blocked",
+       "creeps",
+       "strangers",
+       "not safe"
+      ],
+      "description": "Concerns about bots, spammers, creeps, strangers messaging or calling, blocked users reappearing, and unsafe content for minors.",
+      "quotes": [
+       {
+        "id": "sna-f6a7992d6b",
+        "text": "Just full of onlyfans bots spamming my dm. trashy af",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-39115beb39",
+        "text": "hello snapers so what do I do a Arab 78 year old grandpa aged man is spamming if I blocked him Tommorow it well be unblocked somehow",
+        "date": "2026-11-27"
+       },
+       {
+        "id": "sna-e327cc90a7",
+        "text": "don't get this app it's terrible if you're in a relationship random guys will add them and they'll cheat on you like my gf of 6 months this is a terrible app to have just stick to text messages it's so much better than getting cheated on",
+        "date": "2026-11-30"
+       }
+      ]
+     },
+     {
+      "rank": 11,
+      "theme_name": "Feature requests and missing functionality",
+      "score": 30.69,
+      "n_reviews": 30,
+      "share": 0.1,
+      "negativity": 0.26666666666666666,
+      "recency": 0.23333333333333334,
+      "frequency": 0.35714285714285715,
+      "n_negative": 8,
+      "n_neutral": 15,
+      "n_positive": 7,
+      "keywords": [
+       "chat lock",
+       "delete multiple chats",
+       "timer",
+       "avatars",
+       "translation",
+       "spotlight"
+      ],
+      "description": "Requests for new or restored features such as chat lock, bulk delete, adjustable timers, avatar outfits, translation and Spotlight options.",
+      "quotes": [
+       {
+        "id": "sna-4888842015",
+        "text": "I love the app, but a bug I found was when it shows my Recaps of the mouth they go through all my snap memories and my recap doesn't move along fix it please and a bug where I can't swipe to see my stories and I keep swiping to my public profile",
+        "date": "2026-11-27"
+       },
+       {
+        "id": "sna-b7bcb3d2f4",
+        "text": "can you add chat lock or app lock features in next update ?",
+        "date": "2026-12-01"
+       },
+       {
+        "id": "sna-13609ee41a",
+        "text": "this is too good bt something which is missing is that its not showing real time when they are active",
+        "date": "2026-11-28"
+       }
+      ]
+     },
+     {
+      "rank": 12,
+      "theme_name": "Privacy and settings concerns",
+      "score": 21.07,
+      "n_reviews": 6,
+      "share": 0.02,
+      "negativity": 0.5,
+      "recency": 0.0,
+      "frequency": 0.07142857142857142,
+      "n_negative": 3,
+      "n_neutral": 2,
+      "n_positive": 1,
+      "keywords": [
+       "privacy",
+       "screenshot",
+       "delete chat",
+       "permission",
+       "Snapchat Plus",
+       "home location"
+      ],
+      "description": "Users worry about privacy, screenshot and delete alerts, settings changing without permission, and Snapchat+ feature bugs.",
+      "quotes": [
+       {
+        "id": "sna-541c8c8d29",
+        "text": "There's a problem. I can't set my home location. I just got the plus and while everyone I know who has it can set their precise home location, mine just gives me a blank screen with no landmarks or houses every time.",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-4ad0c7a6e9",
+        "text": "This app goes and changes my notification settings without my permission",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-2942e05d23",
+        "text": "this is good but privacy in this app is low",
+        "date": "2026-11-27"
+       }
+      ]
+     },
+     {
+      "rank": 13,
+      "theme_name": "Connecting with friends and family",
+      "score": 10.64,
+      "n_reviews": 11,
+      "share": 0.03666666666666667,
+      "negativity": 0.0,
+      "recency": 0.2727272727272727,
+      "frequency": 0.13095238095238093,
+      "n_negative": 0,
+      "n_neutral": 0,
+      "n_positive": 11,
+      "keywords": [
+       "chatting",
+       "video call",
+       "friends",
+       "family",
+       "stay connected",
+       "boyfriend"
+      ],
+      "description": "Positive comments about chatting, calling and video calling, making friends, finding partners and staying connected.",
+      "quotes": [
+       {
+        "id": "sna-a642528bd9",
+        "text": "this is a very good app with a smooth camera and more than a filter and easily you can talk about chatting amazing \ud83d\ude0d",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-b6e4545bb4",
+        "text": "its good for me idk for others people but its have nice kamera and its best app for snap,chat,have video call whit people",
+        "date": "2026-11-26"
+       },
+       {
+        "id": "sna-9b54a47a29",
+        "text": "Best App To Chat with Other Friend And Family",
+        "date": "2026-11-27"
        }
       ]
      }

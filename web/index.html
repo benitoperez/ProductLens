@@ -30,7 +30,7 @@
   <section id="overview" class="sec">
     <h1>Turning customer reviews into product priorities</h1>
     <div class="intro">
-      <p><b>What it does.</b> ProductLens reads public app reviews and turns them into a ranked list of what to fix, with the real reviews behind every item. In practice, an app like this would collect feedback from app stores and other public sources on its own.</p>
+      <p><b>What it does.</b> ProductLens reads public app reviews and turns them into a ranked list of what is the highest priority to fix for a product, with the real reviews behind every item. In practice, it would also scrape other public and external sources on its own.</p>
       <p><b>Why I built it.</b> For customer feedback analysis (finding sentiment and recurring topics in text), which AI architecture gives the best balance of accuracy, speed and cost? I ran the same <span data-k="n_reviews">900</span> Google Play reviews through a specialized machine learning model, a small local LLM, and Claude, a frontier LLM, and measured each one side by side.</p>
     </div>
     <div class="steps">
@@ -58,6 +58,7 @@
       <div class="pill-group" id="app-switch" role="tablist" aria-label="Application"></div>
       <div class="pill-group" id="pipe-switch" role="tablist" aria-label="Pipeline"></div>
     </div>
+    <p class="coverage" id="coverage"></p>
     <div id="opp-list" class="opp-list"></div>
     <div class="glass sens" id="sens"></div>
   </section>

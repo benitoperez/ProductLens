@@ -152,7 +152,7 @@ def main() -> None:
         themes = {t["theme_id"]: t for t in primary.get(pl, {}).get("themes", [])}
         for app, o in apps.items():
             top = []
-            for r in o["ranking"][:8]:
+            for r in o["ranking"]:
                 t = themes.get(r["theme_id"], {})
                 top.append({"rank": r["rank"], "theme_name": r["theme_name"], "score": r["score"],
                             "n_reviews": r["n_reviews"], "share": r["share"], "negativity": r["negativity"],

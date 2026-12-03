@@ -170,12 +170,17 @@ function renderOpps() {
   const o = (D.opportunities[state.pipe] || {})[state.app];
   if (!o) { $("opp-list").innerHTML = `<p class="note">No topics for this combination yet.</p>`; $("sens").innerHTML = ""; return; }
   const col = P[state.pipe].color;
-  $("opp-list").innerHTML = o.top.map((r, i) => {
+  const appName = D.apps[state.app] ? D.apps[state.app].name : state.app;
+  const placed = 1 - (o.unassigned_share || 0);
+  $("coverage").innerHTML = `${esc(pipeName(state.pipe))} placed <b>${pct(placed)}</b> of ${esc(appName)} reviews into topics` +
+    (o.unassigned_share > 0.1 ? `; the other ${pct(o.unassigned_share)} had no clear topic, so each topic's share of reviews is smaller.` : ".");
+  const row = (r, i) => {
     const q = (r.quotes || []).map(x => `<blockquote>${esc(x.text)}<small>Google Play review - ${esc(x.date)}</small></blockquote>`).join("");
     const kw = (r.keywords || []).length ? `<div class="kw">${r.keywords.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : "";
-    return `<details class="glass opp"${i === 0 ? " open" : ""}><summary>
+    const tags = (r.negativity < 0.2 ? `<span class="tag">Mostly positive</span>` : "") + (r.n_reviews < 5 ? `<span class="tag">Few reviews</span>` : "");
+    return `<details class="glass opp${i === 0 ? " first" : ""}"${i === 0 ? " open" : ""}><summary>
       <span class="rk">${r.rank}</span>
-      <span><span class="nm">${esc(r.theme_name)}</span><br><span class="meta">${r.n_reviews} review${r.n_reviews === 1 ? "" : "s"} - ${pct(r.negativity)} negative</span></span>
+      <span><span class="nm">${esc(r.theme_name)}</span>${tags}<br><span class="meta">${r.n_reviews} review${r.n_reviews === 1 ? "" : "s"} - ${pct(r.negativity)} negative</span></span>
       <span class="bar"><span style="width:${Math.max(2, r.score)}%;background:${col}"></span></span>
       <span class="sc">${fmt(r.score, 0)}</span></summary>
       <div class="body">
@@ -184,7 +189,10 @@ function renderOpps() {
           <div><div class="l">Recent (latest quarter)</div><div class="v">${isNum(r.recency) ? pct(r.recency) : "n/a"}</div></div></div>
         ${q || '<p class="note">No quotes available.</p>'}${kw}
       </div></details>`;
-  }).join("");
+  };
+  const first5 = o.top.slice(0, 5).map(row).join(""), rest = o.top.slice(5);
+  $("opp-list").innerHTML = first5 + (rest.length ? `<details class="more rest"><summary>Show all the rest (${rest.length} more)</summary>
+    <div class="opp-list">${rest.map((r, i) => row(r, i + 5)).join("")}</div></details>` : "");
   const s = o.sensitivity_summary || {};
   const leaders = (s.stable_leaders || []);
   const answer = leaders.length
