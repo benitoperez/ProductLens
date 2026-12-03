@@ -62,6 +62,18 @@ def gpu_memory_used_mb() -> float | None:
         return None
 
 
+def gpu_temperature_c() -> float | None:
+    if not shutil.which("nvidia-smi"):
+        return None
+    try:
+        r = subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
+                           capture_output=True, text=True, timeout=5,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return float(r.stdout.strip().splitlines()[0])
+    except Exception:
+        return None
+
+
 class ResourceMonitor:
     """Samples memory/CPU of this Python process and (optionally) Ollama processes."""
 

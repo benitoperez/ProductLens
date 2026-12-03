@@ -21,7 +21,8 @@ import pandas as pd
 
 from src import config as C
 from src.clustering import cluster_embeddings, describe_clusters, themes_from_clusters
-from src.instrumentation import ResourceMonitor, StageTimer, dependency_versions, hardware_info, hf_model_size_mb
+from src.instrumentation import (ResourceMonitor, StageTimer, dependency_versions, gpu_temperature_c,
+                                 hardware_info, hf_model_size_mb)
 from src.models.hosted_llm import ClaudeLLM, SpendGuard, cost_usd, estimate_tokens
 from src.models.llm_base import BudgetExceeded, UsageLedger
 from src.models.local_llm import OllamaLLM
@@ -240,8 +241,13 @@ def estimate_hosted_cost(df: pd.DataFrame, sizes: tuple[int, ...], trials: int, 
 
 def run_benchmark(cfg: C.BenchmarkConfig, df: pd.DataFrame | None = None, log: Log = print,
                   api_key: str | None = None, authorize_hosted: bool = False, primary_size: int | None = None,
-                  dataset_identifier: str = "experiment_dataset", restrict_ids: list[str] | None = None) -> dict:
-    """Run every requested pipeline x sample size x trial. Returns a summary dict."""
+                  dataset_identifier: str = "experiment_dataset", restrict_ids: list[str] | None = None,
+                  resume: bool = True) -> dict:
+    """Run every requested pipeline x sample size x trial. Returns a summary dict.
+
+    resume=True skips (pipeline, size, trial) combinations already completed for this config and
+    dataset hash, so an interrupted benchmark (crash, shutdown) continues instead of restarting.
+    """
     df = load_dataset() if df is None else df
     if restrict_ids is not None:
         df = df[df["feedback_id"].isin(set(restrict_ids))].reset_index(drop=True)
@@ -267,6 +273,7 @@ def run_benchmark(cfg: C.BenchmarkConfig, df: pd.DataFrame | None = None, log: L
 
     batch_id = f"{cfg.name}-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
     records, uncompleted = [], []
+    done = completed_runs(cfg.name, ds_hash) if resume else set()
     stop_c = False
     order = list(pipes)
     for size in sorted(samples):
@@ -278,9 +285,13 @@ def run_benchmark(cfg: C.BenchmarkConfig, df: pd.DataFrame | None = None, log: L
                     uncompleted.append({"pipeline": key, "sample_size": size, "trial": trial,
                                         "reason": "spend limit"})
                     continue
+                if (key, int(size), trial) in done:
+                    log(f"[{batch_id}] skip size={size} trial={trial} pipeline={key}: already completed (resume)")
+                    continue
+                temp_before = wait_for_cool_gpu(log=log)
                 log(f"[{batch_id}] size={size} trial={trial}/{cfg.trials} pipeline={key}")
                 rec = _run_once(pipes[key], key, sdf, size, trial, cfg, batch_id, ds_hash, dataset_identifier, hw,
-                                deps, load_times[key], log)
+                                deps, load_times[key], log, temp_before)
                 records.append(rec)
                 if rec["budget_hit"]:
                     stop_c = True
@@ -299,7 +310,37 @@ def run_benchmark(cfg: C.BenchmarkConfig, df: pd.DataFrame | None = None, log: L
     return summary
 
 
-def _run_once(pipe, key, sdf, size, trial, cfg, batch_id, ds_hash, ds_ident, hw, deps, load_s, log) -> dict:
+def completed_runs(config_name: str, ds_hash: str) -> set[tuple[str, int, int]]:
+    """Completed (pipeline, sample_size, trial) for a config + dataset (budget-stopped runs excluded)."""
+    out = set()
+    for r in read_jsonl(C.RUNS_FILE):
+        if r.get("config") == config_name and r.get("dataset_hash") == ds_hash and not r.get("budget_hit") \
+                and not r.get("error"):
+            out.add((r["pipeline"], int(r["sample_size"]), int(r["trial_number"])))
+    return out
+
+
+def wait_for_cool_gpu(max_c: float = 75.0, timeout_s: float = 900.0, log: Log = print) -> float | None:
+    """Thermal guard: pause between runs until the GPU is below `max_c` (bounded wait).
+
+    Added after the host laptop shut down mid-benchmark (GPU idled at 85 C). Waiting is outside
+    every timed boundary, so it does not affect measured latency. Returns the start temperature.
+    """
+    from src.instrumentation import gpu_temperature_c
+
+    t = gpu_temperature_c()
+    if t is None or t < max_c:
+        return t
+    log(f"GPU at {t:.0f} C; cooling down before the next run (target < {max_c:.0f} C)")
+    t0 = time.perf_counter()
+    while t is not None and t >= max_c and time.perf_counter() - t0 < timeout_s:
+        time.sleep(15)
+        t = gpu_temperature_c()
+    return t
+
+
+def _run_once(pipe, key, sdf, size, trial, cfg, batch_id, ds_hash, ds_ident, hw, deps, load_s, log,
+              temp_before=None) -> dict:
     run_id = f"{batch_id}-{key}-n{size}-t{trial}-{uuid.uuid4().hex[:6]}"
     timer = StageTimer()
     with ResourceMonitor(include_ollama=(key == "B")) as mon:
@@ -343,6 +384,7 @@ def _run_once(pipe, key, sdf, size, trial, cfg, batch_id, ds_hash, ds_ident, hw,
                         "status_counts": preds["status"].value_counts().to_dict()},
         "theme_summary": {"n_themes": len(res["themes"]), "per_app": res["theme_meta"]},
         "evaluation_metrics": {}, "budget_hit": bool(res["budget_hit"]), "error": err,
+        "conditions": {"gpu_temp_c_before": temp_before, "gpu_temp_c_after": gpu_temperature_c()},
     }
     append_jsonl(C.RUNS_FILE, rec)
     log(f"  -> {key} n={size} t={trial}: {total:.1f}s, {rec['throughput']} rev/s, ${rec['estimated_api_cost']:.4f}")
