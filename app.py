@@ -17,7 +17,7 @@ import streamlit as st
 from src import config as C
 from src.ui import charts as ch
 from src.ui import data as D
-from src.ui.styles import badge, card, esc, inject, kpi_row, pipeline_chip, section, working
+from src.ui.styles import badge, card, esc, inject, intro, kpi_row, pipeline_chip, section, steps, verdict, working
 
 st.set_page_config(page_title="ProductLens", page_icon="◎", layout="wide", initial_sidebar_state="expanded")
 inject()
@@ -51,35 +51,41 @@ def pct(x, nd=0):
 
 
 # ------------------------------------------------------------------ sidebar (global context + filters)
+PIPE_HELP = ("A = Specialized ML: small purpose-built models (fast, cheap). "
+             "B = Local LLM: Qwen3 4B running on this laptop. "
+             "C = Frontier LLM: Claude Sonnet 5.5 via API. All three analyze the same reviews.")
+
 with st.sidebar:
-    st.markdown('<div class="pl-hero"><div class="pl-orb" style="animation:none;width:26px;height:26px"></div>'
-                '<div class="title" style="font-size:1.2rem">ProductLens</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="pl-hero" style="margin-bottom:8px"><div class="title" style="font-size:1.25rem">'
+                'ProductLens</div><div class="tag" style="font-size:.8rem">Customer feedback → product priorities'
+                '</div></div>', unsafe_allow_html=True)
     choice = st.selectbox("Dataset", D.list_datasets(), help="Real research data, your uploads, or a clearly "
                                                               "labeled synthetic demo.")
     kind = D.dataset_kind(choice)
-    st.markdown(badge({"real": "REAL PUBLIC REVIEWS", "uploaded": "UPLOADED DATA",
-                       "synthetic": "SYNTHETIC DEMO DATA"}[kind], {"real": "real", "uploaded": "up",
+    st.markdown(badge({"real": "Real public reviews", "uploaded": "Uploaded data",
+                       "synthetic": "Synthetic demo data"}[kind], {"real": "real", "uploaded": "up",
                                                                    "synthetic": "syn"}[kind]), unsafe_allow_html=True)
     df_all = D.load_frame(choice)
     results = D.load_results(choice) if len(df_all) else {}
     avail = sorted(results)
-    st.markdown("---")
-    st.caption("FILTERS")
+    st.write("")
+    pipe_sel = st.radio("AI approach to view", avail or ["A"], format_func=lambda k: f"{k} · {C.PIPELINE_SHORT[k]}",
+                        horizontal=False, disabled=not avail, help=PIPE_HELP)
     apps = sorted(df_all["product_name"].unique()) if len(df_all) else []
-    f_apps = st.multiselect("Application", apps, default=apps)
-    pipe_sel = st.radio("Pipeline view", avail or ["A"], format_func=lambda k: f"{k} · {C.PIPELINE_SHORT[k]}",
-                        horizontal=False, disabled=not avail)
-    f_sent = st.multiselect("Sentiment", list(C.SENTIMENT_LABELS), default=list(C.SENTIMENT_LABELS))
     sources = sorted(df_all["source"].unique()) if len(df_all) else []
-    f_src = st.multiselect("Source", sources, default=sources)
     dates = pd.to_datetime(df_all["review_date"], errors="coerce", utc=True) if len(df_all) else pd.Series(dtype=float)
     f_dates = None
-    if len(dates.dropna()):
-        lo, hi = dates.min().date(), dates.max().date()
-        f_dates = st.date_input("Review date", (lo, hi), min_value=lo, max_value=hi)
-    st.markdown("---")
-    st.caption("Exploratory research tool. Public reviews are a biased sample of customers; scores are discovery "
-               "proxies, not business-impact estimates.")
+    with st.expander("Filters", expanded=False):
+        st.caption("Apply to Overview and Feedback Explorer.")
+        f_apps = st.multiselect("Application", apps, default=apps)
+        f_sent = st.multiselect("Sentiment", list(C.SENTIMENT_LABELS), default=list(C.SENTIMENT_LABELS))
+        f_src = st.multiselect("Source", sources, default=sources)
+        if len(dates.dropna()):
+            lo, hi = dates.min().date(), dates.max().date()
+            f_dates = st.date_input("Review date", (lo, hi), min_value=lo, max_value=hi)
+    st.write("")
+    st.caption("Exploratory research tool. Public reviews over-represent vocal customers, and scores are signals for "
+               "what to investigate, not business-impact estimates.")
 
 
 def themed_frame(pipe: str) -> pd.DataFrame:
@@ -101,14 +107,19 @@ def themed_frame(pipe: str) -> pd.DataFrame:
     return d
 
 
-st.markdown('<div class="pl-hero"><div><div class="title">ProductLens</div><div class="tag">Evidence-backed '
-            'product opportunities from customer feedback, and a measured comparison of specialized ML, '
-            'local LLMs and frontier LLMs.</div></div></div>', unsafe_allow_html=True)
-tabs = st.tabs(["Research Studio", "Overview", "Feedback Explorer", "Product Opportunities", "AI Benchmark Lab"])
+st.markdown('<div class="pl-hero"><div class="title">ProductLens</div><div class="tag">Find out what customers '
+            'keep complaining about, rank what to fix first, and see how three kinds of AI compare at doing it.'
+            '</div></div>', unsafe_allow_html=True)
+T_OVERVIEW, T_OPP, T_FEED, T_LAB, T_STUDIO = st.tabs(
+    ["Overview", "Product Opportunities", "Feedback Explorer", "AI Benchmark Lab", "Research Studio"])
 
 
-# ================================================================== 1. RESEARCH STUDIO
-with tabs[0]:
+# ================================================================== RESEARCH STUDIO (data & settings)
+with T_STUDIO:
+    intro("Data, models and settings",
+          "Where the data came from, which AI models are installed, your Claude API settings, CSV upload for your "
+          "own feedback, and controls to re-run the benchmark.",
+          "You do not need this tab to explore results. It is here for transparency and re-running experiments.")
     from src.instrumentation import hardware_info, hf_model_size_mb
     from src.models.local_llm import OllamaLLM
 
@@ -281,8 +292,14 @@ with tabs[0]:
             st.code("\n".join(lines[-14:]) or "(no output yet)", language="text")
 
 
-# ================================================================== 2. OVERVIEW
-with tabs[1]:
+# ================================================================== OVERVIEW
+with T_OVERVIEW:
+    steps([("Collect", "Real public reviews for three apps: Cal AI, Snapchat and ESPN Fantasy (300 each), "
+                       "or your own CSV."),
+           ("Analyze three ways", "The same reviews go to three kinds of AI. Each one decides the sentiment and "
+                                  "groups reviews into recurring themes."),
+           ("Prioritize and compare", "Themes become a ranked list of product opportunities, and the Benchmark Lab "
+                                      "measures which AI was most accurate, fastest and cheapest.")])
     d = themed_frame(pipe_sel)
     if not len(df_all):
         st.info("No dataset loaded. Collect or upload data in Research Studio.")
@@ -290,44 +307,74 @@ with tabs[1]:
         st.info("No analysis results for this dataset yet. Run a pipeline in Research Studio.")
     else:
         r = results[pipe_sel]
-        st.markdown(pipeline_chip(pipe_sel) + (badge("quick-run results (30 reviews)", "pending")
-                                               if r.get("partial") else ""), unsafe_allow_html=True)
+        st.markdown(f'<div class="pl-note" style="margin-bottom:8px">Showing results from {pipeline_chip(pipe_sel)} '
+                    'Switch the AI approach in the sidebar.' + (" " + badge("quick-run results only (30 reviews)",
+                                                                            "pending") if r.get("partial") else "")
+                    + '</div>', unsafe_allow_html=True)
         labelled = d.dropna(subset=["sentiment_label"])
         n_themes = d.loc[d["theme"] != "Unassigned / outlier", "theme"].nunique()
-        kpi_row([("Reviews (filtered)", f"{len(d):,}", f"of {len(df_all):,}"),
-                 ("Applications", d["product_name"].nunique(), ""),
-                 ("Negative feedback", pct((labelled["sentiment_label"] == "negative").mean()),
-                  f"{(labelled['sentiment_label'] == 'negative').sum()} reviews", "rgba(248,113,113,.18)"),
-                 ("Themes discovered", n_themes, f"{pct((d['theme'] == 'Unassigned / outlier').mean())} unassigned",
-                  "rgba(167,139,250,.18)")])
+        kpi_row([("Reviews analyzed", f"{len(labelled):,}", f"of {len(df_all):,} in the dataset", "#38BDF8"),
+                 ("Apps", d["product_name"].nunique(), ", ".join(sorted(d["product_name"].unique())), "#94A3B8"),
+                 ("Negative reviews", pct((labelled["sentiment_label"] == "negative").mean()),
+                  f"{(labelled['sentiment_label'] == 'negative').sum()} reviews", "#F87171"),
+                 ("Recurring themes found", n_themes,
+                  f"{pct((d['theme'] == 'Unassigned / outlier').mean())} of reviews fit no theme", "#A78BFA")])
+
+        # the one thing a newcomer wants first: what is the biggest problem per app?
+        from src.opportunities import compute_components, score
+
+        section("Top issue for each app", "The highest-priority theme per app under the default scoring "
+                                          "(details in Product Opportunities).")
+        cols = st.columns(max(1, df_all["product_id"].nunique()))
+        for col, (app_id, g) in zip(cols, df_all.groupby("product_id")):
+            th = [t for t in r["themes"] if t.get("product_id", app_id) == app_id and
+                  set(t["associated_feedback_ids"]) & set(g["feedback_id"])]
+            comp = compute_components(g, r["assignments"], r["predictions"], th)
+            with col:
+                if comp.empty:
+                    card(g["product_name"].iloc[0], '<span class="pl-note">No themes yet.</span>')
+                    continue
+                top1 = score(comp).iloc[0]
+                card(g["product_name"].iloc[0],
+                     f'<div style="font-size:1.05rem;font-weight:600;color:#F8FAFC;margin:2px 0 6px">'
+                     f'{esc(top1["theme_name"])}</div><div class="pl-note">{int(top1["n_reviews"])} reviews · '
+                     f'{pct(top1["negativity"])} negative · score {top1["score"]:.0f}/100</div>')
+
+        section("How customers feel", "Share of positive, neutral and negative reviews.")
         o1, o2 = st.columns([1, 1.6])
         with o1:
             show(ch.donut(labelled["sentiment_label"].value_counts().reindex(list(C.SENTIMENT_LABELS)).dropna(),
-                          "Sentiment distribution"))
+                          "All selected reviews"))
         with o2:
-            show(ch.sentiment_stack(labelled, "product_name", "Sentiment by application"))
-        tf = d[d["theme"] != "Unassigned / outlier"].groupby(["product_name", "theme"]).size().reset_index(name="n") \
-            .sort_values("n", ascending=False).head(20)
+            show(ch.sentiment_stack(labelled, "product_name", "By app"))
+        section("What customers talk about", "Most frequent themes and how people feel about each.")
+        tf = d[d["theme"] != "Unassigned / outlier"].groupby(["product_name", "theme"]).size().reset_index(name="n")             .sort_values("n", ascending=False).head(15)
         o3, o4 = st.columns(2)
         with o3:
             show(ch.bars((tf["product_name"].str.slice(0, 8) + " · " + tf["theme"].str.slice(0, 40)).tolist(),
-                         tf["n"].tolist(), "Theme frequency (top 20)", C.PIPELINE_COLORS[pipe_sel],
+                         tf["n"].tolist(), "Most mentioned themes", C.PIPELINE_COLORS[pipe_sel],
                          xtitle="Reviews", horizontal=True))
         with o4:
-            top = labelled[labelled["theme"].isin(tf["theme"].head(12))]
+            top = labelled[labelled["theme"].isin(tf["theme"].head(10))]
             if len(top):
                 show(ch.sentiment_stack(top.assign(theme=top["theme"].str.slice(0, 40)), "theme",
-                                        "Sentiment by theme (top 12)"))
+                                        "Sentiment within each theme"))
         if labelled["review_date"].notna().any():
-            show(ch.trend(labelled, "Review volume and sentiment over time (weekly)"))
-            st.caption("Review dates reflect the newest-review collection window per app, so trends mostly show "
-                       "collection timing, not long-run product trajectories.")
+            with st.expander("Reviews over time"):
+                show(ch.trend(labelled, "Weekly review volume by sentiment"))
+                st.caption("Dates reflect when the newest reviews were collected for each app, so this mostly shows "
+                           "the collection window, not a long-term product trend.")
 
 
-# ================================================================== 3. FEEDBACK EXPLORER (+ labeling mode)
-with tabs[2]:
+# ================================================================== FEEDBACK EXPLORER (+ labeling mode)
+with T_FEED:
     from src import labeling
 
+    intro("Every review, side by side",
+          "Search and filter all reviews and compare what each AI approach decided: sentiment, theme and "
+          "(for the specialized model) a confidence score. Your own labels appear in the last column.",
+          "Tip: turn on <b>Only model disagreements</b> to see where the AIs read a review differently. "
+          "Human labeling mode is for building the independent answer key.")
     label_mode = st.toggle("Human labeling mode (hides all model predictions and star ratings)")
     if label_mode:
         if kind != "real":
@@ -412,26 +459,28 @@ with tabs[2]:
                            "productlens_feedback.csv", "text/csv")
 
 
-# ================================================================== 4. PRODUCT OPPORTUNITIES
-with tabs[3]:
+# ================================================================== PRODUCT OPPORTUNITIES
+with T_OPP:
     from src.opportunities import compute_components, score, sensitivity
 
+    intro("What should the product team look at first?",
+          "Each recurring theme gets an <b>Opportunity Signal Score</b> from 0 to 100: how often it comes up "
+          "(50%), how negative those reviews are (35%) and whether it is recent (15%). Higher means "
+          "more worth investigating.",
+          "Pick an app and an AI approach. Expand any opportunity to read the actual customer quotes behind it.")
     if not results:
         st.info("No analysis results yet.")
     else:
-        st.markdown('<div class="pl-card" style="font-size:.86rem"><b>How to read this.</b> The Opportunity Signal '
-                    'Score (0-100) combines theme frequency, negative-sentiment prevalence and recency, computed '
-                    'deterministically per app. <b>The default weights (50/35/15) are heuristic assumptions, not '
-                    'empirically validated coefficients.</b> It is a discovery proxy for deciding what to investigate, '
-                    'not RICE and not a business-impact estimate. Public reviews over-represent vocal customers.</div>',
-                    unsafe_allow_html=True)
         p1, p2 = st.columns([1, 2])
         with p1:
-            opp_pipe = st.selectbox("Pipeline", avail, format_func=lambda k: C.PIPELINES[k], key="opp_pipe")
+            opp_pipe = st.selectbox("AI approach", avail, format_func=lambda k: f"{k} · {C.PIPELINE_SHORT[k]}",
+                                    index=avail.index(pipe_sel) if pipe_sel in avail else 0, key="opp_pipe",
+                                    help=PIPE_HELP)
             app_ids = sorted(df_all["product_id"].unique())
             app_names = dict(zip(df_all["product_id"], df_all["product_name"]))
-            opp_app = st.selectbox("Application", app_ids, format_func=lambda a: app_names[a])
-            with st.expander("Adjust weights"):
+            opp_app = st.selectbox("App", app_ids, format_func=lambda a: app_names[a])
+            with st.expander("Adjust scoring weights"):
+                st.caption("Defaults (50/35/15) are a reasonable starting assumption, not validated coefficients.")
                 wf = st.slider("Frequency", 0.0, 1.0, SS.weights["frequency"], .05)
                 wn = st.slider("Negativity", 0.0, 1.0, SS.weights["negativity"], .05)
                 wr = st.slider("Recency", 0.0, 1.0, SS.weights["recency"], .05)
@@ -523,7 +572,7 @@ with tabs[3]:
                     st.rerun()
 
             # ---- sensitivity analysis
-            section("Weighting sensitivity analysis")
+            section("Does the ranking depend on the weights?", "We re-ranked every opportunity under five different weightings. Lines that stay flat are robust to how you weigh things. This shows robustness to assumptions, not proof of business impact.")
             sens, ssum = sensitivity(comp)
             scen = list(C.SENSITIVITY_SCENARIOS)
             s1, s2 = st.columns([1.3, 1])
@@ -544,7 +593,7 @@ with tabs[3]:
                        "business impact.")
 
             # ---- side by side
-            section("Side-by-side: top opportunities by pipeline")
+            section("Do the three AI approaches agree?", "Top five opportunities for this app according to each approach.")
             cols = st.columns(len(avail))
             for col, k in zip(cols, avail):
                 rk = results[k]
@@ -563,31 +612,56 @@ with tabs[3]:
                                     f'{pct(rr["negativity"])} negative</div></div>', unsafe_allow_html=True)
 
 
-# ================================================================== 5. AI BENCHMARK LAB
-with tabs[4]:
+# ================================================================== AI BENCHMARK LAB
+with T_LAB:
     if kind != "real":
         st.info("The benchmark lab reports the controlled experiment on the research dataset.")
     else:
-        with st.expander("Local compute cost assumptions (assumed, not measured)"):
-            SS.watts = st.number_input("Average power draw under load (W)", 10.0, 1000.0, float(SS.watts), 10.0)
-            SS.usd_kwh = st.number_input("Electricity price (USD/kWh)", 0.01, 1.0, float(SS.usd_kwh), 0.01)
+        intro("Which kind of AI should a product use for this job?",
+              "The same 900 reviews were analyzed by three approaches. We measured <b>accuracy</b> against 30 "
+              "reviews labeled by a person, plus <b>speed</b>, <b>cost</b> and <b>memory</b> over repeated runs.",
+              "Start with the three verdict cards; everything below is the supporting evidence.")
         res = D.cached_results(D.files_signature(), SS.watts, SS.usd_kwh, json.dumps(C.DEFAULT_WEIGHTS))
         he = res.get("human_eval", {}) or {}
         ov = he.get("overall", {})
         hum = res.get("human", {})
         tt = pd.DataFrame(res.get("timing", []))
         n_lab = hum.get("n_labeled", 0)
+        costs = res.get("costs", {})
         best = max(ov, key=lambda k: ov[k]["accuracy"]) if ov else None
-        fastest = tt[tt["sample_size"] == tt["sample_size"].max()].sort_values("median_throughput").iloc[-1] \
-            if len(tt) else None
-        kpi_row([("Human labels", f"{n_lab}/30", "pending: accuracy not final" if n_lab < 30 else "complete",
-                  "rgba(52,211,153,.18)"),
-                 ("Highest accuracy", f"{ov[best]['accuracy']:.0%}" if best else "pending",
-                  C.PIPELINE_SHORT.get(best, "needs labels")),
-                 ("Fastest pipeline", f"{fastest['median_throughput']:.1f}/s" if fastest is not None else "pending",
-                  C.PIPELINE_SHORT.get(fastest["pipeline"], "") if fastest is not None else "no full runs yet"),
-                 ("Benchmark API spend", f"${res.get('hosted_spend_total_usd') or 0:.2f}", "estimated from billed tokens",
-                  "rgba(245,158,11,.18)")])
+        big_tt = tt[tt["sample_size"] == tt["sample_size"].max()] if len(tt) else tt
+        fastest = big_tt.sort_values("median_throughput").iloc[-1] if len(big_tt) else None
+        per1k = {k: 1000 * (v["api_usd_per_review"] + v["electricity_usd_per_review_assumed"]) for k, v in costs.items()}
+        cheapest = min(per1k, key=per1k.get) if per1k else None
+        v1, v2, v3 = st.columns(3)
+        v1.markdown(verdict("Most accurate", C.PIPELINE_SHORT[best] if best else "Pending",
+                            f"{ov[best]['accuracy']:.0%}" if best else "—",
+                            (f"Matched the human label on {ov[best]['correct']} of {ov[best]['n']} reviews "
+                             f"(plausible range {ov[best]['ci_low']:.0%} to {ov[best]['ci_high']:.0%}).")
+                            if best else "Needs human labels.", C.PIPELINE_COLORS.get(best, "#94A3B8")),
+                    unsafe_allow_html=True)
+        v2.markdown(verdict("Fastest", C.PIPELINE_SHORT[fastest["pipeline"]] if fastest is not None else "Pending",
+                            f"{fastest['median_throughput']:.1f} reviews/s" if fastest is not None else "—",
+                            (f"Finished {int(fastest['sample_size'])} reviews in {fastest['median_s']:.1f} s "
+                             "(median of repeated runs, model already loaded).") if fastest is not None else
+                            "Needs benchmark runs.", C.PIPELINE_COLORS.get(fastest["pipeline"] if fastest is not None
+                                                                           else "", "#94A3B8")),
+                    unsafe_allow_html=True)
+        v3.markdown(verdict("Cheapest to run", C.PIPELINE_SHORT[cheapest] if cheapest else "Pending",
+                            f"${per1k[cheapest]:.4f} / 1k" if cheapest else "—",
+                            ("Electricity estimate (assumed power draw); no per-review API bill." if cheapest in ("A", "B")
+                             else "Measured API tokens at list price.") if cheapest else "Needs benchmark runs.",
+                            C.PIPELINE_COLORS.get(cheapest, "#94A3B8")), unsafe_allow_html=True)
+        if best and fastest is not None and "C" in per1k:
+            st.markdown(f'<div class="pl-card" style="margin-top:14px"><b>The trade-off in one sentence.</b> '
+                        f'The most accurate approach ({C.PIPELINE_SHORT[best]}) and the fastest '
+                        f'({C.PIPELINE_SHORT[fastest["pipeline"]]}) '
+                        + ("are the same, which makes the choice easy here."
+                           if best == fastest["pipeline"] else
+                           "are different, so the real question is whether the accuracy gap is worth the extra time "
+                           "and cost for your use case.")
+                        + f' Frontier API cost was ${per1k["C"]:.2f} per 1,000 reviews.</div>', unsafe_allow_html=True)
+        st.write("")
         if n_lab < 30:
             st.markdown(badge(f"ACCURACY PENDING: {n_lab} of 30 human labels", "pending") +
                         " Accuracy, confidence intervals and significance tests appear once labels exist. Use "
@@ -597,7 +671,7 @@ with tabs[4]:
                        + "; ".join(f"{u['pipeline']} n={u['sample_size']} t={u['trial']} ({u['reason']})"
                                    for u in res["uncompleted"][:6]))
 
-        section("Level 1 · Overall model comparison")
+        section("Side-by-side comparison", "All three approaches on the same reviews. Accuracy uses the 30 human-labeled reviews; speed and cost use the full benchmark runs.")
         rows = []
         for k in ("A", "B", "C"):
             row = {"Pipeline": C.PIPELINES[k]}
@@ -641,7 +715,8 @@ with tabs[4]:
             with st.expander("Per-class precision / recall / F1"):
                 table(pc)
 
-            section("Statistical significance (exact McNemar, Holm-corrected, α = 0.05)")
+            section("Is the accuracy difference real or luck?", "Exact McNemar test on the same 30 reviews (Holm-corrected, "
+                "α = 0.05). With 30 reviews, only large gaps can be told apart from chance.")
             sig = pd.DataFrame([{"Comparison": s["pair"], "Paired n": s["n"], "Discordant": s["discordant"],
                                  "A-only correct": s["a_only_correct"], "B-only correct": s["b_only_correct"],
                                  "Exact p": round(s["p_value"], 4), "Holm p": round(s["p_holm"], 4),
@@ -655,7 +730,7 @@ with tabs[4]:
             st.caption(f"n = {n_lab} human labels gives low power: only large differences can reach significance, and "
                        "a non-significant result does not show the pipelines are equivalent.")
 
-        section("Latency, throughput & scalability (warm trials; model loading excluded)")
+        section("Speed and scaling", "Repeated runs at 100, 300 and 900 reviews with the models already loaded.")
         if len(tt):
             from src.benchmarking import load_runs
 
@@ -685,7 +760,11 @@ with tabs[4]:
             st.info("No full benchmark runs yet. Launch one in Research Studio or run "
                     "`python scripts/run_benchmark.py --mode full`.")
 
-        section("Cost & resources")
+        section("Cost and hardware", "API cost is measured from billed tokens; local cost is an electricity "
+                "estimate from an assumed power draw.")
+        with st.expander("Change electricity assumptions"):
+            SS.watts = st.number_input("Average power draw under load (W)", 10.0, 1000.0, float(SS.watts), 10.0)
+            SS.usd_kwh = st.number_input("Electricity price (USD/kWh)", 0.01, 1.0, float(SS.usd_kwh), 0.01)
         c1, c2 = st.columns(2)
         with c1:
             if res.get("costs"):
@@ -711,7 +790,8 @@ with tabs[4]:
                 table(rel)
                 st.json(res.get("consistency", {}))
 
-        section("Theme discovery comparison")
+        section("Theme discovery", "How many themes each approach found and how similarly they grouped the same "
+                "reviews (similarity, not correctness).")
         tdesc = res.get("theme_descriptives", {})
         if tdesc:
             trow = [{"Pipeline": C.PIPELINE_SHORT[k], "App": a, "Themes": v["n_themes"], "Coverage": pct(v["coverage"]),
@@ -728,14 +808,15 @@ with tabs[4]:
                 st.caption("Adjusted Rand Index measures how similarly two pipelines group the same reviews. "
                            "It is agreement, not correctness: no reference topic annotation exists.")
 
-        section("Hypotheses (evidence classification)")
+        section("What we expected vs what we found", "Five hypotheses written before the experiment, each "
+                "classified from the measurements.")
         for h, v in res.get("hypotheses", {}).items():
             kind_b = {"Supported": "real", "Not supported": "syn", "Inconclusive": "proj"}.get(v["status"].split(" (")[0],
                                                                                               "pending")
             st.markdown(f'{badge(h + " · " + v["status"], kind_b)} <span class="pl-note">{esc(v["basis"])}</span>',
                         unsafe_allow_html=True)
 
-        section("Level 2 · Application-specific results (secondary, ~10 labels per app)")
+        section("Results by app", "Only about 10 labeled reviews per app, so treat these as descriptive.")
         for app, per in (he.get("by_app") or {}).items():
             with st.expander(C.APP_BY_ID[app].product_name if app in C.APP_BY_ID else app):
                 table(pd.DataFrame([{"Pipeline": C.PIPELINE_SHORT[k], "n": m["n"], "Accuracy": pct(m["accuracy"]),
@@ -747,13 +828,13 @@ with tabs[4]:
                                       for k, dd in dist.items()))
 
         if len(results) >= 2:
-            section("Disagreement explorer")
+            section("Where the AIs disagreed", "Reviews that got different sentiment labels from different approaches.")
             from src.evaluation import disagreements
 
             dis = disagreements({k: v["predictions"] for k, v in results.items()}, df_all)
             table(dis.drop(columns=["n_distinct"]).rename(columns={"cleaned_feedback_text": "review"}), height=300)
 
-        section("Benchmark history & export")
+        section("Run history and downloads")
         from src.benchmarking import load_runs
 
         runs = load_runs()

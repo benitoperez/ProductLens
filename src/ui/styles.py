@@ -26,7 +26,7 @@ html, body, [data-testid="stAppViewContainer"]{ background:var(--bg) !important;
 [data-testid="stAppViewContainer"]::before{
   content:""; position:fixed; inset:-10%; z-index:0; pointer-events:none; filter:blur(48px) saturate(115%);
   background:
-    radial-gradient(18% 30% at 8% 18%, rgba(56,189,248,.30), transparent 70%),
+    radial-gradient(18% 30% at 8% 18%, rgba(56,189,248,.22), transparent 70%),
     radial-gradient(14% 24% at 22% 70%, rgba(14,165,233,.12), transparent 70%),
     radial-gradient(20% 34% at 86% 14%, rgba(167,139,250,.26), transparent 70%),
     radial-gradient(16% 26% at 74% 82%, rgba(245,158,11,.10), transparent 70%),
@@ -66,30 +66,58 @@ small, .muted{ color:var(--muted); }
 [data-testid="stMultiSelectTagsContainer"] span[data-tag]{ background:rgba(56,189,248,.12) !important;
   color:#BAE6FD !important; border:1px solid rgba(56,189,248,.28) !important; border-radius:8px !important; }
 
-/* glass cards */
-.pl-card{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
-  padding:18px 20px; backdrop-filter:blur(16px) saturate(140%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 8px 24px rgba(0,0,0,.28); margin-bottom:14px; }
-.pl-card h4{ margin:0 0 6px 0; font-size:.98rem; }
-.pl-kpi{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px;
-  backdrop-filter:blur(16px); position:relative; overflow:hidden; min-height:104px; }
-.pl-kpi::after{ content:""; position:absolute; inset:auto -30% -60% auto; width:160px; height:160px;
-  background:radial-gradient(circle, var(--glow,rgba(56,189,248,.18)), transparent 70%); }
-.pl-kpi .lbl{ font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
-.pl-kpi .val{ font-size:1.7rem; font-weight:650; color:#F8FAFC; margin-top:4px; font-variant-numeric:tabular-nums; }
+/* glass surfaces: one consistent recipe (translucent fill, blur, hairline border, top highlight) */
+.pl-card{ background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:18px 20px; margin-bottom:14px;
+  backdrop-filter:blur(22px) saturate(150%); -webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 10px 30px rgba(0,0,0,.25); }
+.pl-card h4{ margin:0 0 6px 0; font-size:1rem; font-weight:600; }
+.pl-kpi{ background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:16px 18px; min-height:96px;
+  backdrop-filter:blur(22px) saturate(150%); box-shadow:inset 0 1px 0 rgba(255,255,255,.07); }
+.pl-kpi .lbl{ font-size:.8rem; color:var(--muted); font-weight:500; }
+.pl-kpi .val{ font-size:1.65rem; font-weight:650; color:#F8FAFC; margin-top:2px; font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em; }
 .pl-kpi .sub{ font-size:.78rem; color:var(--faint); margin-top:2px; }
+.pl-kpi .accent{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:8px;
+  background:var(--glow,#38BDF8); vertical-align:middle; }
 .pl-badge{ display:inline-block; padding:2px 10px; border-radius:999px; font-size:.72rem; font-weight:600;
-  border:1px solid currentColor; margin-right:6px; letter-spacing:.02em; }
+  border:1px solid currentColor; margin-right:6px; letter-spacing:.02em; background:rgba(255,255,255,.03); }
 .pl-real{ color:#34D399; } .pl-syn{ color:#F472B6; } .pl-up{ color:#FBBF24; } .pl-proj{ color:#94A3B8; }
 .pl-pending{ color:#FBBF24; }
-.pl-quote{ border-left:2px solid var(--border-strong); padding:6px 12px; margin:8px 0; color:#CBD5E1;
-  font-size:.9rem; background:rgba(255,255,255,.02); border-radius:0 10px 10px 0; }
-.pl-hero{ display:flex; align-items:center; gap:16px; margin-bottom:6px; }
-.pl-hero .title{ font-size:1.55rem; font-weight:700; color:#F8FAFC; }
-.pl-hero .tag{ color:var(--muted); font-size:.9rem; }
-.pl-section{ font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:var(--faint);
-  margin:22px 0 8px; }
-.pl-note{ font-size:.8rem; color:var(--muted); }
+.pl-quote{ border-left:2px solid rgba(56,189,248,.45); padding:8px 14px; margin:8px 0; color:#CBD5E1;
+  font-size:.92rem; line-height:1.55; background:rgba(255,255,255,.025); border-radius:0 12px 12px 0; }
+.pl-hero{ margin:2px 0 14px; }
+.pl-hero .title{ font-size:1.6rem; font-weight:700; color:#F8FAFC; letter-spacing:-.02em; }
+.pl-hero .tag{ color:var(--muted); font-size:.95rem; margin-top:2px; }
+.pl-section{ font-size:1.02rem; font-weight:600; color:#F1F5F9; margin:28px 0 4px; padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.06); }
+.pl-section-sub{ font-size:.85rem; color:var(--muted); margin:0 0 10px; }
+.pl-note{ font-size:.82rem; color:var(--muted); line-height:1.5; }
+/* intro banner at the top of each tab */
+.pl-intro{ display:flex; gap:18px; align-items:flex-start; padding:16px 20px; margin:6px 0 18px;
+  border-radius:18px; border:1px solid rgba(56,189,248,.18);
+  background:linear-gradient(135deg, rgba(56,189,248,.09), rgba(167,139,250,.05) 60%, rgba(255,255,255,.02));
+  backdrop-filter:blur(22px) saturate(150%); }
+.pl-intro .q{ font-weight:600; color:#F8FAFC; font-size:1rem; }
+.pl-intro .a{ color:#CBD5E1; font-size:.9rem; line-height:1.55; margin-top:3px; }
+.pl-intro .how{ color:var(--muted); font-size:.82rem; margin-top:6px; }
+/* how-it-works steps */
+.pl-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:4px 0 16px; }
+.pl-step{ padding:14px 16px; border-radius:16px; border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.03); backdrop-filter:blur(18px); }
+.pl-step .n{ width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  font-size:.78rem; font-weight:700; color:#05070d; background:#38BDF8; margin-right:8px; }
+.pl-step .t{ font-weight:600; color:#F1F5F9; font-size:.92rem; }
+.pl-step .d{ color:var(--muted); font-size:.82rem; margin-top:6px; line-height:1.45; }
+/* verdict cards */
+.pl-verdict{ padding:18px; border-radius:18px; border:1px solid rgba(255,255,255,.08); height:100%;
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); backdrop-filter:blur(22px); }
+.pl-verdict .k{ font-size:.8rem; color:var(--muted); }
+.pl-verdict .w{ font-size:1.2rem; font-weight:650; margin-top:4px; }
+.pl-verdict .m{ font-size:1.9rem; font-weight:700; color:#F8FAFC; margin-top:6px; font-variant-numeric:tabular-nums; }
+.pl-verdict .e{ font-size:.82rem; color:#CBD5E1; margin-top:6px; line-height:1.45; }
+@media (max-width: 900px){ .pl-steps{ grid-template-columns:1fr; } }
 
 /* thinking orb + dot matrix (only rendered during real processing) */
 .pl-work{ display:flex; align-items:center; gap:16px; padding:14px 18px; border-radius:14px;
@@ -134,9 +162,12 @@ def esc(x) -> str:
     return html.escape(str(x))
 
 
-def kpi(label: str, value, sub: str = "", glow: str = "rgba(56,189,248,.18)") -> str:
-    return (f'<div class="pl-kpi" style="--glow:{glow}"><div class="lbl">{esc(label)}</div>'
-            f'<div class="val">{esc(value)}</div><div class="sub">{esc(sub)}</div></div>')
+def kpi(label: str, value, sub: str = "", glow: str = "#38BDF8") -> str:
+    if glow.startswith("rgba("):  # legacy callers passed translucent glows; use the solid hue as an accent dot
+        parts = glow[5:-1].split(",")[:3]
+        glow = f"rgb({','.join(parts)})"
+    return (f'<div class="pl-kpi" style="--glow:{glow}"><div class="lbl"><span class="accent"></span>{esc(label)}'
+            f'</div><div class="val">{esc(value)}</div><div class="sub">{esc(sub)}</div></div>')
 
 
 def kpi_row(items: list[tuple]) -> None:
@@ -149,8 +180,27 @@ def badge(text: str, kind: str = "real") -> str:
     return f'<span class="pl-badge pl-{kind}">{esc(text)}</span>'
 
 
-def section(title: str) -> None:
-    st.markdown(f'<div class="pl-section">{esc(title)}</div>', unsafe_allow_html=True)
+def section(title: str, sub: str = "") -> None:
+    st.markdown(f'<div class="pl-section">{esc(title)}</div>' +
+                (f'<div class="pl-section-sub">{esc(sub)}</div>' if sub else ""), unsafe_allow_html=True)
+
+
+def intro(question: str, answer: str, how: str = "") -> None:
+    """Plain-English banner at the top of each tab: what this is and how to use it."""
+    st.markdown(f'<div class="pl-intro"><div><div class="q">{esc(question)}</div><div class="a">{answer}</div>'
+                + (f'<div class="how">{how}</div>' if how else "") + '</div></div>', unsafe_allow_html=True)
+
+
+def steps(items: list[tuple[str, str]]) -> None:
+    html_ = "".join(f'<div class="pl-step"><span class="n">{i}</span><span class="t">{esc(t)}</span>'
+                    f'<div class="d">{esc(d)}</div></div>' for i, (t, d) in enumerate(items, start=1))
+    st.markdown(f'<div class="pl-steps">{html_}</div>', unsafe_allow_html=True)
+
+
+def verdict(kicker: str, winner: str, metric: str, explain: str, color: str) -> str:
+    return (f'<div class="pl-verdict"><div class="k">{esc(kicker)}</div>'
+            f'<div class="w" style="color:{color}">{esc(winner)}</div><div class="m">{esc(metric)}</div>'
+            f'<div class="e">{esc(explain)}</div></div>')
 
 
 def card(title: str, body_html: str) -> None:
