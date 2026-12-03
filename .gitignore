@@ -20,3 +20,4 @@ outputs/benchmarks/ui_run.log
 .playwright-mcp/
 .vercel/
 web/.vercel/
+outputs/logs/

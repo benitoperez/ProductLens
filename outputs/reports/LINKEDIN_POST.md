@@ -13,7 +13,7 @@ Play reviews from Cal AI, Snapchat and ESPN Fantasy with three architectures:
 What I measured:
 - Sentiment accuracy vs my own blind labels (n=30): Frontier LLM 100%, Specialized ML 83%, Local LLM 77%
 - Which gaps are statistically real at n=30: specialized vs local LLM not yet; specialized vs frontier LLM not yet; local LLM vs frontier LLM yes
-- Speed on 900 reviews: Specialized ML 9s, Local LLM 1179s, Frontier LLM 472s
+- Speed on 900 reviews: Specialized ML 9s, Local LLM 1333s, Frontier LLM 472s
 - Frontier API cost: about $1.00 per 1,000 reviews. Local models: no per-token bill, but not free (hardware, power, and in my case a laptop that needed cool-down breaks)
 
 What it means for product decisions:
