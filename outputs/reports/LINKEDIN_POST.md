@@ -1,5 +1,3 @@
-> DRAFT: PENDING FINAL RESULTS. Do not publish until human labeling and all three pipelines are complete; numbers below may change.
-
 **Do you really need a frontier LLM for every AI product? I built ProductLens to find out.**
 
 ProductLens reads public app reviews, finds the problems customers keep raising, and ranks them so a PM knows what to
@@ -13,7 +11,10 @@ Play reviews from Cal AI, Snapchat and ESPN Fantasy with three architectures:
 3. A frontier LLM: Claude Sonnet 5.5 through the API
 
 What I measured:
-- Speed on 100 reviews: Specialized ML 3s, Local LLM 130s
+- Sentiment accuracy vs my own blind labels (n=30): Frontier LLM 100%, Specialized ML 83%, Local LLM 77%
+- Which gaps are statistically real at n=30: specialized vs local LLM not yet; specialized vs frontier LLM not yet; local LLM vs frontier LLM yes
+- Speed on 900 reviews: Specialized ML 9s, Local LLM 1179s, Frontier LLM 472s
+- Frontier API cost: about $1.00 per 1,000 reviews. Local models: no per-token bill, but not free (hardware, power, and in my case a laptop that needed cool-down breaks)
 
 What it means for product decisions:
 - Speed and cost gaps between architectures were far larger than quality gaps, so the expensive model has to earn its
@@ -21,7 +22,7 @@ What it means for product decisions:
 - The best design is usually hybrid: cheap, fast models for every review; a frontier model to interpret the top themes.
 - Keep prioritization deterministic and auditable. LLMs suggest, code ranks, humans validate.
 
-Honest caveats: this is an exploratory side project. The accuracy reference is 0 reviews I labeled myself, so the
+Honest caveats: this is an exploratory side project. The accuracy reference is 30 reviews I labeled myself, so the
 confidence intervals are wide, and timings are specific to one laptop GPU. It is a measured data point, not a universal
 law.
 

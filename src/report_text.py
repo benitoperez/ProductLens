@@ -100,6 +100,12 @@ def opp_md(res, pl, top=5):
                      recency=r["recency"].map(lambda x: "n/a" if pd.isna(x) else f"{x:.2f}"))
         out.append(f"**{name}** (unassigned/outlier share {o['unassigned_share']:.0%})\n\n" + md_table(
             r[["rank", "theme_name", "score", "n_reviews", "share", "negativity", "recency"]]))
+        low_neg = [x for x in o["ranking"][:3] if x["negativity"] < 0.2]
+        if low_neg:
+            out.append("Note: " + ", ".join(f"'{x['theme_name']}' ({x['negativity']:.0%} negative)" for x in low_neg)
+                       + " reaches the baseline top 3 mostly on volume. It is praise or neutral discussion, not a "
+                         "problem to fix; the dissatisfaction-driven scenario demotes it. This is a known weakness "
+                         "of frequency-heavy weights and a reason to read the sensitivity table.\n")
         s = o["sensitivity_summary"]
         corr = "; ".join(f"{k}: rho {v['spearman_rho']}" for k, v in s.get("rank_correlation_vs_baseline", {}).items())
         out.append(f"Sensitivity: mean rank range {s.get('mean_rank_range')} (max {s.get('max_rank_range')}); "
@@ -437,6 +443,11 @@ def experiment_report(res: dict, charts: list[str]) -> str:
              "queueing; provider infrastructure is uncontrolled.\n- Local electricity costs use assumed power draw.\n"
              "- Source substitution: Apple App Store feed returned no data, so all reviews are from Google Play.\n"
              "- Theme quality has no independent reference annotation; H5 remains descriptive.\n"
+             "- Claude's runs overlapped in time with the local Qwen runs (to fit the session); Claude work is "
+             "network/provider-bound and used little local CPU, but local timings were not taken on an idle "
+             "machine. Claude's 900-review trial 3 was stopped right after starting and re-run under the "
+             "remaining budget; at most one or two calls from the aborted start (a few cents) were billed but "
+             "not logged.\n"
              "- Generative outputs can vary run to run; repeated-trial label consistency is reported.\n"
              + (f"- Uncompleted trials: {len(unc)}.\n" if unc else ""))
     s.append("## 30. Opportunities for future research\n")
@@ -472,9 +483,18 @@ def pm_implications(res) -> str:
             out.append(f"- Specialized models finished {int(big['sample_size'].iloc[0])} reviews in "
                        f"{big.loc['A', 'median_s']:.1f}s, fast enough for real-time dashboards and re-analysis on "
                        "every filter change; the generative pipelines suit batch or scheduled jobs.")
-    out.append("- Sentiment is a commodity task; the differentiating PM value is in theme naming, evidence linking and "
-               "prioritization logic, which is where generative models add qualitative value and where a hybrid "
-               "(cheap model for volume, LLM for interpretation) is the natural design.")
+    h4 = res.get("h4_subset") or {}
+    ha = h4.get("accuracy", {})
+    if h4.get("n") and ha.get("C") is not None and ha.get("A") is not None and ha["C"] - ha["A"] >= 0.2:
+        out.append(f"- The frontier model's edge concentrated in hard cases: on {h4['n']} ambiguous or "
+                   f"rating-conflicting reviews it scored {ha['C']:.0%} vs {ha['A']:.0%} for the specialized "
+                   "model. That points to routing: let the fast model handle clear-cut reviews and escalate "
+                   "low-confidence or disputed ones to the frontier model (exploratory; small n).")
+    else:
+        out.append("- On this sample the accuracy differences were modest, so the differentiating value is in theme "
+                   "naming, evidence linking and prioritization logic rather than raw sentiment accuracy.")
+    out.append("- A hybrid (cheap model for volume, frontier LLM for interpretation of the top clusters) captures most "
+               "of the speed and cost advantage while keeping LLM-quality judgment where it changes decisions.")
     out.append("- Keep scoring deterministic and auditable: LLMs propose themes, code computes priority, humans validate.")
     return "\n".join(out) + "\n"
 
@@ -700,9 +720,10 @@ def linkedin_post(res: dict) -> str:
         order = ranked_pipelines_by_acc(res)
         bullets.append("Sentiment accuracy vs my own blind labels (n=" + str(n_lab) + "): " + ", ".join(
             f"{C.PIPELINE_SHORT[k]} {ov[k]['accuracy']:.0%}" for k in order))
-        sig = [s for s in res["human_eval"].get("significance", []) if s["significant_holm"]]
-        bullets.append("Statistically significant differences: " + ("yes, " + ", ".join(s["pair"] for s in sig)
-                                                                    if sig else "none at this sample size"))
+        short = {"A": "specialized", "B": "local LLM", "C": "frontier LLM"}
+        bullets.append("Which gaps are statistically real at n=30: " + "; ".join(
+            f"{short[s['a']]} vs {short[s['b']]} {'yes' if s['significant_holm'] else 'not yet'}"
+            for s in res["human_eval"].get("significance", [])))
     if len(tt):
         big = tt[tt["sample_size"] == tt["sample_size"].max()].set_index("pipeline")
         bullets.append(f"Speed on {int(tt['sample_size'].max())} reviews: " + ", ".join(

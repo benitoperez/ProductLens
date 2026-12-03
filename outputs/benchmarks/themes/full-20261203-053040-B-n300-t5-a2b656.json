@@ -1,0 +1,1306 @@
+{
+  "themes": [
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_1",
+      "theme_name": "Weight loss effectiveness",
+      "theme_description": "General praise for the app's effectiveness in helping users achieve weight loss goals",
+      "keywords": [
+        "weight loss",
+        "helped",
+        "good for losing weight"
+      ],
+      "associated_feedback_ids": [
+        "cal-17653e9137",
+        "cal-d35d818722",
+        "cal-f0049eab57",
+        "cal-bcfc0bee02",
+        "cal-70f381da59",
+        "cal-23021acf67",
+        "cal-419edec4e3",
+        "cal-16812e0f53",
+        "cal-ddaa44ee7f",
+        "cal-7333457b6e",
+        "cal-2f724310a9",
+        "cal-b3cdc17a81",
+        "cal-a5440d6e3f",
+        "cal-db33a45eff"
+      ],
+      "representative_feedback_ids": [
+        "cal-17653e9137",
+        "cal-d35d818722",
+        "cal-bcfc0bee02"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_2",
+      "theme_name": "AI food scanning inaccuracies",
+      "theme_description": "Issues with the AI-powered food scanning feature producing incorrect nutritional data",
+      "keywords": [
+        "scanning inaccurate",
+        "photo results off",
+        "food scanning useless"
+      ],
+      "associated_feedback_ids": [
+        "cal-231a60ef41",
+        "cal-be774e74e7",
+        "cal-2e6a4e1158",
+        "cal-ee48a5568c",
+        "cal-b84fa9bb58",
+        "cal-0d7ee71587",
+        "cal-5cddd81a60",
+        "cal-37120be273"
+      ],
+      "representative_feedback_ids": [
+        "cal-231a60ef41",
+        "cal-be774e74e7",
+        "cal-2e6a4e1158"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_3",
+      "theme_name": "Data loss and account instability",
+      "theme_description": "Problems with account data being deleted or lost after app usage",
+      "keywords": [
+        "data loss",
+        "account deleted",
+        "information gone"
+      ],
+      "associated_feedback_ids": [
+        "cal-52632fac44",
+        "cal-684c457c83"
+      ],
+      "representative_feedback_ids": [
+        "cal-52632fac44",
+        "cal-684c457c83"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_4",
+      "theme_name": "Subscription and payment issues",
+      "theme_description": "Problems with subscription payments, billing, and payment processing",
+      "keywords": [
+        "subscription issues",
+        "payment problems",
+        "billing errors"
+      ],
+      "associated_feedback_ids": [
+        "cal-a60e7303e5",
+        "cal-403a847ba9",
+        "cal-95501faae8",
+        "cal-5164db6ebf",
+        "cal-f973bb5fd0",
+        "cal-0358b04a43",
+        "cal-e4f70935d2",
+        "cal-72a5ce88d6",
+        "cal-0ed3eb6013",
+        "cal-b5f6199eb1",
+        "cal-efb6b6cae7",
+        "cal-2a3573bd06",
+        "cal-212b05dd29",
+        "cal-a204d7edc1",
+        "cal-ed560a483e",
+        "cal-084939c1ce",
+        "cal-289535aed9",
+        "cal-e023c829db",
+        "cal-93e8e617bd",
+        "cal-601be29ecb"
+      ],
+      "representative_feedback_ids": [
+        "cal-a60e7303e5",
+        "cal-403a847ba9",
+        "cal-f973bb5fd0"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_5",
+      "theme_name": "Streak reset and tracking inconsistencies",
+      "theme_description": "Problems with the app resetting streaks and inconsistent calorie tracking",
+      "keywords": [
+        "streak reset",
+        "tracking errors",
+        "calorie discrepancies"
+      ],
+      "associated_feedback_ids": [
+        "cal-b59df739e9",
+        "cal-449b02934a",
+        "cal-c144a5fb37",
+        "cal-2f119e0fe1"
+      ],
+      "representative_feedback_ids": [
+        "cal-b59df739e9",
+        "cal-449b02934a",
+        "cal-c144a5fb37"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_6",
+      "theme_name": "Customer support failures",
+      "theme_description": "Poor customer support response and communication",
+      "keywords": [
+        "support issues",
+        "no response",
+        "email support broken"
+      ],
+      "associated_feedback_ids": [
+        "cal-8c8afd7f25",
+        "cal-3ed440a3fc"
+      ],
+      "representative_feedback_ids": [
+        "cal-8c8afd7f25",
+        "cal-3ed440a3fc"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_7",
+      "theme_name": "App performance and stability",
+      "theme_description": "Issues with app speed, crashes, and stability",
+      "keywords": [
+        "app slow",
+        "bugs",
+        "crashes",
+        "lag"
+      ],
+      "associated_feedback_ids": [
+        "cal-f71ccddc5d",
+        "cal-526d1efeb2",
+        "cal-1d58f9c33c",
+        "cal-10e9cbb00b",
+        "cal-2a4df35b73",
+        "cal-24b0279e02",
+        "cal-1bad384577",
+        "cal-57e93b0212",
+        "cal-9228602f03"
+      ],
+      "representative_feedback_ids": [
+        "cal-f71ccddc5d",
+        "cal-526d1efeb2",
+        "cal-1d58f9c33c"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_8",
+      "theme_name": "Sync issues with health platforms",
+      "theme_description": "App doesn't sync with health platforms",
+      "keywords": [
+        "sync",
+        "Samsung",
+        "health"
+      ],
+      "associated_feedback_ids": [
+        "cal-b2ce36d7ec"
+      ],
+      "representative_feedback_ids": [
+        "cal-b2ce36d7ec"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_9",
+      "theme_name": "AI scanner reliability",
+      "theme_description": "AI scanner is unreliable",
+      "keywords": [
+        "AI",
+        "scanner",
+        "accuracy"
+      ],
+      "associated_feedback_ids": [
+        "cal-eb3524a5c0"
+      ],
+      "representative_feedback_ids": [
+        "cal-eb3524a5c0"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_10",
+      "theme_name": "Free trial deception",
+      "theme_description": "Free trial is deceptive",
+      "keywords": [
+        "trial",
+        "lie",
+        "paid"
+      ],
+      "associated_feedback_ids": [
+        "cal-a6ac03fa78"
+      ],
+      "representative_feedback_ids": [
+        "cal-a6ac03fa78"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_20",
+      "theme_name": "App design flow",
+      "theme_description": "The user experience and interface design",
+      "keywords": [
+        "clunky",
+        "design",
+        "flow"
+      ],
+      "associated_feedback_ids": [
+        "cal-5ce6bace19",
+        "cal-a4441fafc1"
+      ],
+      "representative_feedback_ids": [
+        "cal-5ce6bace19",
+        "cal-a4441fafc1"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_12",
+      "theme_name": "Camera permissions required",
+      "theme_description": "Camera permissions are required for logging food",
+      "keywords": [
+        "camera",
+        "permissions",
+        "log"
+      ],
+      "associated_feedback_ids": [
+        "cal-f1182fe191"
+      ],
+      "representative_feedback_ids": [
+        "cal-f1182fe191"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_13",
+      "theme_name": "Positive user experience",
+      "theme_description": "Positive user experience and satisfaction with the app",
+      "keywords": [
+        "good",
+        "helped",
+        "easy"
+      ],
+      "associated_feedback_ids": [
+        "cal-4f0919ad24",
+        "cal-8e53edb3a2",
+        "cal-fc23769a03",
+        "cal-e0520e058a",
+        "cal-fc9e87da1c",
+        "cal-5eefc8fc79",
+        "cal-5c0684cf62",
+        "cal-a6402230df",
+        "cal-31787b9a59",
+        "cal-8f15cd701d",
+        "cal-01293e5d62",
+        "cal-e7982f024a",
+        "cal-d61ec4dca8",
+        "cal-f42344c5fe",
+        "cal-731b026a2b",
+        "cal-b4ff6a7d07",
+        "cal-69f261e29a",
+        "cal-66b4aa0428",
+        "cal-127976582c",
+        "cal-493c0a2881",
+        "cal-b1b6b006e4",
+        "cal-a34dcaed26",
+        "cal-100c1b9fb7",
+        "cal-ad8a5fb7b3",
+        "cal-91536404ac",
+        "cal-51e34178c7",
+        "cal-3fd2808989",
+        "cal-c003d6ae39",
+        "cal-f61c634c6c",
+        "cal-42ed7a0ed9"
+      ],
+      "representative_feedback_ids": [
+        "cal-fc23769a03",
+        "cal-31787b9a59",
+        "cal-8f15cd701d"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_15",
+      "theme_name": "Calorie calculation inaccuracies",
+      "theme_description": "The app's ability to correctly calculate calories from food inputs",
+      "keywords": [
+        "calories",
+        "inaccurate",
+        "reset"
+      ],
+      "associated_feedback_ids": [
+        "cal-b8486a1417",
+        "cal-98b10d3245"
+      ],
+      "representative_feedback_ids": [
+        "cal-b8486a1417",
+        "cal-98b10d3245"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_16",
+      "theme_name": "Photo feature accessibility",
+      "theme_description": "The requirement to pay for the photo scanning functionality",
+      "keywords": [
+        "photo",
+        "pay",
+        "free"
+      ],
+      "associated_feedback_ids": [
+        "cal-4f291cbce5"
+      ],
+      "representative_feedback_ids": [
+        "cal-4f291cbce5"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_17",
+      "theme_name": "Geographic limitations",
+      "theme_description": "The app's functionality being restricted to specific regions or countries",
+      "keywords": [
+        "USA",
+        "geared",
+        "region"
+      ],
+      "associated_feedback_ids": [
+        "cal-c07bba6d46"
+      ],
+      "representative_feedback_ids": [
+        "cal-c07bba6d46"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-cal_ai-cal_ai_theme_18",
+      "theme_name": "User onboarding complexity",
+      "theme_description": "The difficulty of setting up the app initially",
+      "keywords": [
+        "questionnaire",
+        "mandatory",
+        "plan"
+      ],
+      "associated_feedback_ids": [
+        "cal-dbc8dddc88"
+      ],
+      "representative_feedback_ids": [
+        "cal-dbc8dddc88"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "B-espn_fantasy-crashes_after_update",
+      "theme_name": "Crashes after app updates",
+      "theme_description": "Users report frequent crashes or instability specifically following app updates, causing the app to fail to launch or restart repeatedly.",
+      "keywords": [
+        "crashes",
+        "update",
+        "reinstall"
+      ],
+      "associated_feedback_ids": [
+        "esp-f6978c2ae2",
+        "esp-35aa92291e",
+        "esp-9c28fcab4e",
+        "esp-e97798eebf",
+        "esp-93d297a2f7",
+        "esp-20c80d9e0f",
+        "esp-728b378dfc",
+        "esp-c16d9656f7",
+        "esp-f41af47e5d",
+        "esp-597447e645",
+        "esp-6dd82840b9",
+        "esp-2d2cebca10",
+        "esp-f02e462210",
+        "esp-df93ccd7c3",
+        "esp-eab8b82d62",
+        "esp-1679066351",
+        "esp-b3eaf0e2e9",
+        "esp-ca0f96a167"
+      ],
+      "representative_feedback_ids": [
+        "esp-f6978c2ae2",
+        "esp-9c28fcab4e",
+        "esp-93d297a2f7"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-navigation_problems",
+      "theme_name": "Confusing navigation and interface design",
+      "theme_description": "Users find the app's navigation and interface layout difficult to use, leading to challenges in locating features or completing actions.",
+      "keywords": [
+        "confusing navigation",
+        "hard to navigate",
+        "clunky"
+      ],
+      "associated_feedback_ids": [
+        "esp-93f6bf499d",
+        "esp-40fd03758c",
+        "esp-3eb36af2d4",
+        "esp-f8be11d6fb",
+        "esp-11b863eb54",
+        "esp-ff32ebd8a2",
+        "esp-37ef64f626",
+        "esp-6571a74f29",
+        "esp-bb9114b72a",
+        "esp-da46e98c61",
+        "esp-437c206570",
+        "esp-198c2e06a8",
+        "esp-faeb93ba8e",
+        "esp-39c8e30922"
+      ],
+      "representative_feedback_ids": [
+        "esp-93f6bf499d",
+        "esp-11b863eb54",
+        "esp-ff32ebd8a2"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-feature_gaps",
+      "theme_name": "Missing or underdeveloped features",
+      "theme_description": "Essential features are either missing or not sufficiently developed, impacting core functionality such as player management and sorting options.",
+      "keywords": [
+        "missing features",
+        "sort by stats",
+        "player management"
+      ],
+      "associated_feedback_ids": [
+        "esp-56f7286df2",
+        "esp-07eb1d8c9a",
+        "esp-eeabddba73",
+        "esp-0323907709",
+        "esp-51e617ccf4",
+        "esp-b9e44f009e",
+        "esp-8b294bdaf2",
+        "esp-bda4066e93",
+        "esp-27b197362e",
+        "esp-6c682110de"
+      ],
+      "representative_feedback_ids": [
+        "esp-56f7286df2",
+        "esp-07eb1d8c9a",
+        "esp-51e617ccf4"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-performance_issues",
+      "theme_name": "App performance instability",
+      "theme_description": "The app experiences inconsistent performance, including slow loading, frequent restarts, and instability that affects user experience.",
+      "keywords": [
+        "stalls",
+        "buffering",
+        "slow"
+      ],
+      "associated_feedback_ids": [
+        "esp-464079e3a0",
+        "esp-efb2e4f1e2",
+        "esp-be98c793f8",
+        "esp-27783ff8e9",
+        "esp-1f5f34c267",
+        "esp-9fc5ed6f56",
+        "esp-b954ba569c",
+        "esp-262a4d5ecf",
+        "esp-55ce9da030",
+        "esp-439b4f1073",
+        "esp-44f080abcd"
+      ],
+      "representative_feedback_ids": [
+        "esp-464079e3a0",
+        "esp-efb2e4f1e2",
+        "esp-be98c793f8"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-login_and_auth_problems",
+      "theme_name": "Login and authentication difficulties",
+      "theme_description": "Users encounter repeated login failures, account management issues, or unexpected logouts during the authentication process.",
+      "keywords": [
+        "login fails",
+        "repeated logins",
+        "account issues"
+      ],
+      "associated_feedback_ids": [
+        "esp-95440f6256",
+        "esp-ae8dfb6fad"
+      ],
+      "representative_feedback_ids": [
+        "esp-95440f6256",
+        "esp-ae8dfb6fad"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-ad_and_clutter",
+      "theme_name": "Excessive ads and interface clutter",
+      "theme_description": "The app includes too many advertisements and cluttered interfaces that disrupt the user experience and make it harder to focus on core features.",
+      "keywords": [
+        "ads",
+        "clutter",
+        "disappearing"
+      ],
+      "associated_feedback_ids": [
+        "esp-261c4d5bab",
+        "esp-def72c91ae",
+        "esp-6466758efd",
+        "esp-80ace6227f",
+        "esp-3db11356e3",
+        "esp-51d5eee8a6"
+      ],
+      "representative_feedback_ids": [
+        "esp-def72c91ae",
+        "esp-6466758efd",
+        "esp-80ace6227f"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-font_readability",
+      "theme_name": "Poor font size and readability",
+      "theme_description": "The app's font size is too small, making text difficult to read, especially on mobile devices.",
+      "keywords": [
+        "small font",
+        "readability",
+        "zoom"
+      ],
+      "associated_feedback_ids": [
+        "esp-c97140cdec",
+        "esp-751952530f",
+        "esp-380e34083d"
+      ],
+      "representative_feedback_ids": [
+        "esp-c97140cdec",
+        "esp-751952530f",
+        "esp-380e34083d"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-post_update_performance",
+      "theme_name": "Performance degradation after updates",
+      "theme_description": "The app becomes less stable or slower after updates, leading to instability and reduced functionality.",
+      "keywords": [
+        "update issues",
+        "post-update performance",
+        "stability"
+      ],
+      "associated_feedback_ids": [
+        "esp-e4ff4f80ac",
+        "esp-da2a4e7ed5",
+        "esp-85bf223405",
+        "esp-c473dbb94f"
+      ],
+      "representative_feedback_ids": [
+        "esp-e4ff4f80ac",
+        "esp-da2a4e7ed5",
+        "esp-85bf223405"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-comparisons_to_previous_versions",
+      "theme_name": "Comparison to previous versions",
+      "theme_description": "Users frequently compare the current app to older versions, noting that the previous versions were more user-friendly or functional.",
+      "keywords": [
+        "old app",
+        "better previous version",
+        "comparisons"
+      ],
+      "associated_feedback_ids": [
+        "esp-4c253f9862",
+        "esp-64543494ef",
+        "esp-0b6d709220",
+        "esp-4182d3e23b",
+        "esp-0ab802bd3d",
+        "esp-074bac36c9",
+        "esp-16d312c8f8",
+        "esp-06b0d9de66",
+        "esp-0fd2c20896",
+        "esp-93bd5922e0"
+      ],
+      "representative_feedback_ids": [
+        "esp-4c253f9862",
+        "esp-4182d3e23b",
+        "esp-0ab802bd3d"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-app_unavailability",
+      "theme_name": "App unavailability and failure to load",
+      "theme_description": "The app is unavailable or fails to load, preventing users from accessing the app at all.",
+      "keywords": [
+        "unavailable",
+        "won't load",
+        "fails"
+      ],
+      "associated_feedback_ids": [
+        "esp-1e2f71b738",
+        "esp-4eaa29b962",
+        "esp-36dc0113cd",
+        "esp-3a1943e729",
+        "esp-df7b288015",
+        "esp-58113afe1d",
+        "esp-d7b6133931"
+      ],
+      "representative_feedback_ids": [
+        "esp-36dc0113cd",
+        "esp-3a1943e729",
+        "esp-df7b288015"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-b2t10",
+      "theme_name": "App quality and overall satisfaction",
+      "theme_description": "App quality and overall satisfaction",
+      "keywords": [
+        "quality",
+        "satisfaction",
+        "trash"
+      ],
+      "associated_feedback_ids": [
+        "esp-1b89d9b638",
+        "esp-69a9e71930",
+        "esp-6173572f7e",
+        "esp-8c9c285e1b",
+        "esp-987622f98c",
+        "esp-88b3bb9e63",
+        "esp-e8ec069aab",
+        "esp-ab7284e14e",
+        "esp-c3a544292c",
+        "esp-8450b71f00",
+        "esp-d55326e2e2",
+        "esp-b3229f2137",
+        "esp-361925d8ce",
+        "esp-15f073771a"
+      ],
+      "representative_feedback_ids": [
+        "esp-69a9e71930",
+        "esp-6173572f7e",
+        "esp-8450b71f00"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-espn_fantasy-b3t7",
+      "theme_name": "Positive experience",
+      "theme_description": "Positive experience",
+      "keywords": [
+        "enjoy",
+        "fantasy experience"
+      ],
+      "associated_feedback_ids": [
+        "esp-a107fdffa1"
+      ],
+      "representative_feedback_ids": [
+        "esp-a107fdffa1"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_1",
+      "theme_name": "Lock screen notifications",
+      "theme_description": "Customers report being unable to disable snap notifications on lock screen",
+      "keywords": [
+        "lock screen",
+        "snap notifications",
+        "disable"
+      ],
+      "associated_feedback_ids": [
+        "sna-25b36e990d"
+      ],
+      "representative_feedback_ids": [
+        "sna-25b36e990d"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_2",
+      "theme_name": "Camera support for specific devices",
+      "theme_description": "Customers report camera features not being supported on certain devices",
+      "keywords": [
+        "vivo",
+        "camera",
+        "telephoto",
+        "ultra wide"
+      ],
+      "associated_feedback_ids": [
+        "sna-eea4dd1c7e"
+      ],
+      "representative_feedback_ids": [
+        "sna-eea4dd1c7e"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_3",
+      "theme_name": "Jewelry options",
+      "theme_description": "Customers report lack of jewelry options in the app",
+      "keywords": [
+        "jewelry",
+        "necklaces",
+        "rings"
+      ],
+      "associated_feedback_ids": [
+        "sna-fc78df54ae"
+      ],
+      "representative_feedback_ids": [
+        "sna-fc78df54ae"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_5",
+      "theme_name": "Recap bug",
+      "theme_description": "Customers report a bug where recaps show all snap memories and don't progress",
+      "keywords": [
+        "recap",
+        "snap memories",
+        "bug"
+      ],
+      "associated_feedback_ids": [
+        "sna-4888842015"
+      ],
+      "representative_feedback_ids": [
+        "sna-4888842015"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_6",
+      "theme_name": "Promotional notifications re-enabling",
+      "theme_description": "Customers report promotional notifications being re-enabled after app updates",
+      "keywords": [
+        "promotional",
+        "notifications",
+        "re-enable"
+      ],
+      "associated_feedback_ids": [
+        "sna-1a4bd9b31d",
+        "sna-d5d6021296"
+      ],
+      "representative_feedback_ids": [
+        "sna-1a4bd9b31d"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_7",
+      "theme_name": "Account locking without explanation",
+      "theme_description": "Customers report accounts being locked without explanation or appeal process",
+      "keywords": [
+        "account",
+        "lock",
+        "locked"
+      ],
+      "associated_feedback_ids": [
+        "sna-246fedbfdc"
+      ],
+      "representative_feedback_ids": [
+        "sna-246fedbfdc"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_8",
+      "theme_name": "App performance issues",
+      "theme_description": "Customers report app running slowly or crashing",
+      "keywords": [
+        "slow",
+        "performance",
+        "lag",
+        "crashes"
+      ],
+      "associated_feedback_ids": [
+        "sna-12a43fcc69",
+        "sna-989c1c05c2",
+        "sna-83147db8ea"
+      ],
+      "representative_feedback_ids": [
+        "sna-12a43fcc69",
+        "sna-989c1c05c2",
+        "sna-83147db8ea"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_9",
+      "theme_name": "Notification re-enabling after updates",
+      "theme_description": "Customers report notifications being re-enabled after app updates",
+      "keywords": [
+        "re-enable",
+        "notifications",
+        "update"
+      ],
+      "associated_feedback_ids": [
+        "sna-0f3f610a5f"
+      ],
+      "representative_feedback_ids": [
+        "sna-0f3f610a5f"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_10",
+      "theme_name": "Face filter issues",
+      "theme_description": "Customers report face filters altering facial features",
+      "keywords": [
+        "face filters",
+        "nose",
+        "eyes"
+      ],
+      "associated_feedback_ids": [
+        "sna-fc5f1936f0"
+      ],
+      "representative_feedback_ids": [
+        "sna-fc5f1936f0"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_11",
+      "theme_name": "App lock features",
+      "theme_description": "Customers request app lock features for chat security",
+      "keywords": [
+        "app lock",
+        "chat lock"
+      ],
+      "associated_feedback_ids": [
+        "sna-b7bcb3d2f4"
+      ],
+      "representative_feedback_ids": [
+        "sna-b7bcb3d2f4"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_12",
+      "theme_name": "Real-time activity tracking",
+      "theme_description": "Customers report missing real-time activity tracking functionality",
+      "keywords": [
+        "real time",
+        "active",
+        "status"
+      ],
+      "associated_feedback_ids": [
+        "sna-b0ab688aae",
+        "sna-4128bdf160",
+        "sna-5ba7a99015",
+        "sna-7bdd01ce3e",
+        "sna-e327cc90a7",
+        "sna-fdbfbcd824",
+        "sna-bf75c0a3ac",
+        "sna-71be370117",
+        "sna-cc9bb1efd1",
+        "sna-39115beb39",
+        "sna-3612a51664",
+        "sna-f28fd665f1",
+        "sna-254fafd987",
+        "sna-ce51e7d718",
+        "sna-62ba2ff699",
+        "sna-823db494bb",
+        "sna-578bd85f12",
+        "sna-6faca1dbbb",
+        "sna-ea95b02632",
+        "sna-570c286bfb",
+        "sna-4c130c837c",
+        "sna-49bfff1d92",
+        "sna-f6a7992d6b",
+        "sna-8d5e9efd2e",
+        "sna-75c75850a3",
+        "sna-03dc80bc5f",
+        "sna-13609ee41a",
+        "sna-c623fd874a",
+        "sna-d807ea002a"
+      ],
+      "representative_feedback_ids": [
+        "sna-13609ee41a"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_13",
+      "theme_name": "Positive sentiment",
+      "theme_description": "Users express satisfaction with the app's overall experience",
+      "keywords": [
+        "excellent",
+        "best",
+        "love",
+        "good"
+      ],
+      "associated_feedback_ids": [
+        "sna-795527457c",
+        "sna-f5c27c6273",
+        "sna-60bbce94dd",
+        "sna-1672417f5a",
+        "sna-4c7685b32b",
+        "sna-345f503e2d",
+        "sna-49cda818cb",
+        "sna-69a50753be",
+        "sna-5d845ac108",
+        "sna-7b31b4e69d",
+        "sna-2895138bca",
+        "sna-57e5cc14c5",
+        "sna-d5c8b95887",
+        "sna-e45b837252"
+      ],
+      "representative_feedback_ids": [
+        "sna-795527457c",
+        "sna-f5c27c6273",
+        "sna-60bbce94dd"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_14",
+      "theme_name": "Account blocking without appeal",
+      "theme_description": "Customers report account being blocked without explanation or appeal process",
+      "keywords": [
+        "blocked",
+        "locked",
+        "no information",
+        "appeal"
+      ],
+      "associated_feedback_ids": [
+        "sna-d30584dfe4",
+        "sna-de5a5b4035",
+        "sna-2984eb0bfa",
+        "sna-ea8cabfd25",
+        "sna-affbdc919d",
+        "sna-7ff1f8fe51"
+      ],
+      "representative_feedback_ids": [
+        "sna-d30584dfe4",
+        "sna-2984eb0bfa"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_15",
+      "theme_name": "Feature requests for improvements",
+      "theme_description": "Customers suggest specific features or improvements for the app",
+      "keywords": [
+        "suggestion",
+        "streak option",
+        "more features",
+        "next update"
+      ],
+      "associated_feedback_ids": [
+        "sna-17decaa5ce",
+        "sna-a9a2790a47",
+        "sna-bb53f1018e"
+      ],
+      "representative_feedback_ids": [
+        "sna-17decaa5ce",
+        "sna-a9a2790a47",
+        "sna-bb53f1018e"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_16",
+      "theme_name": "App crashes and installation problems",
+      "theme_description": "Issues with app installation, crashes, or data loss",
+      "keywords": [
+        "install",
+        "crashes",
+        "data lost",
+        "uninstall"
+      ],
+      "associated_feedback_ids": [
+        "sna-7242deacc6",
+        "sna-4efb827910",
+        "sna-3048163fdf"
+      ],
+      "representative_feedback_ids": [
+        "sna-7242deacc6",
+        "sna-4efb827910"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_17",
+      "theme_name": "Notification and privacy concerns",
+      "theme_description": "Issues with notifications, privacy settings, or location tracking",
+      "keywords": [
+        "notifications",
+        "privacy",
+        "location",
+        "blocking"
+      ],
+      "associated_feedback_ids": [
+        "sna-ee7e426d17",
+        "sna-dfd26a3c1f",
+        "sna-798caf7d84"
+      ],
+      "representative_feedback_ids": [
+        "sna-ee7e426d17",
+        "sna-dfd26a3c1f",
+        "sna-798caf7d84"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_18",
+      "theme_name": "Camera and snap quality issues",
+      "theme_description": "Problems with camera quality, snap quality, or filters",
+      "keywords": [
+        "snap quality",
+        "camera",
+        "muffled",
+        "filters"
+      ],
+      "associated_feedback_ids": [
+        "sna-835f76f753",
+        "sna-4d04fb4029",
+        "sna-cbb4cfd584",
+        "sna-89dfa73ff4"
+      ],
+      "representative_feedback_ids": [
+        "sna-4d04fb4029",
+        "sna-cbb4cfd584",
+        "sna-89dfa73ff4"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_19",
+      "theme_name": "In-app ads and pop-ups",
+      "theme_description": "Excessive or unwanted ads and pop-ups",
+      "keywords": [
+        "ads",
+        "pop-ups",
+        "forced",
+        "messing"
+      ],
+      "associated_feedback_ids": [
+        "sna-01345b048a"
+      ],
+      "representative_feedback_ids": [
+        "sna-01345b048a"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_20",
+      "theme_name": "Account and profile issues",
+      "theme_description": "Problems with account settings, profile visibility, or username changes",
+      "keywords": [
+        "username",
+        "profile",
+        "showing",
+        "old name"
+      ],
+      "associated_feedback_ids": [
+        "sna-57576281ec",
+        "sna-2fcfc953fc",
+        "sna-156ec1abd4"
+      ],
+      "representative_feedback_ids": [
+        "sna-57576281ec",
+        "sna-2fcfc953fc",
+        "sna-156ec1abd4"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_21",
+      "theme_name": "Device-specific feature limitations",
+      "theme_description": "Device-specific feature limitations or compatibility issues",
+      "keywords": [
+        "device",
+        "camera",
+        "zoom",
+        "support"
+      ],
+      "associated_feedback_ids": [
+        "sna-a6dea68ca1"
+      ],
+      "representative_feedback_ids": [
+        "sna-a6dea68ca1"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_22",
+      "theme_name": "Front camera default setting",
+      "theme_description": "App opens in front-facing camera by default for selfies, causing delays",
+      "keywords": [
+        "front camera",
+        "selfie camera",
+        "default camera"
+      ],
+      "associated_feedback_ids": [
+        "sna-07606b09f6"
+      ],
+      "representative_feedback_ids": [
+        "sna-07606b09f6"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_23",
+      "theme_name": "Notification spam",
+      "theme_description": "Excessive push notifications that users find intrusive and unmanageable",
+      "keywords": [
+        "push notifications",
+        "notification spam",
+        "notification settings"
+      ],
+      "associated_feedback_ids": [
+        "sna-559812098f",
+        "sna-4e7fd92216",
+        "sna-c81dc59710",
+        "sna-176ca8bf50",
+        "sna-7328c02875"
+      ],
+      "representative_feedback_ids": [
+        "sna-559812098f",
+        "sna-4e7fd92216",
+        "sna-c81dc59710"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_24",
+      "theme_name": "Update breaks functionality",
+      "theme_description": "App breaks or changes functionality after updates, causing user frustration",
+      "keywords": [
+        "update breaks",
+        "app version issue",
+        "daily memory recaps"
+      ],
+      "associated_feedback_ids": [
+        "sna-c1dd98fcac"
+      ],
+      "representative_feedback_ids": [
+        "sna-c1dd98fcac"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_25",
+      "theme_name": "User experience for older users",
+      "theme_description": "App targets younger users disproportionately, causing issues for older demographics",
+      "keywords": [
+        "15 year olds",
+        "boomerang",
+        "user age"
+      ],
+      "associated_feedback_ids": [
+        "sna-06751fa92c"
+      ],
+      "representative_feedback_ids": [
+        "sna-06751fa92c"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_26",
+      "theme_name": "Feature requests for boomerang and camera improvements",
+      "theme_description": "Users request specific features like boomerang or better camera options",
+      "keywords": [
+        "boomerang",
+        "camera improvements",
+        "feature requests"
+      ],
+      "associated_feedback_ids": [
+        "sna-79d8077afe"
+      ],
+      "representative_feedback_ids": [
+        "sna-79d8077afe"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_27",
+      "theme_name": "Privacy concerns",
+      "theme_description": "Users worried about app's privacy practices and data sharing",
+      "keywords": [
+        "privacy",
+        "data sharing",
+        "security"
+      ],
+      "associated_feedback_ids": [
+        "sna-e6fa78e02c"
+      ],
+      "representative_feedback_ids": [
+        "sna-e6fa78e02c"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "B-snapchat-consolidated_theme_29",
+      "theme_name": "Positive sentiment for overall experience",
+      "theme_description": "Users express satisfaction with the app's overall experience",
+      "keywords": [
+        "great app",
+        "amazing",
+        "nice"
+      ],
+      "associated_feedback_ids": [
+        "sna-1ad780167b",
+        "sna-54f3e52063",
+        "sna-91bffe4681",
+        "sna-a860a7cb8a",
+        "sna-5d6e1e9afd",
+        "sna-27b1079b88",
+        "sna-df21b69e96",
+        "sna-736e03e901",
+        "sna-f19a3b63c5",
+        "sna-3149308d3d"
+      ],
+      "representative_feedback_ids": [
+        "sna-a860a7cb8a",
+        "sna-5d6e1e9afd",
+        "sna-27b1079b88"
+      ],
+      "product_id": "snapchat"
+    }
+  ],
+  "meta": {
+    "cal_ai": {
+      "batches": 3,
+      "batch_size": 40,
+      "max_chars": 500,
+      "truncated_reviews": 0,
+      "missing_ids": 0,
+      "invalid_entries": 0,
+      "unknown_theme_refs": 0,
+      "failed_batches": 0,
+      "consolidated": true,
+      "consolidation_failed": false,
+      "budget_hit": false
+    },
+    "espn_fantasy": {
+      "batches": 3,
+      "batch_size": 40,
+      "max_chars": 500,
+      "truncated_reviews": 0,
+      "missing_ids": 0,
+      "invalid_entries": 0,
+      "unknown_theme_refs": 0,
+      "failed_batches": 0,
+      "consolidated": true,
+      "consolidation_failed": false,
+      "budget_hit": false
+    },
+    "snapchat": {
+      "batches": 3,
+      "batch_size": 40,
+      "max_chars": 500,
+      "truncated_reviews": 0,
+      "missing_ids": 0,
+      "invalid_entries": 0,
+      "unknown_theme_refs": 0,
+      "failed_batches": 0,
+      "consolidated": true,
+      "consolidation_failed": false,
+      "budget_hit": false
+    }
+  }
+}

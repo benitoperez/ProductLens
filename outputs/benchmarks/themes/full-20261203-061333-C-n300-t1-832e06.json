@@ -1,0 +1,1076 @@
+{
+  "themes": [
+    {
+      "theme_id": "C-cal_ai-c9",
+      "theme_name": "Weight Loss and Health Results Praise",
+      "theme_description": "Users credit the app with helping them lose weight, bulk, build muscle, and improve health with easy tracking.",
+      "keywords": [
+        "lose weight",
+        "muscle",
+        "bulk",
+        "health",
+        "goals",
+        "helped me"
+      ],
+      "associated_feedback_ids": [
+        "cal-17653e9137",
+        "cal-bcfc0bee02",
+        "cal-ddaa44ee7f",
+        "cal-7333457b6e",
+        "cal-b3cdc17a81",
+        "cal-a5440d6e3f",
+        "cal-fc23769a03",
+        "cal-31787b9a59",
+        "cal-8f15cd701d",
+        "cal-e7982f024a",
+        "cal-f42344c5fe",
+        "cal-66b4aa0428",
+        "cal-084939c1ce",
+        "cal-3fd2808989",
+        "cal-c003d6ae39"
+      ],
+      "representative_feedback_ids": [
+        "cal-17653e9137",
+        "cal-bcfc0bee02",
+        "cal-7333457b6e"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c11",
+      "theme_name": "General Praise and Early Impressions",
+      "theme_description": "Short generic positive comments and hopeful first impressions from new users without specific details.",
+      "keywords": [
+        "good",
+        "best app",
+        "love",
+        "trying",
+        "hopefully",
+        "recommend"
+      ],
+      "associated_feedback_ids": [
+        "cal-d35d818722",
+        "cal-f0049eab57",
+        "cal-70f381da59",
+        "cal-23021acf67",
+        "cal-419edec4e3",
+        "cal-16812e0f53",
+        "cal-2f724310a9",
+        "cal-db33a45eff",
+        "cal-4f0919ad24",
+        "cal-8e53edb3a2",
+        "cal-fc9e87da1c",
+        "cal-5eefc8fc79",
+        "cal-a6402230df",
+        "cal-d61ec4dca8",
+        "cal-b4ff6a7d07",
+        "cal-493c0a2881",
+        "cal-b1b6b006e4",
+        "cal-a34dcaed26",
+        "cal-100c1b9fb7",
+        "cal-ad8a5fb7b3",
+        "cal-91536404ac",
+        "cal-51e34178c7",
+        "cal-f61c634c6c",
+        "cal-42ed7a0ed9"
+      ],
+      "representative_feedback_ids": [
+        "cal-d35d818722",
+        "cal-419edec4e3",
+        "cal-db33a45eff"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c1",
+      "theme_name": "Inaccurate AI Scanning and Nutrition Data",
+      "theme_description": "AI photo and barcode scanning give wrong or inconsistent calorie, macro, and nutrient values that require constant manual correction.",
+      "keywords": [
+        "inaccurate",
+        "AI scanner",
+        "barcode",
+        "wrong calories",
+        "macros",
+        "manual edit"
+      ],
+      "associated_feedback_ids": [
+        "cal-be774e74e7",
+        "cal-2e6a4e1158",
+        "cal-ee48a5568c",
+        "cal-b84fa9bb58",
+        "cal-eb3524a5c0",
+        "cal-5cddd81a60",
+        "cal-1bad384577",
+        "cal-37120be273",
+        "cal-731b026a2b"
+      ],
+      "representative_feedback_ids": [
+        "cal-ee48a5568c",
+        "cal-be774e74e7",
+        "cal-2e6a4e1158"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c6",
+      "theme_name": "Unresponsive or Unhelpful Support",
+      "theme_description": "Customer support is email-only, slow, ignores requests, or gives unhelpful answers.",
+      "keywords": [
+        "support",
+        "email",
+        "no response",
+        "ignored",
+        "unhelpful"
+      ],
+      "associated_feedback_ids": [
+        "cal-b59df739e9",
+        "cal-8c8afd7f25",
+        "cal-0ed3eb6013",
+        "cal-3ed440a3fc"
+      ],
+      "representative_feedback_ids": [
+        "cal-8c8afd7f25",
+        "cal-b59df739e9",
+        "cal-0ed3eb6013"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c3",
+      "theme_name": "Paywall, Free Trial and Refund Complaints",
+      "theme_description": "Users feel deceived by a trial that is really a paywall, are surprised by auto-renewal charges, find the price too high, and are denied refunds.",
+      "keywords": [
+        "free trial",
+        "refund",
+        "subscription",
+        "charged",
+        "credit card",
+        "pay"
+      ],
+      "associated_feedback_ids": [
+        "cal-a60e7303e5",
+        "cal-403a847ba9",
+        "cal-95501faae8",
+        "cal-e4f70935d2",
+        "cal-b5f6199eb1",
+        "cal-efb6b6cae7",
+        "cal-0d7ee71587",
+        "cal-212b05dd29",
+        "cal-a204d7edc1",
+        "cal-a6ac03fa78",
+        "cal-289535aed9",
+        "cal-4f291cbce5",
+        "cal-e023c829db",
+        "cal-93e8e617bd"
+      ],
+      "representative_feedback_ids": [
+        "cal-a60e7303e5",
+        "cal-b5f6199eb1",
+        "cal-403a847ba9"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c4",
+      "theme_name": "Bugs, Crashes and Lag",
+      "theme_description": "The app is buggy, slow, glitchy, or crashes, with broken features, serving errors, and lost streaks.",
+      "keywords": [
+        "bug",
+        "lags",
+        "crashing",
+        "glitchy",
+        "streak",
+        "broken"
+      ],
+      "associated_feedback_ids": [
+        "cal-f71ccddc5d",
+        "cal-0358b04a43",
+        "cal-1d58f9c33c",
+        "cal-10e9cbb00b",
+        "cal-2a4df35b73",
+        "cal-5ce6bace19",
+        "cal-24b0279e02",
+        "cal-a4441fafc1",
+        "cal-57e93b0212",
+        "cal-9228602f03"
+      ],
+      "representative_feedback_ids": [
+        "cal-f71ccddc5d",
+        "cal-1d58f9c33c",
+        "cal-10e9cbb00b"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c5",
+      "theme_name": "Data Loss and Login Problems",
+      "theme_description": "Logged data disappears after reinstall, subscriptions do not carry over, and sign-in or account access fails.",
+      "keywords": [
+        "data deleted",
+        "login",
+        "account",
+        "subscription",
+        "gmail"
+      ],
+      "associated_feedback_ids": [
+        "cal-52632fac44",
+        "cal-684c457c83",
+        "cal-f973bb5fd0"
+      ],
+      "representative_feedback_ids": [
+        "cal-52632fac44",
+        "cal-f973bb5fd0",
+        "cal-684c457c83"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c7",
+      "theme_name": "Missing Features, Settings and Integrations",
+      "theme_description": "Users want goal and speed settings, text or gram entry, a non-AI free version, and health-app sync, and find the app inflexible.",
+      "keywords": [
+        "settings",
+        "change goal",
+        "grams",
+        "Samsung Health",
+        "sync",
+        "no ai"
+      ],
+      "associated_feedback_ids": [
+        "cal-231a60ef41",
+        "cal-449b02934a",
+        "cal-526d1efeb2",
+        "cal-b2ce36d7ec",
+        "cal-ed560a483e",
+        "cal-f1182fe191",
+        "cal-601be29ecb"
+      ],
+      "representative_feedback_ids": [
+        "cal-449b02934a",
+        "cal-231a60ef41",
+        "cal-526d1efeb2"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c2",
+      "theme_name": "Calorie Totals and Macro Math Errors",
+      "theme_description": "Daily totals disagree with logged foods, edited values do not stick, and ingredients or counts reset unexpectedly.",
+      "keywords": [
+        "don't add up",
+        "total",
+        "summary",
+        "not calculated correctly",
+        "re-adjust",
+        "count changes"
+      ],
+      "associated_feedback_ids": [
+        "cal-c144a5fb37",
+        "cal-2f119e0fe1",
+        "cal-b8486a1417",
+        "cal-98b10d3245"
+      ],
+      "representative_feedback_ids": [
+        "cal-2f119e0fe1",
+        "cal-c144a5fb37",
+        "cal-98b10d3245"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c8",
+      "theme_name": "Onboarding Friction and Review Prompts",
+      "theme_description": "Long mandatory questionnaires and early review requests slow users before they can try the core feature.",
+      "keywords": [
+        "questionnaire",
+        "mandatory",
+        "questions",
+        "review request",
+        "first photo"
+      ],
+      "associated_feedback_ids": [
+        "cal-5164db6ebf",
+        "cal-72a5ce88d6",
+        "cal-c07bba6d46",
+        "cal-dbc8dddc88"
+      ],
+      "representative_feedback_ids": [
+        "cal-72a5ce88d6",
+        "cal-5164db6ebf",
+        "cal-dbc8dddc88"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c10",
+      "theme_name": "Ease of Use and Smooth Setup",
+      "theme_description": "Users like the user-friendly design, simple setup, goal system, and easy photo-based tracking.",
+      "keywords": [
+        "easy to use",
+        "user friendly",
+        "setup",
+        "goal system",
+        "easier"
+      ],
+      "associated_feedback_ids": [
+        "cal-e0520e058a",
+        "cal-69f261e29a",
+        "cal-127976582c"
+      ],
+      "representative_feedback_ids": [
+        "cal-69f261e29a",
+        "cal-127976582c",
+        "cal-e0520e058a"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-cal_ai-c12",
+      "theme_name": "General Negative Dismissals",
+      "theme_description": "Vague negative reviews that discourage use or point to alternatives.",
+      "keywords": [
+        "don't waste your time",
+        "use instead",
+        "not worth"
+      ],
+      "associated_feedback_ids": [
+        "cal-2a3573bd06",
+        "cal-01293e5d62"
+      ],
+      "representative_feedback_ids": [
+        "cal-01293e5d62",
+        "cal-2a3573bd06"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t1",
+      "theme_name": "App Won't Open or Load",
+      "theme_description": "The app fails to launch, hangs on a splash or loading screen, or spins indefinitely, often persisting after reinstalling or updating.",
+      "keywords": [
+        "won't open",
+        "splash screen",
+        "won't load",
+        "loading screen",
+        "reinstall",
+        "after update"
+      ],
+      "associated_feedback_ids": [
+        "esp-f6978c2ae2",
+        "esp-9c28fcab4e",
+        "esp-464079e3a0",
+        "esp-e97798eebf",
+        "esp-93d297a2f7",
+        "esp-20c80d9e0f",
+        "esp-728b378dfc",
+        "esp-597447e645",
+        "esp-6dd82840b9",
+        "esp-1f5f34c267",
+        "esp-262a4d5ecf",
+        "esp-1e2f71b738",
+        "esp-4eaa29b962",
+        "esp-3db11356e3",
+        "esp-36dc0113cd",
+        "esp-3a1943e729",
+        "esp-55ce9da030",
+        "esp-f02e462210",
+        "esp-439b4f1073",
+        "esp-44f080abcd",
+        "esp-df7b288015",
+        "esp-58113afe1d",
+        "esp-d7b6133931",
+        "esp-ca0f96a167"
+      ],
+      "representative_feedback_ids": [
+        "esp-f6978c2ae2",
+        "esp-93d297a2f7",
+        "esp-597447e645"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t2",
+      "theme_name": "Crashes, Glitches and Slowness",
+      "theme_description": "The app crashes, is unstable or glitchy, and is slow or unreliable during use, including at key moments like setting a lineup.",
+      "keywords": [
+        "crashes",
+        "glitchy",
+        "slow",
+        "always down",
+        "can't set lineup",
+        "clunky"
+      ],
+      "associated_feedback_ids": [
+        "esp-35aa92291e",
+        "esp-efb2e4f1e2",
+        "esp-be98c793f8",
+        "esp-c16d9656f7",
+        "esp-0ab802bd3d",
+        "esp-27783ff8e9",
+        "esp-9fc5ed6f56",
+        "esp-b954ba569c"
+      ],
+      "representative_feedback_ids": [
+        "esp-35aa92291e",
+        "esp-c16d9656f7",
+        "esp-0ab802bd3d"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t3",
+      "theme_name": "Miss Old NFL Fantasy App After Merger",
+      "theme_description": "Users forced over from NFL Fantasy dislike the merger and want the old app, layout, or features back.",
+      "keywords": [
+        "NFL fantasy",
+        "merge",
+        "old app",
+        "bring back",
+        "forced to use",
+        "way better"
+      ],
+      "associated_feedback_ids": [
+        "esp-e4ff4f80ac",
+        "esp-93f6bf499d",
+        "esp-4c253f9862",
+        "esp-0b6d709220",
+        "esp-4182d3e23b",
+        "esp-ff32ebd8a2",
+        "esp-37ef64f626",
+        "esp-2d2cebca10",
+        "esp-16d312c8f8",
+        "esp-6173572f7e",
+        "esp-06b0d9de66",
+        "esp-0fd2c20896"
+      ],
+      "representative_feedback_ids": [
+        "esp-93f6bf499d",
+        "esp-4182d3e23b",
+        "esp-0b6d709220"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t4",
+      "theme_name": "Confusing, Cluttered Navigation and UI",
+      "theme_description": "The interface is hard to navigate, cluttered, and not user-friendly, with too many menus and unclear layout.",
+      "keywords": [
+        "confusing",
+        "navigate",
+        "cluttered",
+        "multiple menus",
+        "not user friendly",
+        "layout"
+      ],
+      "associated_feedback_ids": [
+        "esp-11b863eb54",
+        "esp-6466758efd",
+        "esp-6571a74f29",
+        "esp-bb9114b72a",
+        "esp-da46e98c61",
+        "esp-27b197362e",
+        "esp-437c206570",
+        "esp-198c2e06a8",
+        "esp-39c8e30922"
+      ],
+      "representative_feedback_ids": [
+        "esp-11b863eb54",
+        "esp-6466758efd",
+        "esp-bb9114b72a"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t6",
+      "theme_name": "Bench Display and Locked Players",
+      "theme_description": "Bench players lack position labels and locked players or lock icons frustrate lineup management and matchup viewing.",
+      "keywords": [
+        "bench",
+        "no positions",
+        "locked",
+        "lock symbols",
+        "full names"
+      ],
+      "associated_feedback_ids": [
+        "esp-3eb36af2d4",
+        "esp-f8be11d6fb",
+        "esp-f41af47e5d"
+      ],
+      "representative_feedback_ids": [
+        "esp-f8be11d6fb",
+        "esp-3eb36af2d4",
+        "esp-f41af47e5d"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t7",
+      "theme_name": "League Invites, Migration and Joining Issues",
+      "theme_description": "Invite links fail, there's no join by code, support is hard to reach, and leagues migrated from the NFL app had bugs.",
+      "keywords": [
+        "invite",
+        "links",
+        "league code",
+        "migration",
+        "support",
+        "bugs"
+      ],
+      "associated_feedback_ids": [
+        "esp-261c4d5bab",
+        "esp-eeabddba73",
+        "esp-df93ccd7c3"
+      ],
+      "representative_feedback_ids": [
+        "esp-eeabddba73",
+        "esp-261c4d5bab",
+        "esp-df93ccd7c3"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t5",
+      "theme_name": "Missing or Broken Fantasy Features",
+      "theme_description": "Features are missing, removed, or limited in the app compared to the website or expectations, across drafts, rosters, waivers, and commissioner tools.",
+      "keywords": [
+        "transactions removed",
+        "commissioner",
+        "auto draft",
+        "waiver",
+        "injury report",
+        "IR spot"
+      ],
+      "associated_feedback_ids": [
+        "esp-56f7286df2",
+        "esp-07eb1d8c9a",
+        "esp-0323907709",
+        "esp-51e617ccf4",
+        "esp-b9e44f009e",
+        "esp-8b294bdaf2",
+        "esp-8c9c285e1b",
+        "esp-bda4066e93",
+        "esp-380e34083d",
+        "esp-6c682110de"
+      ],
+      "representative_feedback_ids": [
+        "esp-56f7286df2",
+        "esp-07eb1d8c9a",
+        "esp-51e617ccf4"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t8",
+      "theme_name": "Ads, Promotions and Blocker Conflicts",
+      "theme_description": "Intrusive ads and promotions, forced startup ads, and incompatibility with ad/tracker blockers interfere with using the app.",
+      "keywords": [
+        "ads",
+        "promotions",
+        "gambling",
+        "force display",
+        "ad blocker",
+        "tracker blocker"
+      ],
+      "associated_feedback_ids": [
+        "esp-def72c91ae",
+        "esp-80ace6227f",
+        "esp-51d5eee8a6"
+      ],
+      "representative_feedback_ids": [
+        "esp-def72c91ae",
+        "esp-80ace6227f",
+        "esp-51d5eee8a6"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t9",
+      "theme_name": "Account Lockout and Login Problems",
+      "theme_description": "Users encounter lockouts, unexpected account changes, and login or VPN-related access issues.",
+      "keywords": [
+        "locked out",
+        "email",
+        "login",
+        "vpn"
+      ],
+      "associated_feedback_ids": [
+        "esp-c473dbb94f",
+        "esp-ae8dfb6fad"
+      ],
+      "representative_feedback_ids": [
+        "esp-ae8dfb6fad",
+        "esp-c473dbb94f"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t10",
+      "theme_name": "Accessibility and Device Support",
+      "theme_description": "Font is too small with no zoom option, and there is no tablet or foldable layout.",
+      "keywords": [
+        "font size",
+        "zoom",
+        "folding phones",
+        "tablet"
+      ],
+      "associated_feedback_ids": [
+        "esp-c97140cdec",
+        "esp-751952530f"
+      ],
+      "representative_feedback_ids": [
+        "esp-c97140cdec",
+        "esp-751952530f"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t11",
+      "theme_name": "Positive Feedback and Enjoyment",
+      "theme_description": "Users praise the app as easy, solid, and enjoyable, and look forward to the fantasy season.",
+      "keywords": [
+        "great app",
+        "easy to use",
+        "enjoyable",
+        "use every year",
+        "good platform",
+        "growing on me"
+      ],
+      "associated_feedback_ids": [
+        "esp-da2a4e7ed5",
+        "esp-64543494ef",
+        "esp-074bac36c9",
+        "esp-1b89d9b638",
+        "esp-987622f98c",
+        "esp-88b3bb9e63",
+        "esp-ab7284e14e",
+        "esp-c3a544292c",
+        "esp-93bd5922e0",
+        "esp-eab8b82d62",
+        "esp-a107fdffa1",
+        "esp-faeb93ba8e"
+      ],
+      "representative_feedback_ids": [
+        "esp-64543494ef",
+        "esp-074bac36c9",
+        "esp-da2a4e7ed5"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t12",
+      "theme_name": "General Dislike / Considering Switching",
+      "theme_description": "Broad negative reactions without specific issues, including calling the app the worst and intent to move to competitors.",
+      "keywords": [
+        "terrible",
+        "garbage",
+        "worst",
+        "switch",
+        "sleeper",
+        "hate"
+      ],
+      "associated_feedback_ids": [
+        "esp-85bf223405",
+        "esp-40fd03758c",
+        "esp-95440f6256",
+        "esp-69a9e71930",
+        "esp-8450b71f00",
+        "esp-b3229f2137",
+        "esp-361925d8ce",
+        "esp-15f073771a",
+        "esp-1679066351",
+        "esp-b3eaf0e2e9"
+      ],
+      "representative_feedback_ids": [
+        "esp-85bf223405",
+        "esp-95440f6256",
+        "esp-40fd03758c"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-espn_fantasy-t13",
+      "theme_name": "Off-Topic League Comments",
+      "theme_description": "Comments about the user's own league, players, or rules rather than the app itself.",
+      "keywords": [
+        "league",
+        "players",
+        "rule"
+      ],
+      "associated_feedback_ids": [
+        "esp-e8ec069aab",
+        "esp-d55326e2e2"
+      ],
+      "representative_feedback_ids": [
+        "esp-e8ec069aab",
+        "esp-d55326e2e2"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "C-snapchat-t1",
+      "theme_name": "Unwanted and Re-enabled Notifications",
+      "theme_description": "Promotional, suggestion and feature notifications that cannot be kept off, get re-enabled after updates, and come with forced pop-ups and ads.",
+      "keywords": [
+        "notifications",
+        "re-enabled",
+        "turned off",
+        "spam",
+        "pop ups",
+        "settings changed"
+      ],
+      "associated_feedback_ids": [
+        "sna-25b36e990d",
+        "sna-1a4bd9b31d",
+        "sna-fc5f1936f0",
+        "sna-0f3f610a5f",
+        "sna-d5d6021296",
+        "sna-49bfff1d92",
+        "sna-ee7e426d17",
+        "sna-01345b048a",
+        "sna-798caf7d84",
+        "sna-559812098f",
+        "sna-4e7fd92216",
+        "sna-c81dc59710",
+        "sna-176ca8bf50",
+        "sna-7328c02875"
+      ],
+      "representative_feedback_ids": [
+        "sna-fc5f1936f0",
+        "sna-1a4bd9b31d",
+        "sna-0f3f610a5f"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "C-snapchat-t2",
+      "theme_name": "Spam, Bots and Unwanted Contacts",
+      "theme_description": "Bot DMs, harassment, blocked users reappearing, inappropriate users and unwanted Quick Add suggestions.",
+      "keywords": [
+        "spam",
+        "bots",
+        "blocked",
+        "unblocked",
+        "creeps",
+        "quick add"
+      ],
+      "associated_feedback_ids": [
+        "sna-39115beb39",
+        "sna-f6a7992d6b",
+        "sna-dfd26a3c1f",
+        "sna-69a50753be"
+      ],
+      "representative_feedback_ids": [
+        "sna-f6a7992d6b",
+        "sna-39115beb39",
+        "sna-69a50753be"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "C-snapchat-t3",
+      "theme_name": "App Won't Open, Install or Update",
+      "theme_description": "The app fails to open, download, install, update or run properly, including over wifi.",
+      "keywords": [
+        "not opening",
+        "not downloading",
+        "not able to install",
+        "reinstall",
+        "not updated",
+        "hanging"
+      ],
+      "associated_feedback_ids": [
+        "sna-246fedbfdc",
+        "sna-62ba2ff699",
+        "sna-578bd85f12",
+        "sna-03dc80bc5f",
+        "sna-c623fd874a",
+        "sna-7242deacc6",
+        "sna-4efb827910",
+        "sna-989c1c05c2",
+        "sna-83147db8ea"
+      ],
+      "representative_feedback_ids": [
+        "sna-62ba2ff699",
+        "sna-03dc80bc5f",
+        "sna-c623fd874a"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "C-snapchat-t5",
+      "theme_name": "Messaging Bugs and Broken Features",
+      "theme_description": "Specific functions failing, such as sending or loading messages, slowness, Recaps, username changes, saving snaps, payments and music.",
+      "keywords": [
+        "unable to send",
+        "messages don't load",
+        "slow",
+        "Recaps",
+        "not saved snap",
+        "can't add music"
+      ],
+      "associated_feedback_ids": [
+        "sna-4888842015",
+        "sna-71be370117",
+        "sna-12a43fcc69",
+        "sna-de5a5b4035",
+        "sna-57576281ec",
+        "sna-3048163fdf",
+        "sna-a6dea68ca1",
+        "sna-c1dd98fcac"
+      ],
+      "representative_feedback_ids": [
+        "sna-71be370117",
+        "sna-4888842015",
+        "sna-12a43fcc69"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "C-snapchat-t8",
+      "theme_name": "Feature Requests and Customization",
+      "theme_description": "Requests for new features, redesigns and customization options such as chat lock, active status, fonts, outfits and boomerang.",
+      "keywords": [
+        "chat lock",
+        "active status",
+        "streak option",
+        "font",
+        "bitmoji",
+        "boomerang"
+      ],
+      "associated_feedback_ids": [
+        "sna-eea4dd1c7e",
+        "sna-4128bdf160",
+        "sna-fc78df54ae",
+        "sna-b7bcb3d2f4",
+        "sna-13609ee41a",
+        "sna-17decaa5ce",
+        "sna-a9a2790a47",
+        "sna-2fcfc953fc",
+        "sna-1ad780167b",
+        "sna-79d8077afe",
+        "sna-f19a3b63c5"
+      ],
+      "representative_feedback_ids": [
+        "sna-eea4dd1c7e",
+        "sna-4128bdf160",
+        "sna-b7bcb3d2f4"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "C-snapchat-t7",
+      "theme_name": "Filters and Lenses Opinions",
+      "theme_description": "Reactions to filters and lenses, both enjoyed and disliked when they alter faces.",
+      "keywords": [
+        "filters",
+        "lenses",
+        "face",
+        "beautiful",
+        "pictures"
+      ],
+      "associated_feedback_ids": [
+        "sna-823db494bb",
+        "sna-ea95b02632",
+        "sna-835f76f753",
+        "sna-89dfa73ff4"
+      ],
+      "representative_feedback_ids": [
+        "sna-823db494bb",
+        "sna-ea95b02632",
+        "sna-89dfa73ff4"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "C-snapchat-t9",
+      "theme_name": "Privacy, Safety and Social Trust",
+      "theme_description": "Concerns about privacy, safety, minors, illegal or low-quality content and relationship or trust issues.",
+      "keywords": [
+        "privacy",
+        "not safe",
+        "spy",
+        "ai slop",
+        "cheated",
+        "15 year old"
+      ],
+      "associated_feedback_ids": [
+        "sna-7bdd01ce3e",
+        "sna-e327cc90a7",
+        "sna-f28fd665f1",
+        "sna-4c130c837c",
+        "sna-e6fa78e02c",
+        "sna-06751fa92c"
+      ],
+      "representative_feedback_ids": [
+        "sna-4c130c837c",
+        "sna-e327cc90a7",
+        "sna-7bdd01ce3e"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "C-snapchat-t10",
+      "theme_name": "General Praise",
+      "theme_description": "Short, generic positive reviews with no specific feature mentioned.",
+      "keywords": [
+        "best app",
+        "good app",
+        "love",
+        "nice",
+        "amazing",
+        "favourite"
+      ],
+      "associated_feedback_ids": [
+        "sna-b0ab688aae",
+        "sna-5ba7a99015",
+        "sna-fdbfbcd824",
+        "sna-bf75c0a3ac",
+        "sna-cc9bb1efd1",
+        "sna-3612a51664",
+        "sna-254fafd987",
+        "sna-ce51e7d718",
+        "sna-6faca1dbbb",
+        "sna-8d5e9efd2e",
+        "sna-75c75850a3",
+        "sna-795527457c",
+        "sna-f5c27c6273",
+        "sna-60bbce94dd",
+        "sna-4c7685b32b",
+        "sna-345f503e2d",
+        "sna-49cda818cb",
+        "sna-7b31b4e69d",
+        "sna-2895138bca",
+        "sna-57e5cc14c5",
+        "sna-d5c8b95887",
+        "sna-e45b837252",
+        "sna-a860a7cb8a",
+        "sna-5d6e1e9afd",
+        "sna-27b1079b88",
+        "sna-df21b69e96",
+        "sna-3149308d3d"
+      ],
+      "representative_feedback_ids": [
+        "sna-6faca1dbbb",
+        "sna-8d5e9efd2e",
+        "sna-75c75850a3"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "C-snapchat-t11",
+      "theme_name": "General Negative or Vague Feedback",
+      "theme_description": "Generic dislike, insults, vague non-working complaints, comparisons to other apps and unclear reviews.",
+      "keywords": [
+        "very bad app",
+        "worst app",
+        "terrible app",
+        "kaam nahi karta",
+        "sms",
+        "rambling"
+      ],
+      "associated_feedback_ids": [
+        "sna-1672417f5a",
+        "sna-ea8cabfd25",
+        "sna-affbdc919d",
+        "sna-7ff1f8fe51",
+        "sna-5d845ac108",
+        "sna-156ec1abd4",
+        "sna-54f3e52063",
+        "sna-91bffe4681",
+        "sna-736e03e901"
+      ],
+      "representative_feedback_ids": [
+        "sna-ea8cabfd25",
+        "sna-affbdc919d",
+        "sna-7ff1f8fe51"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "C-snapchat-t4",
+      "theme_name": "Account Locked or Blocked",
+      "theme_description": "Accounts being locked or blocked without explanation or a clear appeal path, risking loss of memories.",
+      "keywords": [
+        "account locked",
+        "blocking my account",
+        "no way to appeal",
+        "memories",
+        "deleted account"
+      ],
+      "associated_feedback_ids": [
+        "sna-d30584dfe4",
+        "sna-2984eb0bfa"
+      ],
+      "representative_feedback_ids": [
+        "sna-2984eb0bfa",
+        "sna-d30584dfe4"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "C-snapchat-t6",
+      "theme_name": "Camera, Snap Quality and Audio",
+      "theme_description": "Poor snap and camera quality, muffled audio, missing ultra-wide lens support and the camera defaulting to selfie mode.",
+      "keywords": [
+        "camera quality",
+        "snaps quality",
+        "muffled",
+        "ultra wide",
+        "0.5x",
+        "front facing camera"
+      ],
+      "associated_feedback_ids": [
+        "sna-4d04fb4029",
+        "sna-bb53f1018e",
+        "sna-cbb4cfd584",
+        "sna-07606b09f6"
+      ],
+      "representative_feedback_ids": [
+        "sna-4d04fb4029",
+        "sna-cbb4cfd584",
+        "sna-bb53f1018e"
+      ],
+      "product_id": "snapchat"
+    }
+  ],
+  "meta": {
+    "cal_ai": {
+      "batches": 3,
+      "batch_size": 40,
+      "max_chars": 500,
+      "truncated_reviews": 0,
+      "missing_ids": 0,
+      "invalid_entries": 0,
+      "unknown_theme_refs": 0,
+      "failed_batches": 0,
+      "consolidated": true,
+      "consolidation_failed": false,
+      "budget_hit": false
+    },
+    "espn_fantasy": {
+      "batches": 3,
+      "batch_size": 40,
+      "max_chars": 500,
+      "truncated_reviews": 0,
+      "missing_ids": 0,
+      "invalid_entries": 0,
+      "unknown_theme_refs": 0,
+      "failed_batches": 0,
+      "consolidated": true,
+      "consolidation_failed": false,
+      "budget_hit": false
+    },
+    "snapchat": {
+      "batches": 3,
+      "batch_size": 40,
+      "max_chars": 500,
+      "truncated_reviews": 0,
+      "missing_ids": 0,
+      "invalid_entries": 0,
+      "unknown_theme_refs": 0,
+      "failed_batches": 0,
+      "consolidated": true,
+      "consolidation_failed": false,
+      "budget_hit": false
+    }
+  }
+}

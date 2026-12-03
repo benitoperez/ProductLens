@@ -195,8 +195,19 @@ def build_results(watts: float = C.DEFAULT_POWER_WATTS, usd_kwh: float = C.DEFAU
         res["models"] = {pl: {"exact_model_identifier": g["exact_model_identifier"].iloc[-1],
                               "quantization": g["quantization"].iloc[-1]}
                          for pl, g in runs.groupby("pipeline")}
-        sumfiles = sorted(C.BENCH_DIR.glob("summary_full-*.json"))
-        res["uncompleted"] = [u for f in sumfiles for u in (read_json(f, {}) or {}).get("uncompleted", [])]
+        # uncompleted = planned design (5 trials at 100 and 300, 3 at 900) minus completed clean runs
+        planned = {100: 5, 300: 5, 900: 3}
+        ok_runs = full[~full["budget_hit"].astype(bool)] if len(full) else full
+        unc = []
+        for pl in ("A", "B", "C"):
+            for size, n in planned.items():
+                done = set(ok_runs[(ok_runs["pipeline"] == pl) & (ok_runs["sample_size"] == size)]["trial_number"]) \
+                    if len(ok_runs) else set()
+                for t in range(1, n + 1):
+                    if t not in done:
+                        unc.append({"pipeline": pl, "sample_size": size, "trial": t,
+                                    "reason": "not completed (host ran out of memory / spend cap)"})
+        res["uncompleted"] = unc
     # --- costs
     costs = {}
     if not tt.empty:
@@ -285,9 +296,11 @@ def evaluate_hypotheses(res: dict) -> dict:
             H["H1"] = {"status": "Supported", "basis": "C has the highest accuracy and both paired exact McNemar "
                                                        "tests are significant after Holm correction."}
         else:
-            H["H1"] = {"status": "Inconclusive", "basis": f"C accuracy {acc['C']:.1%} is highest or tied, but the "
-                                                         "differences are not statistically significant after Holm "
-                                                         f"correction with n={n_lab}."}
+            parts = [f"vs {r['b'] if r['a'] == 'C' else r['a']}: Holm p={r['p_holm']:.3f} "
+                     f"({'significant' if r['significant_holm'] else 'not significant'})" for r in c_pairs]
+            H["H1"] = {"status": "Inconclusive", "basis": f"C has the highest accuracy ({acc['C']:.1%}), but it is "
+                                                         "not significantly better than every alternative at n="
+                                                         f"{n_lab}: " + "; ".join(parts) + "."}
         if n_lab < 30:
             H["H1"]["basis"] += f" Based on {n_lab} of 30 planned labels."
     # H2

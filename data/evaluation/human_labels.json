@@ -1,0 +1,152 @@
+{
+  "sna-d5d6021296": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T10:55:40+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "esp-677be1ca1c": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T10:55:50+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "cal-7333457b6e": {
+    "label": "positive",
+    "labeled_at": "2026-12-03T10:56:00+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "cal-b59df739e9": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T10:57:20+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "cal-e0520e058a": {
+    "label": "positive",
+    "labeled_at": "2026-12-03T10:57:32+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "esp-3e96b730af": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T10:58:08+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "sna-e9805e2a13": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T10:58:21+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "cal-efb6b6cae7": {
+    "label": "neutral",
+    "labeled_at": "2026-12-03T10:58:34+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "cal-2a4df35b73": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T10:59:12+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "cal-7dfbf4eee2": {
+    "label": "positive",
+    "labeled_at": "2026-12-03T10:59:26+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "sna-5f9244ce48": {
+    "label": "positive",
+    "labeled_at": "2026-12-03T10:59:35+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "sna-13b393c81d": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:00:31+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "esp-93d297a2f7": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:00:51+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "esp-e4ff4f80ac": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:00:59+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "cal-8a99835196": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:01:19+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "esp-ea49286923": {
+    "label": "neutral",
+    "labeled_at": "2026-12-03T11:01:38+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "cal-7f97dc3442": {
+    "label": "positive",
+    "labeled_at": "2026-12-03T11:01:58+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "esp-b383b501f1": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:02:05+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "esp-ab7284e14e": {
+    "label": "positive",
+    "labeled_at": "2026-12-03T11:02:19+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "cal-dd87ed5477": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:02:30+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "sna-909c0d6566": {
+    "label": "positive",
+    "labeled_at": "2026-12-03T11:02:37+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "sna-89dfa73ff4": {
+    "label": "positive",
+    "labeled_at": "2026-12-03T11:02:45+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "esp-f6d1f93e28": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:02:53+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "esp-f8be11d6fb": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:03:10+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "sna-2006064b6a": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:03:54+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "sna-c588b15379": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:04:07+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "esp-1b89d9b638": {
+    "label": "positive",
+    "labeled_at": "2026-12-03T11:04:18+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "cal-5b088965d2": {
+    "label": "positive",
+    "labeled_at": "2026-12-03T11:04:37+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "sna-f28fd665f1": {
+    "label": "negative",
+    "labeled_at": "2026-12-03T11:05:14+00:00",
+    "annotator": "user (single annotator)"
+  },
+  "sna-eea4dd1c7e": {
+    "label": "neutral",
+    "labeled_at": "2026-12-03T11:05:28+00:00",
+    "annotator": "user (single annotator)"
+  }
+}

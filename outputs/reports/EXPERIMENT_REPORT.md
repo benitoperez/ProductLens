@@ -2,19 +2,24 @@
 
 _Generated 2026-12-03 from saved results by `scripts/generate_report.py`. Exploratory research and educational project, not a formal academic study._
 
-> **Status: human reference labeling incomplete (0/30).** Every accuracy, confidence interval, significance and H1/H4 statement below is PENDING or based on fewer labels. Complete labeling in the app and re-run `python scripts/generate_report.py`.
+> **Uncompleted planned trials:** 5 (A n=900 t=2: not completed (host ran out of memory / spend cap); A n=900 t=3: not completed (host ran out of memory / spend cap); B n=900 t=2: not completed (host ran out of memory / spend cap); B n=900 t=3: not completed (host ran out of memory / spend cap); C n=900 t=3: not completed (host ran out of memory / spend cap)).
 
 ## 1. Executive summary
 
 ProductLens turns public app reviews into ranked, evidence-linked product opportunities, and uses that workload to measure the trade-offs between three AI architectures performing identical tasks: a specialized ML stack (RoBERTa sentiment classifier + Qwen3 embeddings + HDBSCAN), a small local LLM (Qwen3 4B via Ollama) and a frontier hosted LLM (Claude Sonnet 5.5).
 
-- Median end-to-end throughput at n=100: Specialized ML 31.84 reviews/s, Local LLM (Qwen3 4B) 0.77 reviews/s.
-- Specialized ML processed reviews 41x faster than Local LLM (Qwen3 4B) (median of repeated warm trials).
-- Specialized ML estimated electricity: $0.0002 per 1,000 reviews (assumes 120 W at $0.17/kWh).
+- Sentiment accuracy on 30 independently human-labeled reviews: Frontier LLM (Claude Sonnet 5.5) 100% (95% CI 89% to 100%), Specialized ML 83% (95% CI 66% to 93%), Local LLM (Qwen3 4B) 77% (95% CI 59% to 88%).
+- Statistically significant pairwise differences after Holm correction: B vs C.
+- Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.76 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.91 reviews/s.
+- Specialized ML processed reviews 135x faster than Local LLM (Qwen3 4B) (median of repeated warm trials).
+- Specialized ML processed reviews 54x faster than Frontier LLM (Claude Sonnet 5.5) (median of repeated warm trials).
+- Claude API cost measured from billed tokens: $1.00 per 1,000 reviews (projected $100 per 100,000).
+- Specialized ML estimated electricity: $0.0001 per 1,000 reviews (assumes 120 W at $0.17/kWh).
 - Local LLM (Qwen3 4B) estimated electricity: $0.0074 per 1,000 reviews (assumes 120 W at $0.17/kWh).
+- Pairwise sentiment agreement across all analyzed reviews: A vs B 82%, A vs C 84%, B vs C 87% (agreement, not accuracy).
 
 
-Hypothesis outcomes: H1 Pending; H2 Supported; H3 Supported; H4 Pending; H5 Inconclusive.
+Hypothesis outcomes: H1 Inconclusive; H2 Supported; H3 Supported; H4 Inconclusive; H5 Inconclusive.
 
 ## 2. Product context and problem statement
 
@@ -73,6 +78,7 @@ Cal AI (health and fitness, AI calorie tracking), Snapchat (social media at mass
 |---|---|---|
 | A · Specialized ML | cardiffnlp/twitter-roberta-base-sentiment-latest + Qwen/Qwen3-Embedding-0.6B + HDBSCAN | none (fp32 classifier, fp16 embeddings on CUDA) |
 | B · Local LLM (Qwen3 4B) | qwen3:4b (digest 359d7dd4bcda) | Q4_K_M |
+| C · Frontier LLM (Claude Sonnet 5.5) | claude-sonnet-5-5 | n/a (provider-hosted) |
 
 ## 9. The three analytical pipelines
 
@@ -108,62 +114,123 @@ Controlled: input records and text, sample sizes, task and label definitions, ou
 
 ## 13. Human reference labeling methodology
 
-Labels completed: **0/30** (distribution: **PENDING**). Guidelines (shared verbatim with the LLM prompts): positive = primarily satisfaction; negative = primarily dissatisfaction; neutral = factual, balanced or no dominant sentiment; mixed = dominant sentiment if identifiable, else neutral; feature requests are labeled by expressed sentiment. Labels autosave and can be resumed.
+Labels completed: **30/30** (distribution: {'negative': 17, 'positive': 10, 'neutral': 3}). Guidelines (shared verbatim with the LLM prompts): positive = primarily satisfaction; negative = primarily dissatisfaction; neutral = factual, balanced or no dominant sentiment; mixed = dominant sentiment if identifiable, else neutral; feature requests are labeled by expressed sentiment. Labels autosave and can be resumed.
 
 ## 14. Sentiment accuracy results
 
-**PENDING**: requires human labels.
+| Pipeline | n | Correct | Accuracy | 95% Wilson CI | Macro F1 | Failed predictions |
+|---|---|---|---|---|---|---|
+| Specialized ML | 30 | 25 | 83.3% | 66% to 93% | 0.765 | 0 |
+| Local LLM (Qwen3 4B) | 30 | 23 | 76.7% | 59% to 88% | 0.582 | 0 |
+| Frontier LLM (Claude Sonnet 5.5) | 30 | 30 | 100.0% | 89% to 100% | 1.000 | 0 |
 
-_Chart 01_accuracy_ci pending._
-_Chart 08_confusion_matrices pending._
+![Accuracy with confidence intervals](../charts/01_accuracy_ci.png)
+![Confusion matrices](../charts/08_confusion_matrices.png)
 
 Accuracy and macro F1 count failed or missing predictions as incorrect. Macro F1 averages over the classes present in the reference set.
 
 ## 15. Confidence intervals and statistical significance
 
-**PENDING**
+| Comparison | Paired n | Discordant | First-only correct | Second-only correct | Exact p | Holm-adjusted p | Significant at 0.05 | Accuracy diff (pp) | 95% paired bootstrap CI (pp) |
+|---|---|---|---|---|---|---|---|---|---|
+| A vs B | 30 | 6 | 4 | 2 | 0.6875 | 0.6875 | no | +6.7 | -10 to +23 |
+| A vs C | 30 | 5 | 0 | 5 | 0.0625 | 0.1250 | no | -16.7 | -30 to -3 |
+| B vs C | 30 | 7 | 0 | 7 | 0.0156 | 0.0469 | yes | -23.3 | -40 to -10 |
 
 
 With n = 30, a Wilson interval around 80% accuracy spans roughly 63% to 90%; only large gaps can be detected. A non-significant McNemar result does not show two pipelines are equivalent. Because the reference sample is stratified, these intervals describe this sample, not all reviews of these apps.
 
 ## 16. Effect sizes and practical significance
 
-- Accuracy gaps (percentage points): **PENDING**
+- Accuracy gaps (percentage points): A - B: +6.7, A - C: -16.7, B - C: -23.3
 
-- Speed multipliers at n=100: A faster than B by 41.34x
+- Speed multipliers at n=100: A faster than B by 69.55x, A faster than C by 30.54x, B faster than C by 0.44x
 
-- Cost ratios: **PENDING**
+- Speed multipliers at n=300: A faster than B by 141.14x, A faster than C by 65.02x, B faster than C by 0.46x
 
-- Peak local memory: Specialized ML 3040.5 MB RAM, GPU device peak 7483.0 MB, Local LLM (Qwen3 4B) 2964.7 MB RAM, GPU device peak 7211.0 MB
+- Speed multipliers at n=900: A faster than B by 135.36x, A faster than C by 54.23x, B faster than C by 0.4x
+
+- Cost ratios: C api / A electricity (assumed) = 18260.0x, C api / B electricity (assumed) = 135.3x
+
+- Peak local memory: Specialized ML 3040.5 MB RAM, GPU device peak 7821.0 MB, Local LLM (Qwen3 4B) 3142.7 MB RAM, GPU device peak 7828.0 MB, Frontier LLM (Claude Sonnet 5.5) 696.6 MB RAM, GPU device peak 7823.0 MB
 
 
 Practical reading: a statistically detectable accuracy edge only matters if it changes decisions. A few points of sentiment accuracy rarely change which theme ranks first, while a 10x or 100x latency or cost gap changes what is feasible to run continuously, so the efficiency gaps carry more product weight than small accuracy differences.
 
 ## 17. Model agreement and disagreements
 
-_No data yet._
+| Pair | n | Agreement | Cohen's kappa |
+|---|---|---|---|
+| A vs B | 900 | 82% | 0.692 |
+| A vs C | 900 | 84% | 0.724 |
+| B vs C | 900 | 87% | 0.770 |
 
-_Chart 07_model_agreement pending._
+All three pipelines gave the same label on 77% of 900 reviews; 207 reviews had at least one disagreement. Agreement is not accuracy: two models can agree and both be wrong.
 
-_No data yet._
+![Model agreement](../charts/07_model_agreement.png)
+
+| Pipeline | App | positive | neutral | negative |
+|---|---|---|---|---|
+| Specialized ML | Cal AI | 41% | 12% | 47% |
+| Specialized ML | ESPN Fantasy | 17% | 9% | 75% |
+| Specialized ML | Snapchat | 41% | 20% | 39% |
+| Local LLM (Qwen3 4B) | Cal AI | 34% | 19% | 48% |
+| Local LLM (Qwen3 4B) | ESPN Fantasy | 12% | 13% | 75% |
+| Local LLM (Qwen3 4B) | Snapchat | 38% | 17% | 45% |
+| Frontier LLM (Claude Sonnet 5.5) | Cal AI | 40% | 11% | 49% |
+| Frontier LLM (Claude Sonnet 5.5) | ESPN Fantasy | 15% | 8% | 77% |
+| Frontier LLM (Claude Sonnet 5.5) | Snapchat | 42% | 14% | 44% |
 
 ## 18. Theme discovery comparison
 
-_No data yet._
+| Pipeline | App | Themes | Coverage | Unassigned | Median theme size | Largest theme share |
+|---|---|---|---|---|---|---|
+| Specialized ML | cal_ai | 4 | 48% | 52% | 32.5 | 21% |
+| Specialized ML | espn_fantasy | 5 | 43% | 57% | 17.0 | 14% |
+| Specialized ML | snapchat | 6 | 35% | 65% | 17.5 | 8% |
+| Local LLM (Qwen3 4B) | cal_ai | 61 | 100% | 0% | 2.0 | 13% |
+| Local LLM (Qwen3 4B) | espn_fantasy | 22 | 100% | 0% | 6.0 | 27% |
+| Local LLM (Qwen3 4B) | snapchat | 14 | 98% | 2% | 12.5 | 34% |
+| Frontier LLM (Claude Sonnet 5.5) | cal_ai | 12 | 99% | 1% | 18.0 | 21% |
+| Frontier LLM (Claude Sonnet 5.5) | espn_fantasy | 13 | 99% | 1% | 12.0 | 26% |
+| Frontier LLM (Claude Sonnet 5.5) | snapchat | 13 | 98% | 2% | 14.0 | 28% |
 
-_No data yet._
+| App | Pair | ARI (all) | NMI (all) | ARI (both assigned) | n both assigned |
+|---|---|---|---|---|---|
+| cal_ai | A vs B | 0.003 | 0.230 | 0.066 | 145 |
+| cal_ai | A vs C | 0.118 | 0.344 | 0.489 | 144 |
+| cal_ai | B vs C | 0.103 | 0.452 | 0.105 | 297 |
+| espn_fantasy | A vs B | 0.024 | 0.179 | 0.097 | 129 |
+| espn_fantasy | A vs C | 0.048 | 0.243 | 0.212 | 128 |
+| espn_fantasy | B vs C | 0.242 | 0.438 | 0.240 | 296 |
+| snapchat | A vs B | -0.028 | 0.183 | 0.180 | 104 |
+| snapchat | A vs C | -0.022 | 0.283 | 0.425 | 104 |
+| snapchat | B vs C | 0.295 | 0.418 | 0.305 | 288 |
 
 No independently annotated reference topics exist, so no theme-discovery accuracy is claimed. ARI/NMI measure how similarly two pipelines partition the same reviews (agreement, not correctness). Pipeline A themes are extractive (keywords and representative quotes); generative themes are model-written names and descriptions. Longer or more fluent names are not evidence of better themes.
+
+- Specialized ML example themes: Pay / free trial / money; Used / good / best; Meal / calories / add; Weight / lose / loss
+
+- Local LLM (Qwen3 4B) example themes: Login fails after update; Inconsistent calorie counts; Login fails after update; Macros and calorie goals; Subscription pricing model
+
+- Frontier LLM (Claude Sonnet 5.5) example themes: Paywall & Misleading 'Free' Pricing; Inaccurate AI Food Recognition & Calorie Data; Crashes, Lag & Bugs; Account, Login & Platform Friction; Easy to Use & General Praise
 
 ## 19. Latency and repeated timing trials
 
 | pipeline | sample_size | trials | median_s | mean_s | min_s | max_s | std_s | median_throughput | median_latency_per_review_ms | median_cost_usd | model_loading_s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| A · Specialized ML | 100 | 3 | 3.141 | 2.956 | 1.788 | 3.937 | 1.086 | 31.839 | 31.41 | 0.0 | 16.37 |
-| B · Local LLM | 100 | 2 | 129.852 | 129.852 | 124.35 | 135.355 | 7.782 | 0.772 | 1298.52 | 0.0 | 31.38 |
+| A · Specialized ML | 100 | 5 | 1.788 | 2.414 | 1.436 | 3.937 | 1.074 | 55.914 | 17.89 | 0.0 | 16.37 |
+| B · Local LLM | 100 | 5 | 124.35 | 121.692 | 97.159 | 135.355 | 15.097 | 0.804 | 1243.5 | 0.0 | 31.38 |
+| C · Frontier LLM | 100 | 5 | 54.597 | 57.317 | 53.291 | 69.464 | 6.824 | 1.832 | 545.97 | 0.09454 | 0.0 |
+| A · Specialized ML | 300 | 5 | 2.782 | 2.837 | 2.536 | 3.317 | 0.288 | 107.835 | 9.27 | 0.0 | 43.14 |
+| B · Local LLM | 300 | 5 | 392.638 | 477.495 | 357.311 | 858.881 | 214.241 | 0.764 | 1308.79 | 0.0 | 31.38 |
+| C · Frontier LLM | 300 | 5 | 180.878 | 183.678 | 178.445 | 190.851 | 5.243 | 1.659 | 602.93 | 0.33704 | 0.0 |
+| A · Specialized ML | 900 | 1 | 8.712 | 8.712 | 8.712 | 8.712 | 0.0 | 103.303 | 9.68 | 0.0 | 12.98 |
+| B · Local LLM | 900 | 1 | 1179.255 | 1179.255 | 1179.255 | 1179.255 | 0.0 | 0.763 | 1310.28 | 0.0 | 0.44 |
+| C · Frontier LLM | 900 | 2 | 472.45 | 472.45 | 470.046 | 474.854 | 3.4 | 1.905 | 524.94 | 0.9039 | 0.0 |
 
 ![Repeated trials](../charts/05_trial_distributions.png)
-_Chart 02_accuracy_vs_latency pending._
+![Accuracy vs latency](../charts/02_accuracy_vs_latency.png)
 
 Boundary: from first input text to validated sentiment labels and theme assignments for all apps; model download and loading are excluded and reported separately (`model_loading_s`). With five or fewer aggregate trials, P95 latency is not reported. Planned design: five trials at each size. To stay within the host laptop's thermal limits (it shut down once mid-run with the GPU idling at 85 C), the 900-review configuration ran three trials and a cool-down pause (GPU below 75 C) preceded each run; temperatures are stored in every run record.
 
@@ -171,32 +238,41 @@ Median stage timings (s):
 
 | pipeline | sample_size | preprocessing | sentiment_inference | embedding | theme_discovery |
 |---|---|---|---|---|---|
-| A | 100 | 0.001 | 0.64 | 1.128 | 0.906 |
-| B | 100 | 0.0 | 46.6 |  | 83.25 |
+| A | 100 | 0.0 | 0.64 | 1.086 | 0.105 |
+| A | 300 | 0.0 | 1.214 | 1.466 | 0.079 |
+| A | 900 | 0.001 | 3.276 | 4.931 | 0.502 |
+| B | 100 | 0.0 | 42.223 |  | 79.128 |
+| B | 300 | 0.0 | 108.869 |  | 279.263 |
+| B | 900 | 0.0 | 279.251 |  | 900.004 |
+| C | 100 | 0.0 | 15.87 |  | 38.901 |
+| C | 300 | 0.0 | 45.294 |  | 135.814 |
+| C | 900 | 0.0 | 144.065 |  | 328.384 |
 
 ## 20. Scalability and throughput
 
-_Chart 04_time_vs_size pending._
+![Time vs sample size](../charts/04_time_vs_size.png)
 ![Throughput](../charts/03_throughput.png)
 
 Throughput = successfully processed reviews / end-to-end processing time.
 
 ## 21. API costs and local compute estimates
 
-Total estimated API spend across all logged runs: **$0.00** (full experiment: $0.00), computed from provider-reported input, output and cache tokens at list prices verified 2026-12-03. Local pipelines incur no per-token charges; their electricity figures use measured duration but ASSUMED power draw and price, and exclude hardware depreciation.
+Total estimated API spend across all logged runs: **$3.97** (full experiment: $3.97), computed from provider-reported input, output and cache tokens at list prices verified 2026-12-03. Local pipelines incur no per-token charges; their electricity figures use measured duration but ASSUMED power draw and price, and exclude hardware depreciation.
 
 | Pipeline | Basis | Per review | Per 100 | Per 1,000 | Per 10,000 (projected) | Per 100,000 (projected) |
 |---|---|---|---|---|---|---|
-| Specialized ML | measured time x ASSUMED power x ASSUMED price | $0.000000 | $0.0000 | $0.000 | $0.00 | $0.02 |
+| Specialized ML | measured time x ASSUMED power x ASSUMED price | $0.000000 | $0.0000 | $0.000 | $0.00 | $0.01 |
 | Local LLM (Qwen3 4B) | measured time x ASSUMED power x ASSUMED price | $0.000007 | $0.0007 | $0.007 | $0.07 | $0.74 |
+| Frontier LLM (Claude Sonnet 5.5) | measured tokens x list price | $0.001004 | $0.1004 | $1.004 | $10.04 | $100.43 |
 ![Cost vs workload](../charts/06_cost_vs_workload.png)
 
 ## 22. Resource consumption
 
 | pipeline | python_peak_rss_mb | ollama_peak_rss_mb | combined_local_peak_rss_mb | torch_peak_allocated_mb | gpu_device_peak_used_mb | gpu_device_baseline_mb | python_mean_cpu_pct | ollama_mean_cpu_pct | system_mean_cpu_pct |
 |---|---|---|---|---|---|---|---|---|---|
-| A | 3040.5 |  | 3040.5 | 1749.7 | 7483.0 | 7483.0 | 99.3 |  | 60.1 |
-| B | 2862.7 | 103.8 | 2964.7 | 1621.2 | 7211.0 | 7211.0 | 11.2 | 4.3 | 92.0 |
+| A | 3040.5 |  | 3040.5 | 1931.6 | 7821.0 | 7483.0 | 105.6 |  | 60.1 |
+| B | 3036.2 | 106.5 | 3142.7 | 1621.2 | 7828.0 | 7821.0 | 11.2 | 4.3 | 92.0 |
+| C | 696.6 |  | 696.6 | 0.0 | 7823.0 | 7821.0 | 11.9 |  | 46.5 |
 ![Memory](../charts/09_memory.png)
 
 Pipeline B memory includes the separate Ollama server/runner processes. GPU memory is device-wide (includes any other process on the GPU, with the pre-run baseline recorded). Provider-side resources for Claude are unobservable and not estimated.
@@ -205,46 +281,188 @@ Reliability:
 
 | pipeline | runs | predictions | failures | calls | failed_calls | retries | invalid_outputs | mean_unassigned | budget_stops | completion_rate |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A | 3 | 300 | 0 | 0 | 0 | 0 | 0 | 0.31 | 0 | 1.0 |
-| B | 2 | 200 | 0 | 16 | 0 | 0 | 0 | 0.0 | 0 | 1.0 |
+| A | 11 | 2900 | 0 | 0 | 0 | 0 | 0 | 0.39666666666666667 | 0 | 1.0 |
+| B | 11 | 2900 | 0 | 247 | 1 | 3 | 0 | 0.0008080808080808081 | 0 | 1.0 |
+| C | 12 | 3800 | 0 | 319 | 0 | 0 | 0 | 0.010092592592592592 | 0 | 1.0 |
 
-Output consistency across repeated trials (share of reviews with identical sentiment in every trial): Specialized ML: n=100 100.0%; Local LLM (Qwen3 4B): n=100 100.0%
+Output consistency across repeated trials (share of reviews with identical sentiment in every trial): Specialized ML: n=100 100.0%, n=300 100.0%; Local LLM (Qwen3 4B): n=100 100.0%, n=300 100.0%; Frontier LLM (Claude Sonnet 5.5): n=100 97.0%, n=300 98.0%, n=900 98.9%
 
 ## 23. Overall comparative findings
 
-- Median end-to-end throughput at n=100: Specialized ML 31.84 reviews/s, Local LLM (Qwen3 4B) 0.77 reviews/s.
-- Specialized ML processed reviews 41x faster than Local LLM (Qwen3 4B) (median of repeated warm trials).
-- Specialized ML estimated electricity: $0.0002 per 1,000 reviews (assumes 120 W at $0.17/kWh).
+- Sentiment accuracy on 30 independently human-labeled reviews: Frontier LLM (Claude Sonnet 5.5) 100% (95% CI 89% to 100%), Specialized ML 83% (95% CI 66% to 93%), Local LLM (Qwen3 4B) 77% (95% CI 59% to 88%).
+- Statistically significant pairwise differences after Holm correction: B vs C.
+- Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.76 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.91 reviews/s.
+- Specialized ML processed reviews 135x faster than Local LLM (Qwen3 4B) (median of repeated warm trials).
+- Specialized ML processed reviews 54x faster than Frontier LLM (Claude Sonnet 5.5) (median of repeated warm trials).
+- Claude API cost measured from billed tokens: $1.00 per 1,000 reviews (projected $100 per 100,000).
+- Specialized ML estimated electricity: $0.0001 per 1,000 reviews (assumes 120 W at $0.17/kWh).
 - Local LLM (Qwen3 4B) estimated electricity: $0.0074 per 1,000 reviews (assumes 120 W at $0.17/kWh).
+- Pairwise sentiment agreement across all analyzed reviews: A vs B 82%, A vs C 84%, B vs C 87% (agreement, not accuracy).
 
 ## 24. Secondary application-specific findings
 
-**PENDING**
+| App | Pipeline | n | Accuracy | 95% CI |
+|---|---|---|---|---|
+| Cal AI | Specialized ML | 10 | 90% | 60% to 98% |
+| Cal AI | Local LLM (Qwen3 4B) | 10 | 70% | 40% to 89% |
+| Cal AI | Frontier LLM (Claude Sonnet 5.5) | 10 | 100% | 72% to 100% |
+| ESPN Fantasy | Specialized ML | 10 | 90% | 60% to 98% |
+| ESPN Fantasy | Local LLM (Qwen3 4B) | 10 | 90% | 60% to 98% |
+| ESPN Fantasy | Frontier LLM (Claude Sonnet 5.5) | 10 | 100% | 72% to 100% |
+| Snapchat | Specialized ML | 10 | 70% | 40% to 89% |
+| Snapchat | Local LLM (Qwen3 4B) | 10 | 70% | 40% to 89% |
+| Snapchat | Frontier LLM (Claude Sonnet 5.5) | 10 | 100% | 72% to 100% |
 
-_Chart 10_app_breakdown pending._
+![App breakdown](../charts/10_app_breakdown.png)
 Each app has about 10 human labels; these breakdowns are descriptive only and support no app-specific accuracy claims.
 
 ## 25. Product opportunity findings for each application
 
 Weights 50/35/15 (frequency/negativity/recency) are **heuristic assumptions, not empirically validated coefficients**. Frequency = theme share relative to the app's largest theme; negativity = share of the theme's reviews labeled negative by the same pipeline; recency = share of the theme's reviews in the app's newest date quartile (0.25 = no trend). Sensitivity scenarios: baseline 50/35/15, demand-driven 70/20/10, dissatisfaction-driven 25/60/15, emerging-issue-driven 30/30/40, equal-weight. Ranking stability indicates robustness to weighting assumptions, not proof of business impact. Public review prevalence is not representative of the full customer base, and this score is not RICE.
 
-_Chart 11_opportunities_A pending._
-_Chart 12_sensitivity pending._
+### Frontier LLM (Claude Sonnet 5.5)
+
+**Cal AI** (unassigned/outlier share 1%)
+
+| rank | theme_name | score | n_reviews | share | negativity | recency |
+|---|---|---|---|---|---|---|
+| 1 | Paywall & Misleading 'Free' Pricing | 70.3 | 39 | 13.0% | 92% | 0.44 |
+| 2 | Inaccurate AI Food Recognition & Calorie Data | 65.2 | 32 | 10.7% | 94% | 0.44 |
+| 3 | Crashes, Lag & Bugs | 63.8 | 38 | 12.7% | 79% | 0.37 |
+| 4 | Account, Login & Platform Friction | 51.3 | 16 | 5.3% | 94% | 0.38 |
+| 5 | Easy to Use & General Praise | 50.7 | 62 | 20.7% | 0% | 0.05 |
+
+Sensitivity: mean rank range 3.17 (max 9); top-3 under all five scenarios: Paywall & Misleading 'Free' Pricing. Spearman correlation with baseline ranking: Demand-driven: rho 0.825; Dissatisfaction-driven: rho 0.832; Emerging-issue-driven: rho 0.832; Equal-weight: rho 0.874.
+
+**ESPN Fantasy** (unassigned/outlier share 1%)
+
+| rank | theme_name | score | n_reviews | share | negativity | recency |
+|---|---|---|---|---|---|---|
+| 1 | App won't open or stuck loading | 86.9 | 78 | 26.0% | 96% | 0.22 |
+| 2 | Crashes, glitches and slow performance | 58.4 | 36 | 12.0% | 89% | 0.28 |
+| 3 | Confusing UI, layout and navigation | 55.2 | 30 | 10.0% | 90% | 0.30 |
+| 4 | Missing or removed fantasy features | 53.6 | 32 | 10.7% | 81% | 0.31 |
+| 5 | Worse than old NFL Fantasy app after merger | 53.0 | 23 | 7.7% | 100% | 0.22 |
+
+Sensitivity: mean rank range 2.31 (max 6); top-3 under all five scenarios: App won't open or stuck loading, Crashes, glitches and slow performance. Spearman correlation with baseline ranking: Demand-driven: rho 0.863; Dissatisfaction-driven: rho 0.912; Emerging-issue-driven: rho 0.967; Equal-weight: rho 0.978.
+
+**Snapchat** (unassigned/outlier share 2%)
+
+| rank | theme_name | score | n_reviews | share | negativity | recency |
+|---|---|---|---|---|---|---|
+| 1 | General praise | 54.4 | 84 | 28.0% | 1% | 0.26 |
+| 2 | Install, download and app not working | 51.6 | 29 | 9.7% | 86% | 0.28 |
+| 3 | Account bans, locks and access problems | 50.4 | 20 | 6.7% | 95% | 0.35 |
+| 4 | Unwanted and re-enabled notifications | 48.7 | 19 | 6.3% | 100% | 0.16 |
+| 5 | Intrusive ads, paid features and AI content | 45.1 | 12 | 4.0% | 83% | 0.58 |
+
+Note: 'General praise' (1% negative) reaches the baseline top 3 mostly on volume. It is praise or neutral discussion, not a problem to fix; the dissatisfaction-driven scenario demotes it. This is a known weakness of frequency-heavy weights and a reason to read the sensitivity table.
+
+Sensitivity: mean rank range 4.38 (max 10); top-3 under all five scenarios: none. Spearman correlation with baseline ranking: Demand-driven: rho 0.764; Dissatisfaction-driven: rho 0.577; Emerging-issue-driven: rho 0.824; Equal-weight: rho 0.835.
+
+### Local LLM (Qwen3 4B)
+
+**Cal AI** (unassigned/outlier share 0%)
+
+| rank | theme_name | score | n_reviews | share | negativity | recency |
+|---|---|---|---|---|---|---|
+| 1 | Login fails after update | 69.6 | 40 | 13.3% | 48% | 0.20 |
+| 2 | Inconsistent calorie counts | 52.5 | 2 | 0.7% | 100% | 1.00 |
+| 3 | Login fails after update | 52.5 | 2 | 0.7% | 100% | 1.00 |
+| 4 | Macros and calorie goals | 52.5 | 2 | 0.7% | 100% | 1.00 |
+| 5 | Subscription pricing model | 51.5 | 10 | 3.3% | 90% | 0.50 |
+
+Sensitivity: mean rank range 17.61 (max 53); top-3 under all five scenarios: none. Spearman correlation with baseline ranking: Demand-driven: rho 0.648; Dissatisfaction-driven: rho 0.891; Emerging-issue-driven: rho 0.852; Equal-weight: rho 0.89.
+
+**ESPN Fantasy** (unassigned/outlier share 0%)
+
+| rank | theme_name | score | n_reviews | share | negativity | recency |
+|---|---|---|---|---|---|---|
+| 1 | App crashes and instability | 86.6 | 80 | 26.7% | 94% | 0.25 |
+| 2 | Performance and loading speed problems | 63.5 | 44 | 14.7% | 93% | 0.23 |
+| 3 | UI navigation and layout issues | 62.4 | 52 | 17.3% | 73% | 0.29 |
+| 4 | Feature removals and changes | 51.9 | 3 | 1.0% | 100% | 1.00 |
+| 5 | Missing essential features | 45.2 | 20 | 6.7% | 85% | 0.20 |
+
+Sensitivity: mean rank range 4.41 (max 10); top-3 under all five scenarios: App crashes and instability, Performance and loading speed problems. Spearman correlation with baseline ranking: Demand-driven: rho 0.962; Dissatisfaction-driven: rho 0.886; Emerging-issue-driven: rho 0.899; Equal-weight: rho 0.971.
+
+**Snapchat** (unassigned/outlier share 2%)
+
+| rank | theme_name | score | n_reviews | share | negativity | recency |
+|---|---|---|---|---|---|---|
+| 1 | User experience and interface problems | 57.3 | 103 | 34.3% | 10% | 0.26 |
+| 2 | Lock screen and notification management | 50.5 | 1 | 0.3% | 100% | 1.00 |
+| 3 | App crashes and stability issues | 48.5 | 52 | 17.3% | 56% | 0.25 |
+| 4 | Ad and promotional content issues | 48.0 | 15 | 5.0% | 93% | 0.53 |
+| 5 | AI features and moderation problems | 41.5 | 3 | 1.0% | 100% | 0.33 |
+
+Note: 'User experience and interface problems' (10% negative) reaches the baseline top 3 mostly on volume. It is praise or neutral discussion, not a problem to fix; the dissatisfaction-driven scenario demotes it. This is a known weakness of frequency-heavy weights and a reason to read the sensitivity table.
+
+Sensitivity: mean rank range 4.0 (max 11); top-3 under all five scenarios: none. Spearman correlation with baseline ranking: Demand-driven: rho 0.899; Dissatisfaction-driven: rho 0.6; Emerging-issue-driven: rho 0.916; Equal-weight: rho 0.943.
+
+### Specialized ML
+
+**Cal AI** (unassigned/outlier share 52%)
+
+| rank | theme_name | score | n_reviews | share | negativity | recency |
+|---|---|---|---|---|---|---|
+| 1 | Pay / free trial / money | 54.3 | 30 | 10.0% | 67% | 0.50 |
+| 2 | Used / good / best | 51.0 | 64 | 21.3% | 2% | 0.03 |
+| 3 | Meal / calories / add | 49.7 | 16 | 5.3% | 88% | 0.44 |
+| 4 | Weight / lose / loss | 30.6 | 35 | 11.7% | 6% | 0.09 |
+
+Note: 'Used / good / best' (2% negative) reaches the baseline top 3 mostly on volume. It is praise or neutral discussion, not a problem to fix; the dissatisfaction-driven scenario demotes it. This is a known weakness of frequency-heavy weights and a reason to read the sensitivity table.
+
+Sensitivity: mean rank range 1.75 (max 3); top-3 under all five scenarios: Pay / free trial / money, Used / good / best. Spearman correlation with baseline ranking: Demand-driven: rho 0.6; Dissatisfaction-driven: rho 0.4; Emerging-issue-driven: rho 0.8; Equal-weight: rho 0.8.
+
+**ESPN Fantasy** (unassigned/outlier share 57%)
+
+| rank | theme_name | score | n_reviews | share | negativity | recency |
+|---|---|---|---|---|---|---|
+| 1 | Fantasy / nfl / espn | 77.5 | 42 | 14.0% | 71% | 0.17 |
+| 2 | Far / old / basic | 76.0 | 42 | 14.0% | 62% | 0.29 |
+| 3 | Load / work / won't | 59.6 | 17 | 5.7% | 100% | 0.29 |
+| 4 | Won't open / refuses open / open half | 54.5 | 15 | 5.0% | 93% | 0.27 |
+| 5 | League / team / blocked | 43.2 | 13 | 4.3% | 69% | 0.23 |
+
+Sensitivity: mean rank range 1.4 (max 3); top-3 under all five scenarios: Fantasy / nfl / espn, Load / work / won't. Spearman correlation with baseline ranking: Demand-driven: rho 1.0; Dissatisfaction-driven: rho 0.5; Emerging-issue-driven: rho 0.9; Equal-weight: rho 0.9.
+
+**Snapchat** (unassigned/outlier share 65%)
+
+| rank | theme_name | score | n_reviews | share | negativity | recency |
+|---|---|---|---|---|---|---|
+| 1 | Download / working / days | 59.8 | 12 | 4.0% | 92% | 0.25 |
+| 2 | Notifications / care / snapchat | 58.6 | 12 | 4.0% | 92% | 0.17 |
+| 3 | Good good / filters / pictures | 53.6 | 25 | 8.3% | 0% | 0.24 |
+| 4 | Application / nice / love | 44.5 | 20 | 6.7% | 0% | 0.30 |
+| 5 | Snapchat / password / hai | 42.0 | 16 | 5.3% | 12% | 0.38 |
+
+Note: 'Good good / filters / pictures' (0% negative) reaches the baseline top 3 mostly on volume. It is praise or neutral discussion, not a problem to fix; the dissatisfaction-driven scenario demotes it. This is a known weakness of frequency-heavy weights and a reason to read the sensitivity table.
+
+Sensitivity: mean rank range 3.0 (max 3); top-3 under all five scenarios: none. Spearman correlation with baseline ranking: Demand-driven: rho -0.029; Dissatisfaction-driven: rho 0.829; Emerging-issue-driven: rho 0.943; Equal-weight: rho 0.943.
+
+![Opportunities](../charts/11_opportunities_C.png)
+![Sensitivity](../charts/12_sensitivity.png)
 
 ## 26. Hypothesis evaluation
 
 | Hypothesis | Status | Basis |
 |---|---|---|
-| H1 | Pending | Needs human labels (0/30) and Pipeline C predictions. |
-| H2 | Supported | A's slowest trial beat the other pipeline's fastest trial in 1/1 size-by-pipeline comparisons (median throughput reported in the timing table). |
-| H3 | Supported | A estimated marginal cost $1.78e-07/review (assumed 120.0 W, $0.17/kWh) vs B $7.36e-06/review. Local values are estimates from assumed power draw; C is measured token usage x list price. |
-| H4 | Pending | Needs human labels on hard/ambiguous cases. |
+| H1 | Inconclusive | C has the highest accuracy (100.0%), but it is not significantly better than every alternative at n=30: vs A: Holm p=0.125 (not significant); vs B: Holm p=0.047 (significant). |
+| H2 | Supported | A's slowest trial beat the other pipeline's fastest trial in 6/6 size-by-pipeline comparisons (median throughput reported in the timing table). |
+| H3 | Supported | A estimated marginal cost $5.50e-08/review (assumed 120.0 W, $0.17/kWh) vs B $7.43e-06/review, C $1.00e-03/review. Local values are estimates from assumed power draw; C is measured token usage x list price. |
+| H4 | Inconclusive | On 9 hard human-labeled cases (human=neutral OR star/label conflict OR pipelines disagree): A 44%, B 22%, C 100%. Too few cases for inferential claims. |
 | H5 | Inconclusive | No independently annotated reference topics or completed human rubric; only descriptive and agreement evidence exists. |
+
+
+H4 hard-case subset (n=9; human=neutral OR star/label conflict OR pipelines disagree): accuracy Specialized ML 44%, Local LLM (Qwen3 4B) 22%, Frontier LLM (Claude Sonnet 5.5) 100%. Exploratory only.
 
 ## 27. Product management implications
 
-- Specialized models finished 100 reviews in 3.1s, fast enough for real-time dashboards and re-analysis on every filter change; the generative pipelines suit batch or scheduled jobs.
-- Sentiment is a commodity task; the differentiating PM value is in theme naming, evidence linking and prioritization logic, which is where generative models add qualitative value and where a hybrid (cheap model for volume, LLM for interpretation) is the natural design.
+- The quality spread on this sample was 23 points between the most and least accurate pipelines (Frontier LLM (Claude Sonnet 5.5) vs Local LLM (Qwen3 4B)). Read it next to the confidence intervals before paying for it.
+- Specialized models finished 900 reviews in 8.7s, fast enough for real-time dashboards and re-analysis on every filter change; the generative pipelines suit batch or scheduled jobs.
+- The frontier model's edge concentrated in hard cases: on 9 ambiguous or rating-conflicting reviews it scored 100% vs 44% for the specialized model. That points to routing: let the fast model handle clear-cut reviews and escalate low-confidence or disputed ones to the frontier model (exploratory; small n).
+- A hybrid (cheap model for volume, frontier LLM for interpretation of the top clusters) captures most of the speed and cost advantage while keeping LLM-quality judgment where it changes decisions.
 - Keep scoring deterministic and auditable: LLMs propose themes, code computes priority, humans validate.
 
 ## 28. Architecture recommendations by use case
@@ -258,7 +476,7 @@ _Chart 12_sensitivity pending._
 
 ## 29. Limitations and potential biases
 
-- Exploratory study; 0 single-annotator human labels; low statistical power.
+- Exploratory study; 30 single-annotator human labels; low statistical power.
 - Public review selection bias (vocal, extreme experiences; newest-review window; >= 4 words rule).
 - Domain differences across apps; ~10 labels per app.
 - RoBERTa trained on tweets, not app reviews.
@@ -267,7 +485,9 @@ _Chart 12_sensitivity pending._
 - Local electricity costs use assumed power draw.
 - Source substitution: Apple App Store feed returned no data, so all reviews are from Google Play.
 - Theme quality has no independent reference annotation; H5 remains descriptive.
+- Claude's runs overlapped in time with the local Qwen runs (to fit the session); Claude work is network/provider-bound and used little local CPU, but local timings were not taken on an idle machine. Claude's 900-review trial 3 was stopped right after starting and re-run under the remaining budget; at most one or two calls from the aborted start (a few cents) were billed but not logged.
 - Generative outputs can vary run to run; repeated-trial label consistency is reported.
+- Uncompleted trials: 5.
 
 ## 30. Opportunities for future research
 
@@ -279,11 +499,11 @@ _Chart 12_sensitivity pending._
 
 ## 31. Final conclusion
 
-Measured on 900 real reviews across three unrelated apps, the architecture choice is a trade-off rather than a ranking. Median end-to-end throughput at n=100: Specialized ML 31.84 reviews/s, Local LLM (Qwen3 4B) 0.77 reviews/s. Specialized ML processed reviews 41x faster than Local LLM (Qwen3 4B) (median of repeated warm trials). Specialized ML estimated electricity: $0.0002 per 1,000 reviews (assumes 120 W at $0.17/kWh). The right default for an AI-native feedback product is to reserve frontier LLM calls for the steps where language understanding changes the decision, and to run everything else on fast, cheap, deterministic models. These conclusions are exploratory and hardware-specific.
+Measured on 900 real reviews across three unrelated apps, the architecture choice is a trade-off rather than a ranking. Sentiment accuracy on 30 independently human-labeled reviews: Frontier LLM (Claude Sonnet 5.5) 100% (95% CI 89% to 100%), Specialized ML 83% (95% CI 66% to 93%), Local LLM (Qwen3 4B) 77% (95% CI 59% to 88%). Statistically significant pairwise differences after Holm correction: B vs C. Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.76 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.91 reviews/s. The right default for an AI-native feedback product is to reserve frontier LLM calls for the steps where language understanding changes the decision, and to run everything else on fast, cheap, deterministic models. These conclusions are exploratory and hardware-specific.
 
 
 ---
-**Hardware:** os: Windows 11 (10.0.26300), machine: AMD64, python: 3.12.10, cpu: 11th Gen Intel(R) Core(TM) i7-11850H @ 2.50GHz, cpu_physical_cores: 8, cpu_logical_cores: 16, ram_gb: 31.7, disk_free_gb: 503.6, torch_cuda: True, gpu: NVIDIA GeForce RTX 3070 Laptop GPU, gpu_vram_gb: 8.0, cuda_version: 12.6
+**Hardware:** os: Windows 11 (10.0.26300), machine: AMD64, python: 3.12.10, cpu: 11th Gen Intel(R) Core(TM) i7-11850H @ 2.50GHz, cpu_physical_cores: 8, cpu_logical_cores: 16, ram_gb: 31.7, disk_free_gb: 499.0, torch_cuda: True, gpu: NVIDIA GeForce RTX 3070 Laptop GPU, gpu_vram_gb: 8.0, cuda_version: 12.6
 
 
 **Model cards / docs:** https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest · https://huggingface.co/Qwen/Qwen3-Embedding-0.6B · https://ollama.com/library/qwen3 · https://docs.claude.com/en/docs/about-claude/models · https://hdbscan.readthedocs.io · https://github.com/JoMingyu/google-play-scraper

@@ -1,13 +1,17 @@
 {
- "generated_at": "2026-12-03T11:09:24+00:00",
+ "generated_at": "2026-12-03T11:54:39+00:00",
  "basis": {
   "A": {
-   "analysis": "interim: completed full run at n=300 (trial 3); 900-review run pending",
-   "accuracy": "quick run on the 30 labeled reviews (1 trial)"
+   "analysis": "primary run (trial 1, largest sample)",
+   "accuracy": "primary run (trial 1, largest sample)"
   },
   "B": {
-   "analysis": "interim: completed full run at n=300 (trial 2); 900-review run pending",
-   "accuracy": "quick run on the 30 labeled reviews (1 trial)"
+   "analysis": "primary run (trial 1, largest sample)",
+   "accuracy": "primary run (trial 1, largest sample)"
+  },
+  "C": {
+   "analysis": "primary run (trial 1, largest sample)",
+   "accuracy": "primary run (trial 1, largest sample)"
   }
  },
  "pipelines": {
@@ -182,17 +186,17 @@
    },
    "B": {
     "n": 30,
-    "correct": 22,
-    "accuracy": 0.7333333333333333,
-    "ci_low": 0.555520383048111,
-    "ci_high": 0.8581733668040368,
-    "macro_f1": 0.5462962962962963,
+    "correct": 23,
+    "accuracy": 0.7666666666666667,
+    "ci_low": 0.5907167384187783,
+    "ci_high": 0.882076118555105,
+    "macro_f1": 0.582010582010582,
     "failed_predictions": 0,
     "per_class": {
      "positive": {
       "precision": 1.0,
-      "recall": 0.6,
-      "f1": 0.75,
+      "recall": 0.8,
+      "f1": 0.8888888888888888,
       "support": 10
      },
      "neutral": {
@@ -202,9 +206,9 @@
       "support": 3
      },
      "negative": {
-      "precision": 0.8421052631578947,
-      "recall": 0.9411764705882353,
-      "f1": 0.8888888888888888,
+      "precision": 0.8333333333333334,
+      "recall": 0.8823529411764706,
+      "f1": 0.8571428571428571,
       "support": 17
      }
     },
@@ -222,8 +226,8 @@
      ],
      "matrix": [
       [
-       6,
-       4,
+       8,
+       2,
        0,
        0
       ],
@@ -235,8 +239,70 @@
       ],
       [
        0,
-       1,
-       16,
+       2,
+       15,
+       0
+      ]
+     ]
+    }
+   },
+   "C": {
+    "n": 30,
+    "correct": 30,
+    "accuracy": 1.0,
+    "ci_low": 0.8864866068260311,
+    "ci_high": 1.0,
+    "macro_f1": 1.0,
+    "failed_predictions": 0,
+    "per_class": {
+     "positive": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+     },
+     "neutral": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+     },
+     "negative": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 17
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "positive",
+      "neutral",
+      "negative"
+     ],
+     "pred_labels": [
+      "positive",
+      "neutral",
+      "negative",
+      "failed"
+     ],
+     "matrix": [
+      [
+       10,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       3,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       17,
        0
       ]
      ]
@@ -253,9 +319,15 @@
     },
     "B": {
      "n": 10,
-     "accuracy": 0.5,
-     "ci_low": 0.23659309051256394,
-     "ci_high": 0.7634069094874361
+     "accuracy": 0.7,
+     "ci_low": 0.39677814746114537,
+     "ci_high": 0.8922087325936989
+    },
+    "C": {
+     "n": 10,
+     "accuracy": 1.0,
+     "ci_low": 0.7224672001371106,
+     "ci_high": 1.0
     }
    },
    "espn_fantasy": {
@@ -267,9 +339,15 @@
     },
     "B": {
      "n": 10,
-     "accuracy": 0.8,
-     "ci_low": 0.49016247153664183,
-     "ci_high": 0.9433178485456247
+     "accuracy": 0.9,
+     "ci_low": 0.5958499732047614,
+     "ci_high": 0.982123786904927
+    },
+    "C": {
+     "n": 10,
+     "accuracy": 1.0,
+     "ci_low": 0.7224672001371106,
+     "ci_high": 1.0
     }
    },
    "snapchat": {
@@ -281,9 +359,15 @@
     },
     "B": {
      "n": 10,
-     "accuracy": 0.9,
-     "ci_low": 0.5958499732047614,
-     "ci_high": 0.982123786904927
+     "accuracy": 0.7,
+     "ci_low": 0.39677814746114537,
+     "ci_high": 0.8922087325936989
+    },
+    "C": {
+     "n": 10,
+     "accuracy": 1.0,
+     "ci_low": 0.7224672001371106,
+     "ci_high": 1.0
     }
    }
   },
@@ -293,100 +377,205 @@
     "a": "A",
     "b": "B",
     "n": 30,
-    "a_only_correct": 6,
-    "b_only_correct": 3,
-    "discordant": 9,
-    "statistic": 3.0,
-    "p_value": 0.5078125,
+    "a_only_correct": 4,
+    "b_only_correct": 2,
+    "discordant": 6,
+    "statistic": 2.0,
+    "p_value": 0.6875,
     "table": [
      [
-      19,
-      6
+      21,
+      4
      ],
      [
-      3,
-      2
+      2,
+      3
      ]
     ],
-    "p_holm": 0.5078125,
+    "p_holm": 0.6875,
     "significant_holm": false,
+    "alpha": 0.05
+   },
+   {
+    "pair": "A vs C",
+    "a": "A",
+    "b": "C",
+    "n": 30,
+    "a_only_correct": 0,
+    "b_only_correct": 5,
+    "discordant": 5,
+    "statistic": 0.0,
+    "p_value": 0.0625,
+    "table": [
+     [
+      25,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "p_holm": 0.125,
+    "significant_holm": false,
+    "alpha": 0.05
+   },
+   {
+    "pair": "B vs C",
+    "a": "B",
+    "b": "C",
+    "n": 30,
+    "a_only_correct": 0,
+    "b_only_correct": 7,
+    "discordant": 7,
+    "statistic": 0.0,
+    "p_value": 0.015625,
+    "table": [
+     [
+      23,
+      0
+     ],
+     [
+      7,
+      0
+     ]
+    ],
+    "p_holm": 0.046875,
+    "significant_holm": true,
     "alpha": 0.05
    }
   ],
   "bootstrap": [
    {
     "pair": "A vs B",
-    "diff": 0.10000000000000009,
+    "diff": 0.06666666666666665,
     "lo": -0.09999999999999998,
-    "hi": 0.30000000000000004,
+    "hi": 0.2333333333333334,
+    "n_boot": 10000,
+    "seed": 0
+   },
+   {
+    "pair": "A vs C",
+    "diff": -0.16666666666666663,
+    "lo": -0.30000000000000004,
+    "hi": -0.033333333333333326,
+    "n_boot": 10000,
+    "seed": 0
+   },
+   {
+    "pair": "B vs C",
+    "diff": -0.23333333333333328,
+    "lo": -0.4,
+    "hi": -0.09999999999999998,
     "n_boot": 10000,
     "seed": 0
    }
   ],
   "equal_weight_app_accuracy": {
    "A": 0.8333333333333334,
-   "B": 0.7333333333333334
+   "B": 0.7666666666666666,
+   "C": 1.0
   }
  },
  "agreement": {
   "A vs B": {
-   "n": 300,
-   "agreement": 0.81,
-   "cohen_kappa": 0.6735457513220442
+   "n": 900,
+   "agreement": 0.8188888888888889,
+   "cohen_kappa": 0.6922089202764454
+  },
+  "A vs C": {
+   "n": 900,
+   "agreement": 0.8411111111111111,
+   "cohen_kappa": 0.723844039472922
+  },
+  "B vs C": {
+   "n": 900,
+   "agreement": 0.8677777777777778,
+   "cohen_kappa": 0.7703397299401082
+  },
+  "all_three": {
+   "n": 900,
+   "unanimous": 0.77
   }
  },
- "n_disagreements": 57,
+ "n_disagreements": 207,
  "sentiment_distribution": {
   "A": {
    "overall": {
-    "negative": 0.5667,
-    "positive": 0.29,
-    "neutral": 0.1433
+    "negative": 0.5344,
+    "positive": 0.3278,
+    "neutral": 0.1378
    },
    "by_app": {
     "Cal AI": {
-     "negative": 0.49,
-     "positive": 0.38,
-     "neutral": 0.13
+     "negative": 0.4667,
+     "positive": 0.41,
+     "neutral": 0.1233
     },
     "ESPN Fantasy": {
-     "negative": 0.77,
-     "positive": 0.14,
-     "neutral": 0.09
+     "negative": 0.7467,
+     "positive": 0.1667,
+     "neutral": 0.0867
     },
     "Snapchat": {
-     "negative": 0.44,
-     "positive": 0.35,
-     "neutral": 0.21
+     "positive": 0.4067,
+     "negative": 0.39,
+     "neutral": 0.2033
     }
    },
-   "n": 300,
+   "n": 900,
    "failed": 0
   },
   "B": {
    "overall": {
-    "negative": 0.5633,
-    "positive": 0.2467,
-    "neutral": 0.19
+    "negative": 0.5567,
+    "positive": 0.2789,
+    "neutral": 0.1644
    },
    "by_app": {
     "Cal AI": {
-     "negative": 0.45,
-     "positive": 0.33,
-     "neutral": 0.22
+     "negative": 0.4767,
+     "positive": 0.3367,
+     "neutral": 0.1867
     },
     "ESPN Fantasy": {
-     "negative": 0.73,
-     "neutral": 0.18,
-     "positive": 0.09
+     "negative": 0.7467,
+     "neutral": 0.1333,
+     "positive": 0.12
     },
     "Snapchat": {
-     "negative": 0.51,
-     "positive": 0.32,
-     "neutral": 0.17
+     "negative": 0.4467,
+     "positive": 0.38,
+     "neutral": 0.1733
     }
    },
-   "n": 300,
+   "n": 900,
+   "failed": 0
+  },
+  "C": {
+   "overall": {
+    "negative": 0.5678,
+    "positive": 0.3244,
+    "neutral": 0.1078
+   },
+   "by_app": {
+    "Cal AI": {
+     "negative": 0.49,
+     "positive": 0.4,
+     "neutral": 0.11
+    },
+    "ESPN Fantasy": {
+     "negative": 0.7733,
+     "positive": 0.15,
+     "neutral": 0.0767
+    },
+    "Snapchat": {
+     "negative": 0.44,
+     "positive": 0.4233,
+     "neutral": 0.1367
+    }
+   },
+   "n": 900,
    "failed": 0
   }
  },
@@ -430,17 +619,36 @@
    "model_loading_s": 31.38
   },
   {
+   "pipeline": "C",
+   "sample_size": 100,
+   "trials": 5,
+   "median_s": 54.597,
+   "mean_s": 57.317,
+   "min_s": 53.291,
+   "max_s": 69.464,
+   "std_s": 6.824,
+   "median_throughput": 1.832,
+   "min_throughput": 1.44,
+   "max_throughput": 1.877,
+   "median_latency_per_review_ms": 545.97,
+   "median_cost_usd": 0.09454,
+   "total_cost_usd": 0.47545,
+   "median_input_tokens": 11470.0,
+   "median_output_tokens": 7096.0,
+   "model_loading_s": 0.0
+  },
+  {
    "pipeline": "A",
    "sample_size": 300,
-   "trials": 3,
+   "trials": 5,
    "median_s": 2.782,
-   "mean_s": 2.95,
-   "min_s": 2.751,
+   "mean_s": 2.837,
+   "min_s": 2.536,
    "max_s": 3.317,
-   "std_s": 0.318,
+   "std_s": 0.288,
    "median_throughput": 107.835,
    "min_throughput": 90.455,
-   "max_throughput": 109.065,
+   "max_throughput": 118.313,
    "median_latency_per_review_ms": 9.27,
    "median_cost_usd": 0.0,
    "total_cost_usd": 0.0,
@@ -451,21 +659,97 @@
   {
    "pipeline": "B",
    "sample_size": 300,
-   "trials": 2,
-   "median_s": 634.982,
-   "mean_s": 634.982,
-   "min_s": 411.084,
+   "trials": 5,
+   "median_s": 392.638,
+   "mean_s": 477.495,
+   "min_s": 357.311,
    "max_s": 858.881,
-   "std_s": 316.64,
-   "median_throughput": 0.539,
+   "std_s": 214.241,
+   "median_throughput": 0.764,
    "min_throughput": 0.349,
-   "max_throughput": 0.73,
-   "median_latency_per_review_ms": 2116.61,
+   "max_throughput": 0.84,
+   "median_latency_per_review_ms": 1308.79,
    "median_cost_usd": 0.0,
    "total_cost_usd": 0.0,
-   "median_input_tokens": 30818.0,
-   "median_output_tokens": 26286.0,
+   "median_input_tokens": 30917.0,
+   "median_output_tokens": 27015.0,
    "model_loading_s": 31.38
+  },
+  {
+   "pipeline": "C",
+   "sample_size": 300,
+   "trials": 5,
+   "median_s": 180.878,
+   "mean_s": 183.678,
+   "min_s": 178.445,
+   "max_s": 190.851,
+   "std_s": 5.243,
+   "median_throughput": 1.659,
+   "min_throughput": 1.572,
+   "max_throughput": 1.681,
+   "median_latency_per_review_ms": 602.93,
+   "median_cost_usd": 0.33704,
+   "total_cost_usd": 1.68594,
+   "median_input_tokens": 35397.0,
+   "median_output_tokens": 26412.0,
+   "model_loading_s": 0.0
+  },
+  {
+   "pipeline": "A",
+   "sample_size": 900,
+   "trials": 1,
+   "median_s": 8.712,
+   "mean_s": 8.712,
+   "min_s": 8.712,
+   "max_s": 8.712,
+   "std_s": 0.0,
+   "median_throughput": 103.303,
+   "min_throughput": 103.303,
+   "max_throughput": 103.303,
+   "median_latency_per_review_ms": 9.68,
+   "median_cost_usd": 0.0,
+   "total_cost_usd": 0.0,
+   "median_input_tokens": 0.0,
+   "median_output_tokens": 0.0,
+   "model_loading_s": 12.98
+  },
+  {
+   "pipeline": "B",
+   "sample_size": 900,
+   "trials": 1,
+   "median_s": 1179.255,
+   "mean_s": 1179.255,
+   "min_s": 1179.255,
+   "max_s": 1179.255,
+   "std_s": 0.0,
+   "median_throughput": 0.763,
+   "min_throughput": 0.763,
+   "max_throughput": 0.763,
+   "median_latency_per_review_ms": 1310.28,
+   "median_cost_usd": 0.0,
+   "total_cost_usd": 0.0,
+   "median_input_tokens": 98227.0,
+   "median_output_tokens": 83332.0,
+   "model_loading_s": 0.44
+  },
+  {
+   "pipeline": "C",
+   "sample_size": 900,
+   "trials": 2,
+   "median_s": 472.45,
+   "mean_s": 472.45,
+   "min_s": 470.046,
+   "max_s": 474.854,
+   "std_s": 3.4,
+   "median_throughput": 1.905,
+   "min_throughput": 1.895,
+   "max_throughput": 1.915,
+   "median_latency_per_review_ms": 524.94,
+   "median_cost_usd": 0.9039,
+   "total_cost_usd": 1.80779,
+   "median_input_tokens": 103214.0,
+   "median_output_tokens": 69102.0,
+   "model_loading_s": 0.0
   }
  ],
  "stages": [
@@ -482,8 +766,16 @@
    "sample_size": 300,
    "preprocessing": 0.0004,
    "sentiment_inference": 1.2139,
-   "embedding": 1.4532,
-   "theme_discovery": 0.0824
+   "embedding": 1.4663,
+   "theme_discovery": 0.079
+  },
+  {
+   "pipeline": "A",
+   "sample_size": 900,
+   "preprocessing": 0.0008,
+   "sentiment_inference": 3.2761,
+   "embedding": 4.9314,
+   "theme_discovery": 0.5019
   },
   {
    "pipeline": "B",
@@ -497,9 +789,41 @@
    "pipeline": "B",
    "sample_size": 300,
    "preprocessing": 0.0,
-   "sentiment_inference": 165.50365,
+   "sentiment_inference": 108.8689,
    "embedding": null,
-   "theme_discovery": 469.47775
+   "theme_discovery": 279.2633
+  },
+  {
+   "pipeline": "B",
+   "sample_size": 900,
+   "preprocessing": 0.0,
+   "sentiment_inference": 279.2506,
+   "embedding": null,
+   "theme_discovery": 900.004
+  },
+  {
+   "pipeline": "C",
+   "sample_size": 100,
+   "preprocessing": 0.0,
+   "sentiment_inference": 15.87,
+   "embedding": null,
+   "theme_discovery": 38.9012
+  },
+  {
+   "pipeline": "C",
+   "sample_size": 300,
+   "preprocessing": 0.0,
+   "sentiment_inference": 45.2942,
+   "embedding": null,
+   "theme_discovery": 135.8143
+  },
+  {
+   "pipeline": "C",
+   "sample_size": 900,
+   "preprocessing": 0.0,
+   "sentiment_inference": 144.06455,
+   "embedding": null,
+   "theme_discovery": 328.38435
   }
  ],
  "resources": [
@@ -508,8 +832,8 @@
    "python_peak_rss_mb": 3040.5,
    "ollama_peak_rss_mb": null,
    "combined_local_peak_rss_mb": 3040.5,
-   "torch_peak_allocated_mb": 1749.7,
-   "gpu_device_peak_used_mb": 7483.0,
+   "torch_peak_allocated_mb": 1931.6,
+   "gpu_device_peak_used_mb": 7821.0,
    "gpu_device_baseline_mb": 7483.0,
    "python_mean_cpu_pct": 105.6,
    "ollama_mean_cpu_pct": null,
@@ -517,41 +841,66 @@
   },
   {
    "pipeline": "B",
-   "python_peak_rss_mb": 2928.3,
-   "ollama_peak_rss_mb": 103.8,
-   "combined_local_peak_rss_mb": 3010.4,
+   "python_peak_rss_mb": 3036.2,
+   "ollama_peak_rss_mb": 106.5,
+   "combined_local_peak_rss_mb": 3142.7,
    "torch_peak_allocated_mb": 1621.2,
-   "gpu_device_peak_used_mb": 7483.0,
-   "gpu_device_baseline_mb": 7483.0,
+   "gpu_device_peak_used_mb": 7828.0,
+   "gpu_device_baseline_mb": 7821.0,
    "python_mean_cpu_pct": 11.2,
    "ollama_mean_cpu_pct": 4.3,
    "system_mean_cpu_pct": 92.0
+  },
+  {
+   "pipeline": "C",
+   "python_peak_rss_mb": 696.6,
+   "ollama_peak_rss_mb": null,
+   "combined_local_peak_rss_mb": 696.6,
+   "torch_peak_allocated_mb": 0.0,
+   "gpu_device_peak_used_mb": 7823.0,
+   "gpu_device_baseline_mb": 7821.0,
+   "python_mean_cpu_pct": 11.9,
+   "ollama_mean_cpu_pct": null,
+   "system_mean_cpu_pct": 46.5
   }
  ],
  "reliability": [
   {
    "pipeline": "A",
-   "runs": 8,
-   "predictions": 1400,
+   "runs": 11,
+   "predictions": 2900,
    "failures": 0,
    "calls": 0,
    "failed_calls": 0,
    "retries": 0,
    "invalid_outputs": 0,
-   "mean_unassigned": 0.36125,
+   "mean_unassigned": 0.39666666666666667,
    "budget_stops": 0,
    "completion_rate": 1.0
   },
   {
    "pipeline": "B",
-   "runs": 7,
-   "predictions": 1100,
+   "runs": 11,
+   "predictions": 2900,
    "failures": 0,
-   "calls": 94,
+   "calls": 247,
+   "failed_calls": 1,
+   "retries": 3,
+   "invalid_outputs": 0,
+   "mean_unassigned": 0.0008080808080808081,
+   "budget_stops": 0,
+   "completion_rate": 1.0
+  },
+  {
+   "pipeline": "C",
+   "runs": 12,
+   "predictions": 3800,
+   "failures": 0,
+   "calls": 319,
    "failed_calls": 0,
    "retries": 0,
    "invalid_outputs": 0,
-   "mean_unassigned": 0.0,
+   "mean_unassigned": 0.010092592592592592,
    "budget_stops": 0,
    "completion_rate": 1.0
   }
@@ -563,7 +912,7 @@
     "identical_label_share": 1.0
    },
    "300": {
-    "trials": 3,
+    "trials": 5,
     "identical_label_share": 1.0
    }
   },
@@ -573,16 +922,30 @@
     "identical_label_share": 1.0
    },
    "300": {
-    "trials": 2,
+    "trials": 5,
     "identical_label_share": 1.0
+   }
+  },
+  "C": {
+   "100": {
+    "trials": 5,
+    "identical_label_share": 0.97
+   },
+   "300": {
+    "trials": 5,
+    "identical_label_share": 0.98
+   },
+   "900": {
+    "trials": 2,
+    "identical_label_share": 0.9889
    }
   }
  },
  "costs": {
   "A": {
-   "basis_sample_size": 300,
+   "basis_sample_size": 900,
    "api_usd_per_review": 0.0,
-   "electricity_usd_per_review_assumed": 5.3e-08,
+   "electricity_usd_per_review_assumed": 5.5e-08,
    "api_projection": {
     "per_1": 0.0,
     "per_100": 0.0,
@@ -595,7 +958,7 @@
     "per_100": 0.0,
     "per_1,000": 0.0001,
     "per_10,000": 0.0005,
-    "per_100,000": 0.0053
+    "per_100,000": 0.0055
    },
    "assumptions": {
     "watts": 120.0,
@@ -603,9 +966,9 @@
    }
   },
   "B": {
-   "basis_sample_size": 300,
+   "basis_sample_size": 900,
    "api_usd_per_review": 0.0,
-   "electricity_usd_per_review_assumed": 1.1994e-05,
+   "electricity_usd_per_review_assumed": 7.425e-06,
    "api_projection": {
     "per_1": 0.0,
     "per_100": 0.0,
@@ -615,65 +978,120 @@
    },
    "electricity_projection_assumed": {
     "per_1": 0.0,
-    "per_100": 0.0012,
-    "per_1,000": 0.012,
-    "per_10,000": 0.1199,
-    "per_100,000": 1.1994
+    "per_100": 0.0007,
+    "per_1,000": 0.0074,
+    "per_10,000": 0.0742,
+    "per_100,000": 0.7425
    },
    "assumptions": {
     "watts": 120.0,
     "usd_per_kwh": 0.17
    }
+  },
+  "C": {
+   "basis_sample_size": 900,
+   "api_usd_per_review": 0.0010043,
+   "electricity_usd_per_review_assumed": 0.0,
+   "api_projection": {
+    "per_1": 0.001,
+    "per_100": 0.1004,
+    "per_1,000": 1.0043,
+    "per_10,000": 10.0433,
+    "per_100,000": 100.4333
+   },
+   "electricity_projection_assumed": {
+    "per_1": 0.0,
+    "per_100": 0.0,
+    "per_1,000": 0.0,
+    "per_10,000": 0.0,
+    "per_100,000": 0.0
+   },
+   "assumptions": {
+    "pricing_date": "2026-12-03",
+    "pricing": {
+     "input": 2.0,
+     "output": 10.0,
+     "cache_read": 0.1,
+     "cache_write": 2.5
+    }
+   }
   }
  },
  "effects": {
   "accuracy_pp": {
-   "A - B": 10.0
+   "A - B": 6.7,
+   "A - C": -16.7,
+   "B - C": -23.3
   },
   "throughput_ratio": {
    "100": {
-    "A / B": 69.54
+    "A / B": 69.54,
+    "A / C": 30.52,
+    "B / C": 0.44
    },
    "300": {
-    "A / B": 200.06
+    "A / B": 141.15,
+    "A / C": 65.0,
+    "B / C": 0.46
+   },
+   "900": {
+    "A / B": 135.39,
+    "A / C": 54.23,
+    "B / C": 0.4
    }
   },
   "speed_multiplier": {
    "100": {
-    "A faster than B by": 69.55
+    "A faster than B by": 69.55,
+    "A faster than C by": 30.54,
+    "B faster than C by": 0.44
    },
    "300": {
-    "A faster than B by": 228.25
+    "A faster than B by": 141.14,
+    "A faster than C by": 65.02,
+    "B faster than C by": 0.46
+   },
+   "900": {
+    "A faster than B by": 135.36,
+    "A faster than C by": 54.23,
+    "B faster than C by": 0.4
    }
   },
-  "cost_ratio": {},
+  "cost_ratio": {
+   "C api / A electricity (assumed)": 18260.0,
+   "C api / B electricity (assumed)": 135.3
+  },
   "memory": {
    "A": {
     "combined_local_peak_rss_mb": 3040.5,
-    "gpu_device_peak_used_mb": 7483.0
+    "gpu_device_peak_used_mb": 7821.0
    },
    "B": {
-    "combined_local_peak_rss_mb": 3010.4,
-    "gpu_device_peak_used_mb": 7483.0
+    "combined_local_peak_rss_mb": 3142.7,
+    "gpu_device_peak_used_mb": 7828.0
+   },
+   "C": {
+    "combined_local_peak_rss_mb": 696.6,
+    "gpu_device_peak_used_mb": 7823.0
    }
   }
  },
  "hypotheses": {
   "H1": {
-   "status": "Pending",
-   "basis": "Needs human labels (30/30) and Pipeline C predictions."
+   "status": "Inconclusive",
+   "basis": "C has the highest accuracy (100.0%), but it is not significantly better than every alternative at n=30: vs A: Holm p=0.125 (not significant); vs B: Holm p=0.047 (significant)."
   },
   "H2": {
    "status": "Supported",
-   "basis": "A's slowest trial beat the other pipeline's fastest trial in 2/2 size-by-pipeline comparisons (median throughput reported in the timing table)."
+   "basis": "A's slowest trial beat the other pipeline's fastest trial in 6/6 size-by-pipeline comparisons (median throughput reported in the timing table)."
   },
   "H3": {
    "status": "Supported",
-   "basis": "A estimated marginal cost $5.30e-08/review (assumed 120.0 W, $0.17/kWh) vs B $1.20e-05/review. Local values are estimates from assumed power draw; C is measured token usage x list price."
+   "basis": "A estimated marginal cost $5.50e-08/review (assumed 120.0 W, $0.17/kWh) vs B $7.43e-06/review, C $1.00e-03/review. Local values are estimates from assumed power draw; C is measured token usage x list price."
   },
   "H4": {
-   "status": "Not supported (exploratory)",
-   "basis": "On 11 hard human-labeled cases (human=neutral OR star/label conflict OR pipelines disagree): A 55%, B 27%. Too few cases for inferential claims."
+   "status": "Inconclusive",
+   "basis": "On 9 hard human-labeled cases (human=neutral OR star/label conflict OR pipelines disagree): A 44%, B 22%, C 100%. Too few cases for inferential claims."
   },
   "H5": {
    "status": "Inconclusive",
@@ -685,67 +1103,115 @@
    "cal_ai": {
     "n_reviews": 300,
     "n_themes": 4,
-    "coverage": 0.17333333333333334,
-    "unassigned_pct": 0.8266666666666667,
-    "median_theme_size": 11.0,
-    "largest_theme_share": 0.08333333333333333,
+    "coverage": 0.48333333333333334,
+    "unassigned_pct": 0.5166666666666666,
+    "median_theme_size": 32.5,
+    "largest_theme_share": 0.21333333333333335,
     "sizes": [
-     25,
-     13,
-     9,
-     5
+     64,
+     35,
+     30,
+     16
     ]
    },
    "espn_fantasy": {
     "n_reviews": 300,
-    "n_themes": 6,
-    "coverage": 0.23333333333333334,
-    "unassigned_pct": 0.7666666666666666,
-    "median_theme_size": 9.5,
-    "largest_theme_share": 0.09333333333333334,
+    "n_themes": 5,
+    "coverage": 0.43,
+    "unassigned_pct": 0.5700000000000001,
+    "median_theme_size": 17.0,
+    "largest_theme_share": 0.14,
     "sizes": [
-     28,
-     13,
-     11,
-     8,
-     6,
-     4
+     42,
+     42,
+     17,
+     15,
+     13
     ]
    },
    "snapchat": {
     "n_reviews": 300,
-    "n_themes": 5,
-    "coverage": 0.14666666666666667,
-    "unassigned_pct": 0.8533333333333333,
-    "median_theme_size": 9.0,
-    "largest_theme_share": 0.04,
+    "n_themes": 6,
+    "coverage": 0.3466666666666667,
+    "unassigned_pct": 0.6533333333333333,
+    "median_theme_size": 17.5,
+    "largest_theme_share": 0.08333333333333333,
     "sizes": [
+     25,
+     20,
+     19,
+     16,
      12,
-     10,
-     9,
-     8,
-     5
+     12
     ]
    }
   },
   "B": {
    "cal_ai": {
     "n_reviews": 300,
-    "n_themes": 13,
-    "coverage": 0.3333333333333333,
-    "unassigned_pct": 0.6666666666666667,
+    "n_themes": 61,
+    "coverage": 0.9966666666666667,
+    "unassigned_pct": 0.0033333333333332993,
     "median_theme_size": 2.0,
-    "largest_theme_share": 0.14666666666666667,
+    "largest_theme_share": 0.13333333333333333,
     "sizes": [
-     44,
+     40,
+     25,
+     22,
+     21,
      20,
-     9,
-     9,
+     15,
+     15,
+     12,
+     10,
+     8,
+     6,
+     6,
+     5,
      4,
      4,
+     4,
+     4,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
      2,
      2,
      2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -754,61 +1220,128 @@
    },
    "espn_fantasy": {
     "n_reviews": 300,
-    "n_themes": 12,
-    "coverage": 0.3333333333333333,
-    "unassigned_pct": 0.6666666666666667,
-    "median_theme_size": 8.5,
-    "largest_theme_share": 0.06,
+    "n_themes": 22,
+    "coverage": 0.9966666666666667,
+    "unassigned_pct": 0.0033333333333332993,
+    "median_theme_size": 6.0,
+    "largest_theme_share": 0.26666666666666666,
     "sizes": [
-     18,
+     80,
+     52,
+     44,
+     21,
+     20,
      14,
-     14,
-     11,
      10,
-     10,
-     7,
+     8,
+     8,
      6,
-     4,
+     6,
+     6,
+     5,
+     3,
+     3,
+     3,
      3,
      2,
+     2,
+     1,
+     1,
      1
     ]
    },
    "snapchat": {
     "n_reviews": 300,
-    "n_themes": 27,
-    "coverage": 0.3333333333333333,
-    "unassigned_pct": 0.6666666666666667,
-    "median_theme_size": 1.0,
-    "largest_theme_share": 0.09666666666666666,
+    "n_themes": 14,
+    "coverage": 0.98,
+    "unassigned_pct": 0.020000000000000018,
+    "median_theme_size": 12.5,
+    "largest_theme_share": 0.3433333333333333,
     "sizes": [
-     29,
+     103,
+     52,
+     27,
+     18,
+     16,
+     15,
+     13,
+     12,
+     11,
+     11,
+     7,
+     5,
+     3,
+     1
+    ]
+   }
+  },
+  "C": {
+   "cal_ai": {
+    "n_reviews": 300,
+    "n_themes": 12,
+    "coverage": 0.9933333333333333,
+    "unassigned_pct": 0.00666666666666671,
+    "median_theme_size": 18.0,
+    "largest_theme_share": 0.20666666666666667,
+    "sizes": [
+     62,
+     51,
+     39,
+     38,
+     32,
+     20,
+     16,
      14,
      10,
-     6,
+     8,
      5,
+     3
+    ]
+   },
+   "espn_fantasy": {
+    "n_reviews": 300,
+    "n_themes": 13,
+    "coverage": 0.9866666666666667,
+    "unassigned_pct": 0.013333333333333308,
+    "median_theme_size": 12.0,
+    "largest_theme_share": 0.26,
+    "sizes": [
+     78,
+     39,
+     36,
+     32,
+     30,
+     23,
+     12,
+     12,
+     11,
+     10,
+     6,
      4,
-     3,
-     3,
-     3,
-     3,
-     3,
-     2,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
+     3
+    ]
+   },
+   "snapchat": {
+    "n_reviews": 300,
+    "n_themes": 13,
+    "coverage": 0.9766666666666667,
+    "unassigned_pct": 0.023333333333333317,
+    "median_theme_size": 14.0,
+    "largest_theme_share": 0.28,
+    "sizes": [
+     84,
+     41,
+     30,
+     29,
+     20,
+     19,
+     14,
+     12,
+     12,
+     11,
+     8,
+     7,
+     6
     ]
    }
   }
@@ -816,31 +1349,98 @@
  "theme_agreement": {
   "cal_ai": {
    "A vs B": {
-    "ari_all": 0.5006954006504473,
-    "nmi_all": 0.41077135237417833,
-    "n_both_assigned": 52,
-    "ari_both_assigned": 0.3461553924779881
+    "ari_all": 0.002619814620895828,
+    "nmi_all": 0.22992008754798374,
+    "n_both_assigned": 145,
+    "ari_both_assigned": 0.06553360591527542
+   },
+   "A vs C": {
+    "ari_all": 0.11832462505813296,
+    "nmi_all": 0.34398604438218305,
+    "n_both_assigned": 144,
+    "ari_both_assigned": 0.4891386994700826
+   },
+   "B vs C": {
+    "ari_all": 0.1030077344113821,
+    "nmi_all": 0.45212889280725393,
+    "n_both_assigned": 297,
+    "ari_both_assigned": 0.10497171664283078
    }
   },
   "espn_fantasy": {
    "A vs B": {
-    "ari_all": 0.6830016532010406,
-    "nmi_all": 0.46982001912947857,
-    "n_both_assigned": 70,
-    "ari_both_assigned": 0.09205054543262953
+    "ari_all": 0.024123400625956113,
+    "nmi_all": 0.1786291532280203,
+    "n_both_assigned": 129,
+    "ari_both_assigned": 0.09747558286654422
+   },
+   "A vs C": {
+    "ari_all": 0.04797177371594762,
+    "nmi_all": 0.24299776989490876,
+    "n_both_assigned": 128,
+    "ari_both_assigned": 0.21171427498967757
+   },
+   "B vs C": {
+    "ari_all": 0.2424266555465283,
+    "nmi_all": 0.4384552590514594,
+    "n_both_assigned": 296,
+    "ari_both_assigned": 0.2401188770060314
    }
   },
   "snapchat": {
    "A vs B": {
-    "ari_all": 0.4400342514060662,
-    "nmi_all": 0.3682933561993664,
-    "n_both_assigned": 44,
-    "ari_both_assigned": 0.09573351313060621
+    "ari_all": -0.028302111428196122,
+    "nmi_all": 0.18343426113690856,
+    "n_both_assigned": 104,
+    "ari_both_assigned": 0.1795456030876768
+   },
+   "A vs C": {
+    "ari_all": -0.022280897847448213,
+    "nmi_all": 0.28312682589902644,
+    "n_both_assigned": 104,
+    "ari_both_assigned": 0.42464360827618003
+   },
+   "B vs C": {
+    "ari_all": 0.29500200522283615,
+    "nmi_all": 0.4180418920156629,
+    "n_both_assigned": 288,
+    "ari_both_assigned": 0.3048707673811011
    }
   }
  },
- "hosted_spend_total_usd": 0.0,
- "uncompleted": [],
+ "hosted_spend_total_usd": 3.9692,
+ "uncompleted": [
+  {
+   "pipeline": "A",
+   "sample_size": 900,
+   "trial": 2,
+   "reason": "not completed (host ran out of memory / spend cap)"
+  },
+  {
+   "pipeline": "A",
+   "sample_size": 900,
+   "trial": 3,
+   "reason": "not completed (host ran out of memory / spend cap)"
+  },
+  {
+   "pipeline": "B",
+   "sample_size": 900,
+   "trial": 2,
+   "reason": "not completed (host ran out of memory / spend cap)"
+  },
+  {
+   "pipeline": "B",
+   "sample_size": 900,
+   "trial": 3,
+   "reason": "not completed (host ran out of memory / spend cap)"
+  },
+  {
+   "pipeline": "C",
+   "sample_size": 900,
+   "trial": 3,
+   "reason": "not completed (host ran out of memory / spend cap)"
+  }
+ ],
  "hardware": {
   "os": "Windows 11 (10.0.26300)",
   "machine": "AMD64",
@@ -849,7 +1449,7 @@
   "cpu_physical_cores": 8,
   "cpu_logical_cores": 16,
   "ram_gb": 31.7,
-  "disk_free_gb": 503.6,
+  "disk_free_gb": 499.0,
   "torch_cuda": true,
   "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
   "gpu_vram_gb": 8.0,
@@ -863,6 +1463,10 @@
   "B": {
    "exact_model_identifier": "qwen3:4b (digest 359d7dd4bcda)",
    "quantization": "Q4_K_M"
+  },
+  "C": {
+   "exact_model_identifier": "claude-sonnet-5-5",
+   "quantization": "n/a (provider-hosted)"
   }
  },
  "pricing": {
@@ -913,25 +1517,103 @@
     "top": [
      {
       "rank": 1,
-      "theme_name": "Meal / calories / food",
-      "score": 59.11,
-      "n_reviews": 9,
-      "share": 0.03,
-      "negativity": 0.8888888888888888,
-      "recency": 0.6666666666666666,
-      "frequency": 0.36,
-      "n_negative": 8,
-      "n_neutral": 1,
+      "theme_name": "Pay / free trial / money",
+      "score": 54.27,
+      "n_reviews": 30,
+      "share": 0.1,
+      "negativity": 0.6666666666666666,
+      "recency": 0.5,
+      "frequency": 0.46875,
+      "n_negative": 20,
+      "n_neutral": 10,
       "n_positive": 0,
+      "keywords": [
+       "pay",
+       "free trial",
+       "money",
+       "info",
+       "questions",
+       "sign"
+      ],
+      "description": "Statistical cluster of 30 reviews; top terms: pay, free trial, money, info, questions, sign",
+      "quotes": [
+       {
+        "id": "cal-668e42b670",
+        "text": "I wasnt told before that I needed to pay to use the app.",
+        "date": "2026-06-26"
+       },
+       {
+        "id": "cal-179e0d55ad",
+        "text": "they don't tell you you have to pay. stop wasting my time.",
+        "date": "2026-09-22"
+       },
+       {
+        "id": "cal-a204d7edc1",
+        "text": "makes you go through a whole process then tells you you have to pay",
+        "date": "2026-01-14"
+       }
+      ]
+     },
+     {
+      "rank": 2,
+      "theme_name": "Used / good / best",
+      "score": 51.02,
+      "n_reviews": 64,
+      "share": 0.21333333333333335,
+      "negativity": 0.015625,
+      "recency": 0.03125,
+      "frequency": 1.0,
+      "n_negative": 1,
+      "n_neutral": 5,
+      "n_positive": 58,
+      "keywords": [
+       "used",
+       "good",
+       "best",
+       "haven't",
+       "useful",
+       "helpful"
+      ],
+      "description": "Statistical cluster of 64 reviews; top terms: used, good, best, haven't, useful, helpful",
+      "quotes": [
+       {
+        "id": "cal-e9add3b1e8",
+        "text": "very nice worth it",
+        "date": "2026-04-09"
+       },
+       {
+        "id": "cal-0ac0c61f63",
+        "text": "I thinks it's good for me and you",
+        "date": "2026-01-13"
+       },
+       {
+        "id": "cal-f93c650d48",
+        "text": "that is very helpful",
+        "date": "2026-01-16"
+       }
+      ]
+     },
+     {
+      "rank": 3,
+      "theme_name": "Meal / calories / add",
+      "score": 49.69,
+      "n_reviews": 16,
+      "share": 0.05333333333333334,
+      "negativity": 0.875,
+      "recency": 0.4375,
+      "frequency": 0.25,
+      "n_negative": 14,
+      "n_neutral": 0,
+      "n_positive": 2,
       "keywords": [
        "meal",
        "calories",
-       "food",
        "add",
-       "correctly",
-       "work"
+       "food",
+       "crashing",
+       "said"
       ],
-      "description": "Statistical cluster of 9 reviews; top terms: meal, calories, food, add, correctly, work",
+      "description": "Statistical cluster of 16 reviews; top terms: meal, calories, add, food, crashing, said",
       "quotes": [
        {
         "id": "cal-1bad384577",
@@ -939,131 +1621,53 @@
         "date": "2026-09-18"
        },
        {
-        "id": "cal-a4441fafc1",
-        "text": "it keeps changing the calorie count for the day without prompting. sometimes it gets stuck adding food",
-        "date": "2026-07-26"
-       },
-       {
         "id": "cal-b8486a1417",
         "text": "Does not calculate calories correctly. Showed calorie totals over the daily goal even though the food scanned in did not reflect that. Constantly having to re-adjust meals because for some reason it would reset each ingredient to a full serving. Clunky design that does not flow.\u2026",
         "date": "2026-09-09"
-       }
-      ]
-     },
-     {
-      "rank": 2,
-      "theme_name": "Best / free trial / trusting",
-      "score": 58.0,
-      "n_reviews": 25,
-      "share": 0.08333333333333333,
-      "negativity": 0.16,
-      "recency": 0.16,
-      "frequency": 1.0,
-      "n_negative": 4,
-      "n_neutral": 2,
-      "n_positive": 19,
-      "keywords": [
-       "best",
-       "free trial",
-       "trusting",
-       "good trying",
-       "easy",
-       "think"
-      ],
-      "description": "Statistical cluster of 25 reviews; top terms: best, free trial, trusting, good trying, easy, think",
-      "quotes": [
-       {
-        "id": "cal-70f381da59",
-        "text": "Is good at all!.",
-        "date": "2026-01-25"
        },
        {
-        "id": "cal-493c0a2881",
-        "text": "so good trying it right now",
-        "date": "2026-02-28"
-       },
-       {
-        "id": "cal-fc9e87da1c",
-        "text": "i am trusting this and it does what i want",
-        "date": "2026-02-20"
-       }
-      ]
-     },
-     {
-      "rank": 3,
-      "theme_name": "Pay / yearly / money",
-      "score": 47.0,
-      "n_reviews": 5,
-      "share": 0.016666666666666666,
-      "negativity": 0.8,
-      "recency": 0.6,
-      "frequency": 0.2,
-      "n_negative": 4,
-      "n_neutral": 1,
-      "n_positive": 0,
-      "keywords": [
-       "pay",
-       "yearly",
-       "money",
-       "free",
-       "you've avail",
-       "auto"
-      ],
-      "description": "Statistical cluster of 5 reviews; top terms: pay, yearly, money, free, you've avail, auto",
-      "quotes": [
-       {
-        "id": "cal-a204d7edc1",
-        "text": "makes you go through a whole process then tells you you have to pay",
-        "date": "2026-01-14"
-       },
-       {
-        "id": "cal-289535aed9",
-        "text": "you have to put in your credit card info to use the app, even if trying for free scummy practice to capture payment in hopes you will forget to cancel the trial",
-        "date": "2026-10-22"
-       },
-       {
-        "id": "cal-b5f6199eb1",
-        "text": "auto pays yearly without any permission, you'll just get notified thru gmail that you've avail yearly plan.",
-        "date": "2026-07-23"
+        "id": "cal-a4441fafc1",
+        "text": "it keeps changing the calorie count for the day without prompting. sometimes it gets stuck adding food",
+        "date": "2026-07-26"
        }
       ]
      },
      {
       "rank": 4,
-      "theme_name": "Weight / lose / calories",
-      "score": 35.23,
-      "n_reviews": 13,
-      "share": 0.043333333333333335,
-      "negativity": 0.23076923076923078,
-      "recency": 0.07692307692307693,
-      "frequency": 0.52,
-      "n_negative": 3,
-      "n_neutral": 4,
-      "n_positive": 6,
+      "theme_name": "Weight / lose / loss",
+      "score": 30.63,
+      "n_reviews": 35,
+      "share": 0.11666666666666667,
+      "negativity": 0.05714285714285714,
+      "recency": 0.08571428571428572,
+      "frequency": 0.546875,
+      "n_negative": 2,
+      "n_neutral": 7,
+      "n_positive": 26,
       "keywords": [
        "weight",
        "lose",
-       "calories",
+       "loss",
        "gain",
-       "health",
-       "loss"
+       "set",
+       "losing"
       ],
-      "description": "Statistical cluster of 13 reviews; top terms: weight, lose, calories, gain, health, loss",
+      "description": "Statistical cluster of 35 reviews; top terms: weight, lose, loss, gain, set, losing",
       "quotes": [
-       {
-        "id": "cal-f42344c5fe",
-        "text": "I think cal Al is very big help for me to gain my weight loss",
-        "date": "2026-01-17"
-       },
        {
         "id": "cal-fc23769a03",
         "text": "great app helped me lose weight",
         "date": "2026-02-10"
        },
        {
-        "id": "cal-7333457b6e",
-        "text": "I happy to lose weight \ud83d\ude0e",
-        "date": "2026-02-24"
+        "id": "cal-446a75a167",
+        "text": "this is good app If u want to lose weight and I recommend it",
+        "date": "2026-01-29"
+       },
+       {
+        "id": "cal-90b09fc34f",
+        "text": "It is a very Good app they help me to lose weight in 1 month",
+        "date": "2026-03-01"
        }
       ]
      }
@@ -1074,22 +1678,22 @@
      "recency": 0.15
     },
     "has_dates": true,
-    "unassigned_share": 0.8266666666666667,
+    "unassigned_share": 0.5166666666666667,
     "sensitivity": [
      {
-      "theme_name": "Meal / calories / food",
+      "theme_name": "Pay / free trial / money",
       "Baseline": 1,
       "Demand-driven": 2,
-      "Dissatisfaction-driven": 1,
+      "Dissatisfaction-driven": 2,
       "Emerging-issue-driven": 1,
       "Equal-weight": 1,
-      "avg_rank": 1.2,
+      "avg_rank": 1.4,
       "rank_range": 1,
       "top3_count": 5,
       "top3_share": 1.0
      },
      {
-      "theme_name": "Best / free trial / trusting",
+      "theme_name": "Used / good / best",
       "Baseline": 2,
       "Demand-driven": 1,
       "Dissatisfaction-driven": 3,
@@ -1101,19 +1705,19 @@
       "top3_share": 1.0
      },
      {
-      "theme_name": "Pay / yearly / money",
+      "theme_name": "Meal / calories / add",
       "Baseline": 3,
       "Demand-driven": 4,
-      "Dissatisfaction-driven": 2,
+      "Dissatisfaction-driven": 1,
       "Emerging-issue-driven": 2,
       "Equal-weight": 2,
-      "avg_rank": 2.6,
-      "rank_range": 2,
+      "avg_rank": 2.4,
+      "rank_range": 3,
       "top3_count": 4,
       "top3_share": 0.8
      },
      {
-      "theme_name": "Weight / lose / calories",
+      "theme_name": "Weight / lose / loss",
       "Baseline": 4,
       "Demand-driven": 3,
       "Dissatisfaction-driven": 4,
@@ -1160,8 +1764,8 @@
        "kendall_tau": 0.333
       },
       "Dissatisfaction-driven": {
-       "spearman_rho": 0.8,
-       "kendall_tau": 0.667
+       "spearman_rho": 0.4,
+       "kendall_tau": 0.333
       },
       "Emerging-issue-driven": {
        "spearman_rho": 0.8,
@@ -1173,11 +1777,11 @@
       }
      },
      "baseline_top3_always_top3": 2,
-     "max_rank_range": 2,
-     "mean_rank_range": 1.5,
+     "max_rank_range": 3,
+     "mean_rank_range": 1.75,
      "stable_leaders": [
-      "Meal / calories / food",
-      "Best / free trial / trusting"
+      "Pay / free trial / money",
+      "Used / good / best"
      ]
     }
    },
@@ -1185,235 +1789,196 @@
     "top": [
      {
       "rank": 1,
-      "theme_name": "Fantasy / nfl / football",
-      "score": 76.96,
-      "n_reviews": 28,
-      "share": 0.09333333333333334,
-      "negativity": 0.6785714285714286,
-      "recency": 0.21428571428571427,
+      "theme_name": "Fantasy / nfl / espn",
+      "score": 77.5,
+      "n_reviews": 42,
+      "share": 0.14,
+      "negativity": 0.7142857142857143,
+      "recency": 0.16666666666666666,
       "frequency": 1.0,
-      "n_negative": 19,
-      "n_neutral": 6,
-      "n_positive": 3,
+      "n_negative": 30,
+      "n_neutral": 7,
+      "n_positive": 5,
       "keywords": [
        "fantasy",
        "nfl",
-       "football",
-       "team",
        "espn",
-       "better"
+       "football",
+       "league",
+       "available"
       ],
-      "description": "Statistical cluster of 28 reviews; top terms: fantasy, nfl, football, team, espn, better",
+      "description": "Statistical cluster of 42 reviews; top terms: fantasy, nfl, espn, football, league, available",
       "quotes": [
+       {
+        "id": "esp-c1c3f1b1a5",
+        "text": "the layout is trash compared to the NFL Fantasy app",
+        "date": "2026-09-10"
+       },
+       {
+        "id": "esp-92d4572a67",
+        "text": "clunky and non obvious compared to NFL fantasy, and too focused on pushing the extras and ads.",
+        "date": "2026-09-18"
+       },
        {
         "id": "esp-93f6bf499d",
         "text": "Would have preferred they didn't merge NFL Fantasy and this app. NFL was much easier to navigate.",
         "date": "2026-09-23"
-       },
-       {
-        "id": "esp-e4ff4f80ac",
-        "text": "Not as user-friendly as the NFL fantasy site was.",
-        "date": "2026-09-15"
-       },
-       {
-        "id": "esp-37ef64f626",
-        "text": "made me switch to this trash app from nfl fantasy. layout is trash. hard to navigate. stats are not as conveniently displayed this app sucks!!",
-        "date": "2026-09-22"
        }
       ]
      },
      {
       "rank": 2,
-      "theme_name": "Load / work / fails",
-      "score": 60.1,
-      "n_reviews": 11,
-      "share": 0.03666666666666667,
+      "theme_name": "Far / old / basic",
+      "score": 75.95,
+      "n_reviews": 42,
+      "share": 0.14,
+      "negativity": 0.6190476190476191,
+      "recency": 0.2857142857142857,
+      "frequency": 1.0,
+      "n_negative": 26,
+      "n_neutral": 4,
+      "n_positive": 12,
+      "keywords": [
+       "far",
+       "old",
+       "basic",
+       "easy",
+       "worst",
+       "navigate sucks"
+      ],
+      "description": "Statistical cluster of 42 reviews; top terms: far, old, basic, easy, worst, navigate sucks",
+      "quotes": [
+       {
+        "id": "esp-a66641369a",
+        "text": "this feels like an after thought. a lot of basic improvements are needed.",
+        "date": "2026-09-10"
+       },
+       {
+        "id": "esp-987622f98c",
+        "text": "Pretty solid so far",
+        "date": "2026-09-23"
+       },
+       {
+        "id": "esp-a15c78e33c",
+        "text": "Too complicated, absolute junk.",
+        "date": "2026-10-15"
+       }
+      ]
+     },
+     {
+      "rank": 3,
+      "theme_name": "Load / work / won't",
+      "score": 59.65,
+      "n_reviews": 17,
+      "share": 0.056666666666666664,
       "negativity": 1.0,
-      "recency": 0.36363636363636365,
-      "frequency": 0.39285714285714285,
-      "n_negative": 11,
+      "recency": 0.29411764705882354,
+      "frequency": 0.4047619047619047,
+      "n_negative": 17,
       "n_neutral": 0,
       "n_positive": 0,
       "keywords": [
        "load",
        "work",
-       "fails",
-       "forever",
-       "stuck",
-       "gets"
+       "won't",
+       "clearing cache",
+       "multiple times",
+       "uninstall reinstall"
       ],
-      "description": "Statistical cluster of 11 reviews; top terms: load, work, fails, forever, stuck, gets",
+      "description": "Statistical cluster of 17 reviews; top terms: load, work, won't, clearing cache, multiple times, uninstall reinstall",
       "quotes": [
+       {
+        "id": "esp-3ba9f83142",
+        "text": "app will not load 90 percent of the time. Have to uninstall, clear cache multiple times to get to work.",
+        "date": "2026-10-04"
+       },
+       {
+        "id": "esp-3e96b730af",
+        "text": "the app won't load up from time to time",
+        "date": "2026-10-04"
+       },
        {
         "id": "esp-efb2e4f1e2",
         "text": "fails to load often.",
         "date": "2026-09-08"
-       },
-       {
-        "id": "esp-93d297a2f7",
-        "text": "I have to uninstall and reinstall the app repeatedly to get it to load. gets stuck on the loading screen. almost every time",
-        "date": "2026-09-18"
-       },
-       {
-        "id": "esp-4eaa29b962",
-        "text": "This app sucks. It doesn't load reliably.",
-        "date": "2026-09-20"
-       }
-      ]
-     },
-     {
-      "rank": 3,
-      "theme_name": "Objectively trash / sucks objectively / trash guys",
-      "score": 45.89,
-      "n_reviews": 4,
-      "share": 0.013333333333333334,
-      "negativity": 1.0,
-      "recency": 0.25,
-      "frequency": 0.14285714285714285,
-      "n_negative": 4,
-      "n_neutral": 0,
-      "n_positive": 0,
-      "keywords": [
-       "objectively trash",
-       "sucks objectively",
-       "trash guys",
-       "zero stars",
-       "horrible far",
-       "guys zero"
-      ],
-      "description": "Statistical cluster of 4 reviews; top terms: objectively trash, sucks objectively, trash guys, zero stars, horrible far, guys zero",
-      "quotes": [
-       {
-        "id": "esp-8450b71f00",
-        "text": "this app really sucks",
-        "date": "2026-09-23"
-       },
-       {
-        "id": "esp-69a9e71930",
-        "text": "this app is horrible so far",
-        "date": "2026-09-15"
-       },
-       {
-        "id": "esp-b3229f2137",
-        "text": "this is objectively trash. there is no way you guys don't know that",
-        "date": "2026-10-28"
        }
       ]
      },
      {
       "rank": 4,
-      "theme_name": "Navigate / old / easy",
-      "score": 45.14,
-      "n_reviews": 13,
-      "share": 0.043333333333333335,
-      "negativity": 0.46153846153846156,
-      "recency": 0.38461538461538464,
-      "frequency": 0.4642857142857143,
-      "n_negative": 6,
-      "n_neutral": 2,
-      "n_positive": 5,
+      "theme_name": "Won't open / refuses open / open half",
+      "score": 54.52,
+      "n_reviews": 15,
+      "share": 0.05,
+      "negativity": 0.9333333333333333,
+      "recency": 0.26666666666666666,
+      "frequency": 0.35714285714285715,
+      "n_negative": 14,
+      "n_neutral": 0,
+      "n_positive": 1,
       "keywords": [
-       "navigate",
-       "old",
-       "easy",
-       "sucks",
-       "ui literally",
-       "difficult worst"
+       "won't open",
+       "refuses open",
+       "open half",
+       "open won't",
+       "logo",
+       "stuck"
       ],
-      "description": "Statistical cluster of 13 reviews; top terms: navigate, old, easy, sucks, ui literally, difficult worst",
+      "description": "Statistical cluster of 15 reviews; top terms: won't open, refuses open, open half, open won't, logo, stuck",
       "quotes": [
        {
-        "id": "esp-437c206570",
-        "text": "Not user friendly. Navigating the app is difficult.",
-        "date": "2026-10-20"
+        "id": "esp-315b4c6085",
+        "text": "it will not open at times.",
+        "date": "2026-09-09"
        },
        {
-        "id": "esp-bb9114b72a",
-        "text": "the interface sucks. I can't navigate to what I need to do without 4 or 5 attempts",
-        "date": "2026-09-20"
+        "id": "esp-afced2ef00",
+        "text": "it never opens!!!! frustrating!!!",
+        "date": "2026-09-21"
        },
        {
-        "id": "esp-c3a544292c",
-        "text": "very easy to navigate",
-        "date": "2026-09-15"
+        "id": "esp-e85dc43a76",
+        "text": "Won't open, absolutely rubbish",
+        "date": "2026-09-11"
        }
       ]
      },
      {
       "rank": 5,
-      "theme_name": "Open / won't / install",
-      "score": 44.91,
-      "n_reviews": 8,
-      "share": 0.02666666666666667,
-      "negativity": 0.875,
-      "recency": 0.0,
-      "frequency": 0.2857142857142857,
-      "n_negative": 7,
-      "n_neutral": 0,
-      "n_positive": 1,
-      "keywords": [
-       "open",
-       "won't",
-       "install",
-       "logo",
-       "doesn't",
-       "season"
-      ],
-      "description": "Statistical cluster of 8 reviews; top terms: open, won't, install, logo, doesn't, season",
-      "quotes": [
-       {
-        "id": "esp-597447e645",
-        "text": "Won't open half the time. I've had to install 3 times this season already.",
-        "date": "2026-09-23"
-       },
-       {
-        "id": "esp-464079e3a0",
-        "text": "doesn't even open 90% of the time",
-        "date": "2026-09-13"
-       },
-       {
-        "id": "esp-728b378dfc",
-        "text": "my fav thing about this app is that sometimes it refuses to open and just pulses the logo forwver",
-        "date": "2026-09-13"
-       }
-      ]
-     },
-     {
-      "rank": 6,
-      "theme_name": "League / anymore / season",
-      "score": 42.38,
-      "n_reviews": 6,
-      "share": 0.02,
-      "negativity": 0.8333333333333334,
-      "recency": 0.16666666666666666,
-      "frequency": 0.21428571428571427,
-      "n_negative": 5,
-      "n_neutral": 0,
-      "n_positive": 1,
+      "theme_name": "League / team / blocked",
+      "score": 43.17,
+      "n_reviews": 13,
+      "share": 0.043333333333333335,
+      "negativity": 0.6923076923076923,
+      "recency": 0.23076923076923078,
+      "frequency": 0.3095238095238095,
+      "n_negative": 9,
+      "n_neutral": 1,
+      "n_positive": 3,
       "keywords": [
        "league",
-       "anymore",
-       "season",
-       "track spending",
-       "agent awful",
-       "there's website"
+       "team",
+       "blocked",
+       "names",
+       "sleeper season",
+       "player"
       ],
-      "description": "Statistical cluster of 6 reviews; top terms: league, anymore, season, track spending, agent awful, there's website",
+      "description": "Statistical cluster of 13 reviews; top terms: league, team, blocked, names, sleeper season, player",
       "quotes": [
-       {
-        "id": "esp-6c682110de",
-        "text": "sux because you can't click on the player during the draft. so you can't see the injury report",
-        "date": "2026-09-03"
-       },
-       {
-        "id": "esp-40fd03758c",
-        "text": "app kinda blows. its the only app that I consistently have problems opening. as a commissioner there's some things I can do on the app but other things I can only do on the website that makes no sense. they used to let you decline and counter trades now you cant do that anymore\u2026",
-        "date": "2026-09-22"
-       },
        {
         "id": "esp-e8ec069aab",
         "text": "I rule this league",
         "date": "2026-09-30"
+       },
+       {
+        "id": "esp-708811760f",
+        "text": "not user friendly AT ALL. The former app was 1000 times better. plus, you have to have kid-friendly team/league names. this app SUCKS",
+        "date": "2026-09-17"
+       },
+       {
+        "id": "esp-4376089988",
+        "text": "Should have options for 4-Team, 6-Team, 8-Team, and 12-Team Leagues.",
+        "date": "2026-09-08"
        }
       ]
      }
@@ -1424,384 +1989,49 @@
      "recency": 0.15
     },
     "has_dates": true,
-    "unassigned_share": 0.7666666666666667,
+    "unassigned_share": 0.57,
     "sensitivity": [
      {
-      "theme_name": "Fantasy / nfl / football",
+      "theme_name": "Fantasy / nfl / espn",
       "Baseline": 1,
       "Demand-driven": 1,
       "Dissatisfaction-driven": 2,
-      "Emerging-issue-driven": 1,
-      "Equal-weight": 1,
-      "avg_rank": 1.2,
-      "rank_range": 1,
-      "top3_count": 5,
-      "top3_share": 1.0
-     },
-     {
-      "theme_name": "Load / work / fails",
-      "Baseline": 2,
-      "Demand-driven": 2,
-      "Dissatisfaction-driven": 1,
       "Emerging-issue-driven": 2,
       "Equal-weight": 2,
-      "avg_rank": 1.8,
+      "avg_rank": 1.6,
       "rank_range": 1,
       "top3_count": 5,
       "top3_share": 1.0
      },
      {
-      "theme_name": "Objectively trash / sucks objectively / trash guys",
-      "Baseline": 3,
-      "Demand-driven": 6,
-      "Dissatisfaction-driven": 3,
-      "Emerging-issue-driven": 3,
-      "Equal-weight": 3,
-      "avg_rank": 3.6,
+      "theme_name": "Far / old / basic",
+      "Baseline": 2,
+      "Demand-driven": 2,
+      "Dissatisfaction-driven": 4,
+      "Emerging-issue-driven": 1,
+      "Equal-weight": 1,
+      "avg_rank": 2.0,
       "rank_range": 3,
       "top3_count": 4,
       "top3_share": 0.8
      },
      {
-      "theme_name": "Navigate / old / easy",
-      "Baseline": 4,
+      "theme_name": "Load / work / won't",
+      "Baseline": 3,
       "Demand-driven": 3,
-      "Dissatisfaction-driven": 6,
-      "Emerging-issue-driven": 4,
-      "Equal-weight": 4,
-      "avg_rank": 4.2,
-      "rank_range": 3,
-      "top3_count": 1,
-      "top3_share": 0.2
+      "Dissatisfaction-driven": 1,
+      "Emerging-issue-driven": 3,
+      "Equal-weight": 3,
+      "avg_rank": 2.6,
+      "rank_range": 2,
+      "top3_count": 5,
+      "top3_share": 1.0
      },
      {
-      "theme_name": "Open / won't / install",
-      "Baseline": 5,
+      "theme_name": "Won't open / refuses open / open half",
+      "Baseline": 4,
       "Demand-driven": 4,
-      "Dissatisfaction-driven": 4,
-      "Emerging-issue-driven": 6,
-      "Equal-weight": 6,
-      "avg_rank": 5.0,
-      "rank_range": 2,
-      "top3_count": 0,
-      "top3_share": 0.0
-     },
-     {
-      "theme_name": "League / anymore / season",
-      "Baseline": 6,
-      "Demand-driven": 5,
-      "Dissatisfaction-driven": 5,
-      "Emerging-issue-driven": 5,
-      "Equal-weight": 5,
-      "avg_rank": 5.2,
-      "rank_range": 1,
-      "top3_count": 0,
-      "top3_share": 0.0
-     }
-    ],
-    "sensitivity_summary": {
-     "n_themes": 6,
-     "scenarios": {
-      "Baseline": {
-       "frequency": 0.5,
-       "negativity": 0.35,
-       "recency": 0.15
-      },
-      "Demand-driven": {
-       "frequency": 0.7,
-       "negativity": 0.2,
-       "recency": 0.1
-      },
-      "Dissatisfaction-driven": {
-       "frequency": 0.25,
-       "negativity": 0.6,
-       "recency": 0.15
-      },
-      "Emerging-issue-driven": {
-       "frequency": 0.3,
-       "negativity": 0.3,
-       "recency": 0.4
-      },
-      "Equal-weight": {
-       "frequency": 0.3333333333333333,
-       "negativity": 0.3333333333333333,
-       "recency": 0.3333333333333333
-      }
-     },
-     "rank_correlation_vs_baseline": {
-      "Demand-driven": {
-       "spearman_rho": 0.657,
-       "kendall_tau": 0.6
-      },
-      "Dissatisfaction-driven": {
-       "spearman_rho": 0.771,
-       "kendall_tau": 0.6
-      },
-      "Emerging-issue-driven": {
-       "spearman_rho": 0.943,
-       "kendall_tau": 0.867
-      },
-      "Equal-weight": {
-       "spearman_rho": 0.943,
-       "kendall_tau": 0.867
-      }
-     },
-     "baseline_top3_always_top3": 2,
-     "max_rank_range": 3,
-     "mean_rank_range": 1.83,
-     "stable_leaders": [
-      "Fantasy / nfl / football",
-      "Load / work / fails"
-     ]
-    }
-   },
-   "snapchat": {
-    "top": [
-     {
-      "rank": 1,
-      "theme_name": "Notifications / snapchat / constantly",
-      "score": 69.67,
-      "n_reviews": 10,
-      "share": 0.03333333333333333,
-      "negativity": 0.8,
-      "recency": 0.0,
-      "frequency": 0.8333333333333333,
-      "n_negative": 8,
-      "n_neutral": 2,
-      "n_positive": 0,
-      "keywords": [
-       "notifications",
-       "snapchat",
-       "constantly",
-       "people",
-       "turned",
-       "year"
-      ],
-      "description": "Statistical cluster of 10 reviews; top terms: notifications, snapchat, constantly, people, turned, year",
-      "quotes": [
-       {
-        "id": "sna-0f3f610a5f",
-        "text": "I use this app constantly, but for the single reason that they constantly keep re-enabling different types of notifications that I've shut off, I would give 0 stars if I could. Leave my phone alone Snapchat.",
-        "date": "2026-11-28"
-       },
-       {
-        "id": "sna-d5d6021296",
-        "text": "Inventing new notification categories to keep spamming people is scummy behaviour, Snapchat",
-        "date": "2026-11-26"
-       },
-       {
-        "id": "sna-1a4bd9b31d",
-        "text": "Despite turning off promotional notifications, Snapchat keeps adding new categories of promotional material that must be manually turned off with each updated item.",
-        "date": "2026-11-28"
-       }
-      ]
-     },
-     {
-      "rank": 2,
-      "theme_name": "Camera / snaps / vivo",
-      "score": 65.83,
-      "n_reviews": 12,
-      "share": 0.04,
-      "negativity": 0.4166666666666667,
-      "recency": 0.08333333333333333,
-      "frequency": 1.0,
-      "n_negative": 5,
-      "n_neutral": 3,
-      "n_positive": 4,
-      "keywords": [
-       "camera",
-       "snaps",
-       "vivo",
-       "snapchat",
-       "love",
-       "texting"
-      ],
-      "description": "Statistical cluster of 12 reviews; top terms: camera, snaps, vivo, snapchat, love, texting",
-      "quotes": [
-       {
-        "id": "sna-79d8077afe",
-        "text": "Why don't you add boomerang in snapchat on android please sir add it please sir change your system put in boomrang in android phones",
-        "date": "2026-11-30"
-       },
-       {
-        "id": "sna-cbb4cfd584",
-        "text": "love snap chat but recently got a new phone and my snaps are muffled, tried everything and can't fix it tried the shake thing to report with no response",
-        "date": "2026-11-30"
-       },
-       {
-        "id": "sna-eea4dd1c7e",
-        "text": "my vivo v70 has ultra wide camera and telephoto camera, But it doesn't show on snapchat so please add theses to snapchat in all vivo phone origin os",
-        "date": "2026-12-01"
-       }
-      ]
-     },
-     {
-      "rank": 3,
-      "theme_name": "Opening / pathetic stop / reinstall ultra",
-      "score": 44.83,
-      "n_reviews": 5,
-      "share": 0.016666666666666666,
-      "negativity": 0.6,
-      "recency": 0.2,
-      "frequency": 0.41666666666666663,
-      "n_negative": 3,
-      "n_neutral": 2,
-      "n_positive": 0,
-      "keywords": [
-       "opening",
-       "pathetic stop",
-       "reinstall ultra",
-       "uninstalled having",
-       "pop ups",
-       "ultra lol"
-      ],
-      "description": "Statistical cluster of 5 reviews; top terms: opening, pathetic stop, reinstall ultra, uninstalled having, pop ups, ultra lol",
-      "quotes": [
-       {
-        "id": "sna-7242deacc6",
-        "text": "not able to install and my all data is lost",
-        "date": "2026-11-29"
-       },
-       {
-        "id": "sna-c623fd874a",
-        "text": "is not downloading app",
-        "date": "2026-11-29"
-       },
-       {
-        "id": "sna-62ba2ff699",
-        "text": "my own is not opening",
-        "date": "2026-11-26"
-       }
-      ]
-     },
-     {
-      "rank": 4,
-      "theme_name": "Application / best / useful",
-      "score": 42.5,
-      "n_reviews": 9,
-      "share": 0.03,
-      "negativity": 0.0,
-      "recency": 0.3333333333333333,
-      "frequency": 0.75,
-      "n_negative": 0,
-      "n_neutral": 0,
-      "n_positive": 9,
-      "keywords": [
-       "application",
-       "best",
-       "useful",
-       "walking",
-       "successful",
-       "that's great"
-      ],
-      "description": "Statistical cluster of 9 reviews; top terms: application, best, useful, walking, successful, that's great",
-      "quotes": [
-       {
-        "id": "sna-d5c8b95887",
-        "text": "I like this app It such a good app \ud83d\ude01\ud83d\udc4d",
-        "date": "2026-12-01"
-       },
-       {
-        "id": "sna-6faca1dbbb",
-        "text": "This app is amazing \ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03",
-        "date": "2026-12-01"
-       },
-       {
-        "id": "sna-27b1079b88",
-        "text": "that's a great application I found ,\ud83d\ude0d\ud83d\ude0d\ud83d\ude0d",
-        "date": "2026-11-30"
-       }
-      ]
-     },
-     {
-      "rank": 5,
-      "theme_name": "Amazing nice / pretty good / actually good",
-      "score": 37.08,
-      "n_reviews": 8,
-      "share": 0.02666666666666667,
-      "negativity": 0.0,
-      "recency": 0.25,
-      "frequency": 0.6666666666666667,
-      "n_negative": 0,
-      "n_neutral": 0,
-      "n_positive": 8,
-      "keywords": [
-       "amazing nice",
-       "pretty good",
-       "actually good",
-       "good actually",
-       "good amazing",
-       "far"
-      ],
-      "description": "Statistical cluster of 8 reviews; top terms: amazing nice, pretty good, actually good, good actually, good amazing, far",
-      "quotes": [
-       {
-        "id": "sna-b0ab688aae",
-        "text": "very nice really \ud83d\udc4d\ud83d\ude03\ud83d\ude03\ud83d\ude07",
-        "date": "2026-11-28"
-       },
-       {
-        "id": "sna-a860a7cb8a",
-        "text": "very good and amazing",
-        "date": "2026-11-29"
-       },
-       {
-        "id": "sna-254fafd987",
-        "text": "its amazing to use",
-        "date": "2026-12-01"
-       }
-      ]
-     }
-    ],
-    "weights_used": {
-     "frequency": 0.5,
-     "negativity": 0.35,
-     "recency": 0.15
-    },
-    "has_dates": true,
-    "unassigned_share": 0.8533333333333334,
-    "sensitivity": [
-     {
-      "theme_name": "Notifications / snapchat / constantly",
-      "Baseline": 1,
-      "Demand-driven": 2,
-      "Dissatisfaction-driven": 1,
-      "Emerging-issue-driven": 1,
-      "Equal-weight": 1,
-      "avg_rank": 1.2,
-      "rank_range": 1,
-      "top3_count": 5,
-      "top3_share": 1.0
-     },
-     {
-      "theme_name": "Camera / snaps / vivo",
-      "Baseline": 2,
-      "Demand-driven": 1,
-      "Dissatisfaction-driven": 2,
-      "Emerging-issue-driven": 2,
-      "Equal-weight": 2,
-      "avg_rank": 1.8,
-      "rank_range": 1,
-      "top3_count": 5,
-      "top3_share": 1.0
-     },
-     {
-      "theme_name": "Opening / pathetic stop / reinstall ultra",
-      "Baseline": 3,
-      "Demand-driven": 5,
       "Dissatisfaction-driven": 3,
-      "Emerging-issue-driven": 3,
-      "Equal-weight": 3,
-      "avg_rank": 3.4,
-      "rank_range": 2,
-      "top3_count": 4,
-      "top3_share": 0.8
-     },
-     {
-      "theme_name": "Application / best / useful",
-      "Baseline": 4,
-      "Demand-driven": 3,
-      "Dissatisfaction-driven": 4,
       "Emerging-issue-driven": 4,
       "Equal-weight": 4,
       "avg_rank": 3.8,
@@ -1810,14 +2040,14 @@
       "top3_share": 0.2
      },
      {
-      "theme_name": "Amazing nice / pretty good / actually good",
+      "theme_name": "League / team / blocked",
       "Baseline": 5,
-      "Demand-driven": 4,
+      "Demand-driven": 5,
       "Dissatisfaction-driven": 5,
       "Emerging-issue-driven": 5,
       "Equal-weight": 5,
-      "avg_rank": 4.8,
-      "rank_range": 1,
+      "avg_rank": 5.0,
+      "rank_range": 0,
       "top3_count": 0,
       "top3_share": 0.0
      }
@@ -1853,290 +2083,264 @@
      },
      "rank_correlation_vs_baseline": {
       "Demand-driven": {
-       "spearman_rho": 0.6,
-       "kendall_tau": 0.4
+       "spearman_rho": 1.0,
+       "kendall_tau": 1.0
       },
       "Dissatisfaction-driven": {
-       "spearman_rho": 1.0,
-       "kendall_tau": 1.0
+       "spearman_rho": 0.5,
+       "kendall_tau": 0.4
       },
       "Emerging-issue-driven": {
-       "spearman_rho": 1.0,
-       "kendall_tau": 1.0
+       "spearman_rho": 0.9,
+       "kendall_tau": 0.8
       },
       "Equal-weight": {
-       "spearman_rho": 1.0,
-       "kendall_tau": 1.0
+       "spearman_rho": 0.9,
+       "kendall_tau": 0.8
       }
      },
      "baseline_top3_always_top3": 2,
-     "max_rank_range": 2,
-     "mean_rank_range": 1.2,
+     "max_rank_range": 3,
+     "mean_rank_range": 1.4,
      "stable_leaders": [
-      "Notifications / snapchat / constantly",
-      "Camera / snaps / vivo"
+      "Fantasy / nfl / espn",
+      "Load / work / won't"
      ]
     }
-   }
-  },
-  "B": {
-   "cal_ai": {
+   },
+   "snapchat": {
     "top": [
      {
       "rank": 1,
-      "theme_name": "Subscription and payment issues",
-      "score": 52.48,
-      "n_reviews": 20,
-      "share": 0.06666666666666667,
-      "negativity": 0.7,
-      "recency": 0.35,
-      "frequency": 0.45454545454545453,
-      "n_negative": 14,
-      "n_neutral": 6,
+      "theme_name": "Download / working / days",
+      "score": 59.83,
+      "n_reviews": 12,
+      "share": 0.04,
+      "negativity": 0.9166666666666666,
+      "recency": 0.25,
+      "frequency": 0.48000000000000004,
+      "n_negative": 11,
+      "n_neutral": 1,
       "n_positive": 0,
       "keywords": [
-       "subscription issues",
-       "payment problems",
-       "billing errors"
+       "download",
+       "working",
+       "days",
+       "delete",
+       "won't let",
+       "stops"
       ],
-      "description": "Challenges with subscription payments, billing, and payment processing",
+      "description": "Statistical cluster of 12 reviews; top terms: download, working, days, delete, won't let, stops",
       "quotes": [
        {
-        "id": "cal-a60e7303e5",
-        "text": "DO NOT SUBS! Worst app ever 1/5 - i had worst experience on their email support. wont give me refund. their free 3 day trial is a trap. $26 is not something you could earn here in 1 day. it would take at least whole week to earn that. I have to do OT's and weekend shift just to\u2026",
-        "date": "2026-03-14"
+        "id": "sna-4ee863d079",
+        "text": "It couldn't download why",
+        "date": "2026-12-01"
        },
        {
-        "id": "cal-403a847ba9",
-        "text": "app is garbage. doesn't work the day you pay for it. $30 wasted!",
-        "date": "2026-01-12"
+        "id": "sna-ee1b2d6008",
+        "text": "can't download this app \ud83d\ude2d",
+        "date": "2026-11-27"
        },
        {
-        "id": "cal-f973bb5fd0",
-        "text": "I was unable to use my apple subscription so now I have a second one that I have to make. it was very difficult. Signing in with my gmail.",
-        "date": "2026-08-15"
+        "id": "sna-ea856e7723",
+        "text": "app not download yyy",
+        "date": "2026-12-01"
        }
       ]
      },
      {
       "rank": 2,
-      "theme_name": "Customer support failures",
-      "score": 52.27,
-      "n_reviews": 2,
-      "share": 0.006666666666666667,
-      "negativity": 1.0,
-      "recency": 1.0,
-      "frequency": 0.045454545454545456,
-      "n_negative": 2,
-      "n_neutral": 0,
+      "theme_name": "Notifications / care / snapchat",
+      "score": 58.58,
+      "n_reviews": 12,
+      "share": 0.04,
+      "negativity": 0.9166666666666666,
+      "recency": 0.16666666666666666,
+      "frequency": 0.48000000000000004,
+      "n_negative": 11,
+      "n_neutral": 1,
       "n_positive": 0,
       "keywords": [
-       "support issues",
-       "no response",
-       "email support broken"
+       "notifications",
+       "care",
+       "snapchat",
+       "messages",
+       "constantly",
+       "new"
       ],
-      "description": "Poor customer support response and communication",
+      "description": "Statistical cluster of 12 reviews; top terms: notifications, care, snapchat, messages, constantly, new",
       "quotes": [
        {
-        "id": "cal-8c8afd7f25",
-        "text": "terrible app and garbage customer support i have a problem with this app and they said they would look into it when I messaged them back 2 weeks later because I didn't hear anything from them they ignored me and didn't respond",
-        "date": "2026-09-09"
+        "id": "sna-0f3f610a5f",
+        "text": "I use this app constantly, but for the single reason that they constantly keep re-enabling different types of notifications that I've shut off, I would give 0 stars if I could. Leave my phone alone Snapchat.",
+        "date": "2026-11-28"
        },
        {
-        "id": "cal-3ed440a3fc",
-        "text": "So many glitches, and support is very unhelpful",
-        "date": "2026-08-23"
+        "id": "sna-d5d6021296",
+        "text": "Inventing new notification categories to keep spamming people is scummy behaviour, Snapchat",
+        "date": "2026-11-26"
+       },
+       {
+        "id": "sna-1a4bd9b31d",
+        "text": "Despite turning off promotional notifications, Snapchat keeps adding new categories of promotional material that must be manually turned off with each updated item.",
+        "date": "2026-11-28"
        }
       ]
      },
      {
       "rank": 3,
-      "theme_name": "Weight loss effectiveness",
-      "score": 51.48,
-      "n_reviews": 44,
-      "share": 0.14666666666666667,
-      "negativity": 0.022727272727272728,
-      "recency": 0.045454545454545456,
+      "theme_name": "Good good / filters / pictures",
+      "score": 53.6,
+      "n_reviews": 25,
+      "share": 0.08333333333333333,
+      "negativity": 0.0,
+      "recency": 0.24,
       "frequency": 1.0,
-      "n_negative": 1,
-      "n_neutral": 10,
-      "n_positive": 33,
+      "n_negative": 0,
+      "n_neutral": 9,
+      "n_positive": 16,
       "keywords": [
-       "weight loss",
-       "helped",
-       "good for losing weight"
+       "good good",
+       "filters",
+       "pictures",
+       "photo",
+       "wide angle",
+       "angle android"
       ],
-      "description": "General praise for the app's effectiveness in helping users achieve weight loss goals",
+      "description": "Statistical cluster of 25 reviews; top terms: good good, filters, pictures, photo, wide angle, angle android",
       "quotes": [
        {
-        "id": "cal-17653e9137",
-        "text": "it helped me , thanks cal AI \ud83d\udd25\ud83d\udc9e",
-        "date": "2026-06-08"
+        "id": "sna-fe4e8275b7",
+        "text": "i adore the filters \ud83d\ude18",
+        "date": "2026-11-30"
        },
        {
-        "id": "cal-d35d818722",
-        "text": "I am trying it from all content creature so i am trying just so i can loss some weight i be doing this for 30 days and will bring the result to you guys by the end of my journey",
-        "date": "2026-03-07"
+        "id": "sna-275eb93c87",
+        "text": "best app I just love it it real divaaa.. but only one some pictures have too much filter but let it be...",
+        "date": "2026-11-30"
        },
        {
-        "id": "cal-bcfc0bee02",
-        "text": "best for losing weight",
-        "date": "2026-01-21"
+        "id": "sna-6a8ac5af8a",
+        "text": "very good app and enjoyed the filters from the app",
+        "date": "2026-11-28"
        }
       ]
      },
      {
       "rank": 4,
-      "theme_name": "Free trial deception",
-      "score": 51.14,
-      "n_reviews": 1,
-      "share": 0.0033333333333333335,
-      "negativity": 1.0,
-      "recency": 1.0,
-      "frequency": 0.022727272727272728,
-      "n_negative": 1,
+      "theme_name": "Application / nice / love",
+      "score": 44.5,
+      "n_reviews": 20,
+      "share": 0.06666666666666667,
+      "negativity": 0.0,
+      "recency": 0.3,
+      "frequency": 0.8,
+      "n_negative": 0,
       "n_neutral": 0,
-      "n_positive": 0,
+      "n_positive": 20,
       "keywords": [
-       "trial",
-       "lie",
-       "paid"
+       "application",
+       "nice",
+       "love",
+       "best",
+       "that's great",
+       "world"
       ],
-      "description": "The free trial is deceptive, leading to unexpected payment charges",
+      "description": "Statistical cluster of 20 reviews; top terms: application, nice, love, best, that's great, world",
       "quotes": [
        {
-        "id": "cal-a6ac03fa78",
-        "text": "the free trial is a lie",
-        "date": "2026-10-21"
+        "id": "sna-fd1f70f6e8",
+        "text": "I love this app so much\u2764\ufe0f",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-ab24c94ab3",
+        "text": "I like this app very much \ud83e\udd0c\u2728",
+        "date": "2026-12-01"
+       },
+       {
+        "id": "sna-dcc27b99ce",
+        "text": "very nice app \ud83d\ude4c\u2728\u2764\ufe0f",
+        "date": "2026-12-01"
        }
       ]
      },
      {
       "rank": 5,
-      "theme_name": "Geographic limitations",
-      "score": 51.14,
-      "n_reviews": 1,
-      "share": 0.0033333333333333335,
-      "negativity": 1.0,
-      "recency": 1.0,
-      "frequency": 0.022727272727272728,
-      "n_negative": 1,
-      "n_neutral": 0,
-      "n_positive": 0,
+      "theme_name": "Snapchat / password / hai",
+      "score": 42.0,
+      "n_reviews": 16,
+      "share": 0.05333333333333334,
+      "negativity": 0.125,
+      "recency": 0.375,
+      "frequency": 0.6400000000000001,
+      "n_negative": 2,
+      "n_neutral": 3,
+      "n_positive": 11,
       "keywords": [
-       "USA",
-       "geared",
-       "region"
+       "snapchat",
+       "password",
+       "hai",
+       "texting",
+       "change",
+       "day"
       ],
-      "description": "The app's functionality being restricted to specific regions or countries",
+      "description": "Statistical cluster of 16 reviews; top terms: snapchat, password, hai, texting, change, day",
       "quotes": [
        {
-        "id": "cal-c07bba6d46",
-        "text": "Not flexible enough. I think it is more geared toward the USA.",
-        "date": "2026-07-10"
+        "id": "sna-2f5c78a356",
+        "text": "I love Snapchat it best bye Snapchat",
+        "date": "2026-11-30"
+       },
+       {
+        "id": "sna-a13d5c5cea",
+        "text": "I like\ud83d\udc4dthe new update for Snapchat 2026 to 2027 Thanks u peoples \ud83d\ude18\ud83d\udc97\u2764\ufe0f\ud83d\udc96\ud83d\udc95 love\u2764\ufe0f\ud83d\ude0d\ud83d\udc96\u2763\ufe0f\ud83d\udc95\ud83d\udc98 you \u2764\ufe0f all",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-303045fcc5",
+        "text": "my name is sabeen Snapchat is my love \ud83d\udc9e",
+        "date": "2026-12-01"
        }
       ]
      },
      {
       "rank": 6,
-      "theme_name": "AI food scanning inaccuracies",
-      "score": 49.67,
-      "n_reviews": 9,
-      "share": 0.03,
-      "negativity": 0.8888888888888888,
-      "recency": 0.5555555555555556,
-      "frequency": 0.20454545454545453,
-      "n_negative": 8,
-      "n_neutral": 1,
-      "n_positive": 0,
-      "keywords": [
-       "scanning inaccurate",
-       "photo results off",
-       "food scanning useless"
-      ],
-      "description": "Issues with the AI-powered food scanning feature producing incorrect nutritional data",
-      "quotes": [
-       {
-        "id": "cal-231a60ef41",
-        "text": "Pretty underbaked app. The set-up wizard was good, initial food logging seemed so-so. Weirdly inaccurate for stuff with available nutrition labels. When I tried to go into the settings to change my weight goal and see why the tracker wasn't updating my calorie goal with activity\u2026",
-        "date": "2026-03-30"
-       },
-       {
-        "id": "cal-be774e74e7",
-        "text": "I took a picture of 3 eggs and it said there was 2... I tried to contact support about canceling and getting a refund (after only a few days of using this app) and they have not responded over a week later. Do not recommend. Also it does not let you choose the exact grams of the\u2026",
-        "date": "2026-01-09"
-       },
-       {
-        "id": "cal-2e6a4e1158",
-        "text": "I have been using this app for almost 3 months on Premium. It has helped me track and be mindful of my calories however, the AI scanner doesn't work super well. I have to correct most things which is easy enough but a bit tedious. I don't think it's very good at calculating\u2026",
-        "date": "2026-08-27"
-       }
-      ]
-     },
-     {
-      "rank": 7,
-      "theme_name": "Camera permissions and photo scanning",
-      "score": 47.05,
-      "n_reviews": 4,
-      "share": 0.013333333333333334,
-      "negativity": 1.0,
-      "recency": 0.5,
-      "frequency": 0.09090909090909091,
-      "n_negative": 4,
+      "theme_name": "Nice / aap / pretty good",
+      "score": 41.16,
+      "n_reviews": 19,
+      "share": 0.06333333333333334,
+      "negativity": 0.0,
+      "recency": 0.21052631578947367,
+      "frequency": 0.7600000000000001,
+      "n_negative": 0,
       "n_neutral": 0,
-      "n_positive": 0,
+      "n_positive": 19,
       "keywords": [
-       "camera",
-       "permissions",
-       "log"
+       "nice",
+       "aap",
+       "pretty good",
+       "love",
+       "amazing",
+       "appreciated"
       ],
-      "description": "Requirement to pay for the photo scanning functionality and camera permissions",
+      "description": "Statistical cluster of 19 reviews; top terms: nice, aap, pretty good, love, amazing, appreciated",
       "quotes": [
        {
-        "id": "cal-5ce6bace19",
-        "text": "It was good at first but after 2 weeks Idk why it started to showing sum of my calories wrong, some days it shows less, some days more!! which ia crazy! I sent email to support but I didn't get any good response! Honesty I don't recommend it.",
-        "date": "2026-07-02"
+        "id": "sna-b0ab688aae",
+        "text": "very nice really \ud83d\udc4d\ud83d\ude03\ud83d\ude03\ud83d\ude07",
+        "date": "2026-11-28"
        },
        {
-        "id": "cal-a4441fafc1",
-        "text": "it keeps changing the calorie count for the day without prompting. sometimes it gets stuck adding food",
-        "date": "2026-07-26"
+        "id": "sna-a860a7cb8a",
+        "text": "very good and amazing",
+        "date": "2026-11-29"
        },
        {
-        "id": "cal-f1182fe191",
-        "text": "app is half baked.... you can't even log a food item without giving camera permissions",
-        "date": "2026-05-27"
-       }
-      ]
-     },
-     {
-      "rank": 8,
-      "theme_name": "Data loss and account instability",
-      "score": 44.77,
-      "n_reviews": 2,
-      "share": 0.006666666666666667,
-      "negativity": 1.0,
-      "recency": 0.5,
-      "frequency": 0.045454545454545456,
-      "n_negative": 2,
-      "n_neutral": 0,
-      "n_positive": 0,
-      "keywords": [
-       "data loss",
-       "account deleted",
-       "information gone"
-      ],
-      "description": "Problems with account data being deleted or lost after app usage",
-      "quotes": [
-       {
-        "id": "cal-52632fac44",
-        "text": "This app was accidentally deleted from my phone, I redownloaded it and logged into the account I pay for and all of my information is gone. I double checked and made sure it's the correct email with the subscription and all of my entries from over a month of recording, meals,\u2026",
-        "date": "2026-08-15"
-       },
-       {
-        "id": "cal-684c457c83",
-        "text": "Why don't you let me try out at least ONE ai picture analysis? So: Account deleted, App uninstalled, I might never come back. Waste of time.",
-        "date": "2026-04-17"
+        "id": "sna-079304a35b",
+        "text": "very very much appreciated",
+        "date": "2026-11-27"
        }
       ]
      }
@@ -2147,107 +2351,83 @@
      "recency": 0.15
     },
     "has_dates": true,
-    "unassigned_share": 0.6666666666666666,
+    "unassigned_share": 0.6533333333333333,
     "sensitivity": [
      {
-      "theme_name": "Subscription and payment issues",
+      "theme_name": "Download / working / days",
       "Baseline": 1,
-      "Demand-driven": 2,
-      "Dissatisfaction-driven": 10,
-      "Emerging-issue-driven": 8,
-      "Equal-weight": 8,
-      "avg_rank": 5.8,
-      "rank_range": 9,
-      "top3_count": 2,
-      "top3_share": 0.4
-     },
-     {
-      "theme_name": "Customer support failures",
-      "Baseline": 2,
       "Demand-driven": 4,
       "Dissatisfaction-driven": 1,
       "Emerging-issue-driven": 1,
       "Equal-weight": 1,
-      "avg_rank": 1.8,
+      "avg_rank": 1.6,
       "rank_range": 3,
       "top3_count": 4,
       "top3_share": 0.8
      },
      {
-      "theme_name": "Weight loss effectiveness",
-      "Baseline": 3,
-      "Demand-driven": 1,
-      "Dissatisfaction-driven": 13,
-      "Emerging-issue-driven": 11,
-      "Equal-weight": 11,
-      "avg_rank": 7.8,
-      "rank_range": 12,
-      "top3_count": 2,
-      "top3_share": 0.4
-     },
-     {
-      "theme_name": "Free trial deception",
-      "Baseline": 4,
+      "theme_name": "Notifications / care / snapchat",
+      "Baseline": 2,
       "Demand-driven": 5,
       "Dissatisfaction-driven": 2,
       "Emerging-issue-driven": 2,
       "Equal-weight": 2,
-      "avg_rank": 3.0,
+      "avg_rank": 2.6,
       "rank_range": 3,
-      "top3_count": 3,
-      "top3_share": 0.6
+      "top3_count": 4,
+      "top3_share": 0.8
      },
      {
-      "theme_name": "Geographic limitations",
-      "Baseline": 5,
-      "Demand-driven": 6,
-      "Dissatisfaction-driven": 3,
+      "theme_name": "Good good / filters / pictures",
+      "Baseline": 3,
+      "Demand-driven": 1,
+      "Dissatisfaction-driven": 4,
       "Emerging-issue-driven": 3,
       "Equal-weight": 3,
-      "avg_rank": 4.0,
+      "avg_rank": 2.8,
       "rank_range": 3,
-      "top3_count": 3,
-      "top3_share": 0.6
+      "top3_count": 4,
+      "top3_share": 0.8
      },
      {
-      "theme_name": "AI food scanning inaccuracies",
-      "Baseline": 6,
-      "Demand-driven": 3,
-      "Dissatisfaction-driven": 7,
-      "Emerging-issue-driven": 4,
-      "Equal-weight": 4,
-      "avg_rank": 4.8,
-      "rank_range": 4,
+      "theme_name": "Application / nice / love",
+      "Baseline": 4,
+      "Demand-driven": 2,
+      "Dissatisfaction-driven": 5,
+      "Emerging-issue-driven": 5,
+      "Equal-weight": 5,
+      "avg_rank": 4.2,
+      "rank_range": 3,
       "top3_count": 1,
       "top3_share": 0.2
      },
      {
-      "theme_name": "Camera permissions and photo scanning",
-      "Baseline": 7,
-      "Demand-driven": 7,
-      "Dissatisfaction-driven": 4,
-      "Emerging-issue-driven": 5,
-      "Equal-weight": 5,
-      "avg_rank": 5.6,
+      "theme_name": "Snapchat / password / hai",
+      "Baseline": 5,
+      "Demand-driven": 6,
+      "Dissatisfaction-driven": 3,
+      "Emerging-issue-driven": 4,
+      "Equal-weight": 4,
+      "avg_rank": 4.4,
       "rank_range": 3,
-      "top3_count": 0,
-      "top3_share": 0.0
+      "top3_count": 1,
+      "top3_share": 0.2
      },
      {
-      "theme_name": "Data loss and account instability",
-      "Baseline": 8,
-      "Demand-driven": 9,
-      "Dissatisfaction-driven": 5,
+      "theme_name": "Nice / aap / pretty good",
+      "Baseline": 6,
+      "Demand-driven": 3,
+      "Dissatisfaction-driven": 6,
       "Emerging-issue-driven": 6,
       "Equal-weight": 6,
-      "avg_rank": 6.8,
-      "rank_range": 4,
-      "top3_count": 0,
-      "top3_share": 0.0
+      "avg_rank": 5.4,
+      "rank_range": 3,
+      "top3_count": 1,
+      "top3_share": 0.2
      }
     ],
     "sensitivity_summary": {
-     "n_themes": 13,
+     "n_themes": 6,
      "scenarios": {
       "Baseline": {
        "frequency": 0.5,
@@ -2277,25 +2457,432 @@
      },
      "rank_correlation_vs_baseline": {
       "Demand-driven": {
-       "spearman_rho": 0.912,
-       "kendall_tau": 0.795
+       "spearman_rho": -0.029,
+       "kendall_tau": 0.067
       },
       "Dissatisfaction-driven": {
-       "spearman_rho": 0.308,
-       "kendall_tau": 0.333
+       "spearman_rho": 0.829,
+       "kendall_tau": 0.733
       },
       "Emerging-issue-driven": {
-       "spearman_rho": 0.615,
-       "kendall_tau": 0.615
+       "spearman_rho": 0.943,
+       "kendall_tau": 0.867
       },
       "Equal-weight": {
-       "spearman_rho": 0.615,
-       "kendall_tau": 0.615
+       "spearman_rho": 0.943,
+       "kendall_tau": 0.867
       }
      },
      "baseline_top3_always_top3": 0,
-     "max_rank_range": 12,
-     "mean_rank_range": 4.54,
+     "max_rank_range": 3,
+     "mean_rank_range": 3.0,
+     "stable_leaders": []
+    }
+   }
+  },
+  "B": {
+   "cal_ai": {
+    "top": [
+     {
+      "rank": 1,
+      "theme_name": "Login fails after update",
+      "score": 69.62,
+      "n_reviews": 40,
+      "share": 0.13333333333333333,
+      "negativity": 0.475,
+      "recency": 0.2,
+      "frequency": 1.0,
+      "n_negative": 19,
+      "n_neutral": 8,
+      "n_positive": 13,
+      "keywords": [
+       "login",
+       "update",
+       "authentication"
+      ],
+      "description": "Issues with login functionality after app updates",
+      "quotes": [
+       {
+        "id": "cal-7829be0b49",
+        "text": "only problem, it keeps resetting my streak days even though I'm still logging every day.",
+        "date": "2026-05-14"
+       },
+       {
+        "id": "cal-8860d98b73",
+        "text": "Used CalCam for a year because I got it 9n accident thinking it was CalAI. when my subscription ended, I decided to make sure I got the real CalAI because the real one just HAS to be better right? Wrong. The Chinese knockoff KcalCam is way better. CalAI recognizes NOTHING based\u2026",
+        "date": "2026-07-06"
+       },
+       {
+        "id": "cal-03832db433",
+        "text": "Super glitchy. The food data base is extremely limited containing mostly American food options. Sucks if you're not American. The streak glitch is so irritating, as the day before is always highlighted, but it forces you to restart your streak every time. I've had enough. Going\u2026",
+        "date": "2026-07-02"
+       }
+      ]
+     },
+     {
+      "rank": 2,
+      "theme_name": "Inconsistent calorie counts",
+      "score": 52.5,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "inconsistent",
+       "calories",
+       "vary"
+      ],
+      "description": "Calorie counts are inconsistent",
+      "quotes": [
+       {
+        "id": "cal-5ce6bace19",
+        "text": "It was good at first but after 2 weeks Idk why it started to showing sum of my calories wrong, some days it shows less, some days more!! which ia crazy! I sent email to support but I didn't get any good response! Honesty I don't recommend it.",
+        "date": "2026-07-02"
+       },
+       {
+        "id": "cal-a4441fafc1",
+        "text": "it keeps changing the calorie count for the day without prompting. sometimes it gets stuck adding food",
+        "date": "2026-07-26"
+       }
+      ]
+     },
+     {
+      "rank": 3,
+      "theme_name": "Login fails after update",
+      "score": 52.5,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "login",
+       "fails",
+       "update"
+      ],
+      "description": "Login issues after app updates",
+      "quotes": [
+       {
+        "id": "cal-7c12596964",
+        "text": "this is the worst app , you have to have same mail to pay for it .You have to take free trial to even access free features how does it even makes sence and when i tried to sign in it always starts to log in for some reason i have tried at least 20 times to sign in its ragebait\u2026",
+        "date": "2026-10-27"
+       },
+       {
+        "id": "cal-961fe28de5",
+        "text": "I'm stuck at create an account section. I tried using 3 google accounts and still stuck at it. ima just delete ts",
+        "date": "2026-09-08"
+       }
+      ]
+     },
+     {
+      "rank": 4,
+      "theme_name": "Macros and calorie goals",
+      "score": 52.5,
+      "n_reviews": 2,
+      "share": 0.006666666666666667,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.05,
+      "n_negative": 2,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "calories",
+       "macros",
+       "goals"
+      ],
+      "description": "Issues with calorie and macro goal settings",
+      "quotes": [
+       {
+        "id": "cal-2b8ad6f933",
+        "text": "Think it needs some safeguards in place! once I had put in the required information and set desired loss per week at the level the app recommends, it confidently set my calories at 736 per day for the next six months! That is incredibly dangerous. I readjusted to a lower per\u2026",
+        "date": "2026-07-16"
+       },
+       {
+        "id": "cal-6275169bef",
+        "text": "I like this app and how easy it is but the only thing that stops it from reaching a 5 star is how much it glitches and once it reset my macros goals",
+        "date": "2026-11-17"
+       }
+      ]
+     },
+     {
+      "rank": 5,
+      "theme_name": "Subscription pricing model",
+      "score": 51.5,
+      "n_reviews": 10,
+      "share": 0.03333333333333333,
+      "negativity": 0.9,
+      "recency": 0.5,
+      "frequency": 0.25,
+      "n_negative": 9,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "subscription",
+       "pay",
+       "price",
+       "trial"
+      ],
+      "description": "Customers are frustrated with the subscription pricing model, especially the requirement to pay for features that are not free",
+      "quotes": [
+       {
+        "id": "cal-179e0d55ad",
+        "text": "they don't tell you you have to pay. stop wasting my time.",
+        "date": "2026-09-22"
+       },
+       {
+        "id": "cal-aef0aca15c",
+        "text": "why do I have to pay after I've made an account? why do I have to pay for the whole app? I would certainly get myself a personal nutritionist if I had money to help me with losing weight, I would not use it on an app I haven't even gotten to try. I don't completely trust free\u2026",
+        "date": "2026-07-14"
+       },
+       {
+        "id": "cal-42a4896559",
+        "text": "One issue I faced with your app is that your subscriptions are tied to the phone itself. If you lose or change your device, it becomes a problem. In apps like Caloi \u2013 AI Nutrition Coach, everything is account-based, so you don\u2019t lose access even if you switch devices. Plus, the\u2026",
+        "date": "2026-03-08"
+       }
+      ]
+     },
+     {
+      "rank": 6,
+      "theme_name": "AI scanner reliability",
+      "score": 51.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "AI",
+       "scanner",
+       "barcodes"
+      ],
+      "description": "AI scanner is unreliable",
+      "quotes": [
+       {
+        "id": "cal-eb3524a5c0",
+        "text": "it scans food decently, especially after I update what the actual difference is between ground beef and ground turkey. aside from that the way it scans barcode is absolutely sad. every barcode I scan it says not a food item and then it sits at 90%.",
+        "date": "2026-07-06"
+       }
+      ]
+     },
+     {
+      "rank": 7,
+      "theme_name": "Customer support issues",
+      "score": 51.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "support",
+       "unhelpful",
+       "email"
+      ],
+      "description": "Customer support is unhelpful",
+      "quotes": [
+       {
+        "id": "cal-3ed440a3fc",
+        "text": "So many glitches, and support is very unhelpful",
+        "date": "2026-08-23"
+       }
+      ]
+     },
+     {
+      "rank": 8,
+      "theme_name": "Free trial deception",
+      "score": 51.25,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.025,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "trial",
+       "lie",
+       "paid"
+      ],
+      "description": "Free trial is deceptive",
+      "quotes": [
+       {
+        "id": "cal-a6ac03fa78",
+        "text": "the free trial is a lie",
+        "date": "2026-10-21"
+       }
+      ]
+     }
+    ],
+    "weights_used": {
+     "frequency": 0.5,
+     "negativity": 0.35,
+     "recency": 0.15
+    },
+    "has_dates": true,
+    "unassigned_share": 0.0033333333333333335,
+    "sensitivity": [
+     {
+      "theme_name": "Login fails after update",
+      "Baseline": 1,
+      "Demand-driven": 1,
+      "Dissatisfaction-driven": 43,
+      "Emerging-issue-driven": 18,
+      "Equal-weight": 13,
+      "avg_rank": 15.2,
+      "rank_range": 42,
+      "top3_count": 2,
+      "top3_share": 0.4
+     },
+     {
+      "theme_name": "Inconsistent calorie counts",
+      "Baseline": 2,
+      "Demand-driven": 8,
+      "Dissatisfaction-driven": 1,
+      "Emerging-issue-driven": 1,
+      "Equal-weight": 1,
+      "avg_rank": 2.6,
+      "rank_range": 7,
+      "top3_count": 4,
+      "top3_share": 0.8
+     },
+     {
+      "theme_name": "Login fails after update",
+      "Baseline": 3,
+      "Demand-driven": 9,
+      "Dissatisfaction-driven": 2,
+      "Emerging-issue-driven": 2,
+      "Equal-weight": 2,
+      "avg_rank": 3.6,
+      "rank_range": 7,
+      "top3_count": 4,
+      "top3_share": 0.8
+     },
+     {
+      "theme_name": "Macros and calorie goals",
+      "Baseline": 4,
+      "Demand-driven": 10,
+      "Dissatisfaction-driven": 3,
+      "Emerging-issue-driven": 3,
+      "Equal-weight": 3,
+      "avg_rank": 4.6,
+      "rank_range": 7,
+      "top3_count": 3,
+      "top3_share": 0.6
+     },
+     {
+      "theme_name": "Subscription pricing model",
+      "Baseline": 5,
+      "Demand-driven": 3,
+      "Dissatisfaction-driven": 21,
+      "Emerging-issue-driven": 15,
+      "Equal-weight": 14,
+      "avg_rank": 11.6,
+      "rank_range": 18,
+      "top3_count": 1,
+      "top3_share": 0.2
+     },
+     {
+      "theme_name": "AI scanner reliability",
+      "Baseline": 6,
+      "Demand-driven": 14,
+      "Dissatisfaction-driven": 4,
+      "Emerging-issue-driven": 4,
+      "Equal-weight": 4,
+      "avg_rank": 6.4,
+      "rank_range": 10,
+      "top3_count": 0,
+      "top3_share": 0.0
+     },
+     {
+      "theme_name": "Customer support issues",
+      "Baseline": 7,
+      "Demand-driven": 15,
+      "Dissatisfaction-driven": 5,
+      "Emerging-issue-driven": 5,
+      "Equal-weight": 5,
+      "avg_rank": 7.4,
+      "rank_range": 10,
+      "top3_count": 0,
+      "top3_share": 0.0
+     },
+     {
+      "theme_name": "Free trial deception",
+      "Baseline": 8,
+      "Demand-driven": 16,
+      "Dissatisfaction-driven": 6,
+      "Emerging-issue-driven": 6,
+      "Equal-weight": 6,
+      "avg_rank": 8.4,
+      "rank_range": 10,
+      "top3_count": 0,
+      "top3_share": 0.0
+     }
+    ],
+    "sensitivity_summary": {
+     "n_themes": 61,
+     "scenarios": {
+      "Baseline": {
+       "frequency": 0.5,
+       "negativity": 0.35,
+       "recency": 0.15
+      },
+      "Demand-driven": {
+       "frequency": 0.7,
+       "negativity": 0.2,
+       "recency": 0.1
+      },
+      "Dissatisfaction-driven": {
+       "frequency": 0.25,
+       "negativity": 0.6,
+       "recency": 0.15
+      },
+      "Emerging-issue-driven": {
+       "frequency": 0.3,
+       "negativity": 0.3,
+       "recency": 0.4
+      },
+      "Equal-weight": {
+       "frequency": 0.3333333333333333,
+       "negativity": 0.3333333333333333,
+       "recency": 0.3333333333333333
+      }
+     },
+     "rank_correlation_vs_baseline": {
+      "Demand-driven": {
+       "spearman_rho": 0.648,
+       "kendall_tau": 0.573
+      },
+      "Dissatisfaction-driven": {
+       "spearman_rho": 0.891,
+       "kendall_tau": 0.821
+      },
+      "Emerging-issue-driven": {
+       "spearman_rho": 0.852,
+       "kendall_tau": 0.738
+      },
+      "Equal-weight": {
+       "spearman_rho": 0.89,
+       "kendall_tau": 0.785
+      }
+     },
+     "baseline_top3_always_top3": 0,
+     "max_rank_range": 53,
+     "mean_rank_range": 17.61,
      "stable_leaders": []
     }
    },
@@ -2303,22 +2890,22 @@
     "top": [
      {
       "rank": 1,
-      "theme_name": "Crashes after app updates",
-      "score": 77.22,
-      "n_reviews": 18,
-      "share": 0.06,
-      "negativity": 0.7777777777777778,
-      "recency": 0.0,
+      "theme_name": "App crashes and instability",
+      "score": 86.56,
+      "n_reviews": 80,
+      "share": 0.26666666666666666,
+      "negativity": 0.9375,
+      "recency": 0.25,
       "frequency": 1.0,
-      "n_negative": 14,
-      "n_neutral": 4,
+      "n_negative": 75,
+      "n_neutral": 5,
       "n_positive": 0,
       "keywords": [
        "crashes",
-       "update",
-       "reinstall"
+       "fails to open",
+       "stalls"
       ],
-      "description": "Users report the app crashing frequently following updates, causing repeated restarts or failure to load.",
+      "description": "The app frequently crashes or fails to open, causing repeated restarts or loading issues.",
       "quotes": [
        {
         "id": "esp-f6978c2ae2",
@@ -2339,27 +2926,63 @@
      },
      {
       "rank": 2,
-      "theme_name": "Confusing navigation and interface design",
-      "score": 73.17,
-      "n_reviews": 14,
-      "share": 0.04666666666666667,
-      "negativity": 0.8571428571428571,
-      "recency": 0.2857142857142857,
-      "frequency": 0.7777777777777778,
-      "n_negative": 12,
-      "n_neutral": 1,
+      "theme_name": "Performance and loading speed problems",
+      "score": 63.52,
+      "n_reviews": 44,
+      "share": 0.14666666666666667,
+      "negativity": 0.9318181818181818,
+      "recency": 0.22727272727272727,
+      "frequency": 0.55,
+      "n_negative": 41,
+      "n_neutral": 2,
       "n_positive": 1,
       "keywords": [
-       "confusing navigation",
-       "hard to navigate",
-       "clunky"
+       "slow",
+       "loading",
+       "stalls"
       ],
-      "description": "Users find the app's navigation and interface layout difficult to use, leading to challenges in locating features or completing actions.",
+      "description": "Slow loading times, freezing, and delays that impact app responsiveness.",
       "quotes": [
        {
-        "id": "esp-93f6bf499d",
-        "text": "Would have preferred they didn't merge NFL Fantasy and this app. NFL was much easier to navigate.",
-        "date": "2026-09-23"
+        "id": "esp-e4ff4f80ac",
+        "text": "Not as user-friendly as the NFL fantasy site was.",
+        "date": "2026-09-15"
+       },
+       {
+        "id": "esp-da2a4e7ed5",
+        "text": "not bad, im not used to this set up, user friendly, plu and play,week one win, lets goooooo!",
+        "date": "2026-09-15"
+       },
+       {
+        "id": "esp-27783ff8e9",
+        "text": "App is kind of slow",
+        "date": "2026-09-15"
+       }
+      ]
+     },
+     {
+      "rank": 3,
+      "theme_name": "UI navigation and layout issues",
+      "score": 62.4,
+      "n_reviews": 52,
+      "share": 0.17333333333333334,
+      "negativity": 0.7307692307692307,
+      "recency": 0.28846153846153844,
+      "frequency": 0.65,
+      "n_negative": 38,
+      "n_neutral": 7,
+      "n_positive": 7,
+      "keywords": [
+       "navigation",
+       "confusing",
+       "menus"
+      ],
+      "description": "Confusing menus, poor layout, and unintuitive navigation that hinder user experience.",
+      "quotes": [
+       {
+        "id": "esp-35aa92291e",
+        "text": "TERRIBLE! Crashes all the time and is confusing to navigate.",
+        "date": "2026-10-06"
        },
        {
         "id": "esp-11b863eb54",
@@ -2367,30 +2990,30 @@
         "date": "2026-10-16"
        },
        {
-        "id": "esp-ff32ebd8a2",
-        "text": "old layout and app was better, what was the logic in making a worse app?",
-        "date": "2026-10-11"
+        "id": "esp-6dd82840b9",
+        "text": "this was my go to fantasy app but recently it just won't open. I have reinstalled it and every week it just spins. I am not a big fan of the redesign either.",
+        "date": "2026-09-29"
        }
       ]
      },
      {
-      "rank": 3,
-      "theme_name": "Missing or underdeveloped features",
-      "score": 66.78,
-      "n_reviews": 10,
-      "share": 0.03333333333333333,
-      "negativity": 0.9,
-      "recency": 0.5,
-      "frequency": 0.5555555555555556,
-      "n_negative": 9,
-      "n_neutral": 1,
+      "rank": 4,
+      "theme_name": "Feature removals and changes",
+      "score": 51.87,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.0375,
+      "n_negative": 3,
+      "n_neutral": 0,
       "n_positive": 0,
       "keywords": [
-       "missing features",
-       "sort by stats",
-       "player management"
+       "removed",
+       "changes",
+       "features"
       ],
-      "description": "Essential features are either missing or not well-developed, affecting core functionality such as player management and sorting options.",
+      "description": "Loss of specific features or changes to functionality that users previously relied on.",
       "quotes": [
        {
         "id": "esp-56f7286df2",
@@ -2403,138 +3026,102 @@
         "date": "2026-10-19"
        },
        {
-        "id": "esp-51e617ccf4",
-        "text": "Cannot sort by any meaningful stats and am forced to use whatever ESPN is projecting. This is basic functionality that has been missing for years.",
-        "date": "2026-10-27"
-       }
-      ]
-     },
-     {
-      "rank": 4,
-      "theme_name": "App performance instability",
-      "score": 65.1,
-      "n_reviews": 11,
-      "share": 0.03666666666666667,
-      "negativity": 0.9090909090909091,
-      "recency": 0.18181818181818182,
-      "frequency": 0.6111111111111112,
-      "n_negative": 10,
-      "n_neutral": 1,
-      "n_positive": 0,
-      "keywords": [
-       "stalls",
-       "buffering",
-       "slow"
-      ],
-      "description": "The app experiences inconsistent performance, including slow loading, frequent restarts, and instability across different usage scenarios.",
-      "quotes": [
-       {
-        "id": "esp-464079e3a0",
-        "text": "doesn't even open 90% of the time",
-        "date": "2026-09-13"
-       },
-       {
-        "id": "esp-efb2e4f1e2",
-        "text": "fails to load often.",
-        "date": "2026-09-08"
-       },
-       {
-        "id": "esp-be98c793f8",
-        "text": "App gets stuck trying to load sometimes. when you need it the most",
-        "date": "2026-09-20"
+        "id": "esp-fd99087093",
+        "text": "Ok EPSN... This App definitely needs help, bad. The only new feature is the ability to add a player to your keeper team. ESPN hardly knows how to run a \"Keeper League.\" The past 4-5 years ESPN has been adding new & helpful features. This year, all top features were REMOVED!\u2026",
+        "date": "2026-11-13"
        }
       ]
      },
      {
       "rank": 5,
-      "theme_name": "App unavailability and failure to load",
-      "score": 60.87,
-      "n_reviews": 7,
-      "share": 0.023333333333333334,
-      "negativity": 1.0,
-      "recency": 0.42857142857142855,
-      "frequency": 0.3888888888888889,
-      "n_negative": 7,
-      "n_neutral": 0,
+      "theme_name": "Missing essential features",
+      "score": 45.25,
+      "n_reviews": 20,
+      "share": 0.06666666666666667,
+      "negativity": 0.85,
+      "recency": 0.2,
+      "frequency": 0.25,
+      "n_negative": 17,
+      "n_neutral": 3,
       "n_positive": 0,
       "keywords": [
-       "unavailable",
-       "won't load",
-       "fails"
+       "missing features",
+       "waiver order",
+       "schedules"
       ],
-      "description": "The app is unavailable or fails to load, preventing users from accessing its features.",
+      "description": "Lack of critical features or functionality that users expect for their needs.",
       "quotes": [
        {
-        "id": "esp-36dc0113cd",
-        "text": "app no longer loads, tells me to retry and fails.",
-        "date": "2026-10-28"
+        "id": "esp-751952530f",
+        "text": "can't change the profile pic of your own choosing is silly. the layout is ok and is improving but still feels a step behind other platforms like yahoo. Also this app needs a version for folding phones/tablet on android. and the ability to change profile picture from our photos.",
+        "date": "2026-09-06"
        },
        {
-        "id": "esp-3a1943e729",
-        "text": "trash...... can't open, uninstalled, cant even install again",
-        "date": "2026-09-24"
+        "id": "esp-8b294bdaf2",
+        "text": "u can't change the waiver option to free agent. its awful",
+        "date": "2026-09-17"
        },
        {
-        "id": "esp-df7b288015",
-        "text": "doesn't work on my phone at all, I never get past the loading screen. I've uninstalled, reinstalled, and updated my phone.",
-        "date": "2026-09-12"
+        "id": "esp-bda4066e93",
+        "text": "Keep team on the same side. Home team doesn't matter in fantasy. Frustrating flipping through mutilate teams and having them on different sides. Also should be able to see of player is available in all leagues without having to go into each team. Yahoo does this. Very nice\u2026",
+        "date": "2026-10-18"
        }
       ]
      },
      {
       "rank": 6,
-      "theme_name": "App quality and overall satisfaction",
-      "score": 59.6,
-      "n_reviews": 14,
-      "share": 0.04666666666666667,
-      "negativity": 0.5,
-      "recency": 0.21428571428571427,
-      "frequency": 0.7777777777777778,
+      "theme_name": "Login and authentication problems",
+      "score": 39.37,
+      "n_reviews": 8,
+      "share": 0.02666666666666667,
+      "negativity": 0.875,
+      "recency": 0.25,
+      "frequency": 0.1,
       "n_negative": 7,
-      "n_neutral": 2,
-      "n_positive": 5,
+      "n_neutral": 1,
+      "n_positive": 0,
       "keywords": [
-       "quality",
-       "satisfaction",
-       "trash"
+       "login",
+       "session",
+       "authentication"
       ],
-      "description": "App quality and overall satisfaction",
+      "description": "Issues with login processes, account management, and session stability.",
       "quotes": [
        {
-        "id": "esp-69a9e71930",
-        "text": "this app is horrible so far",
-        "date": "2026-09-15"
+        "id": "esp-95440f6256",
+        "text": "Log in once and never again. Constant splash screen. Have to delete all data, unisntall, resintall, login every time. Cant be trusted with you team. Absolute garbage. Find different app, there are plenty that do fantasy football better. If you do get in the functionality is\u2026",
+        "date": "2026-09-30"
        },
        {
-        "id": "esp-6173572f7e",
-        "text": "This app is some glitchy trash. Bring back the NFL Fantasy app.",
-        "date": "2026-09-13"
+        "id": "esp-ae8dfb6fad",
+        "text": "just want to say thanks to disney for locking me out this year for 4 weeks during the fantasy draft for my work. Some how while I was logged out and couldnt get in or recover this app I logged in, signed up, and auto drafted my team. How is that possible? Also, I dont remember\u2026",
+        "date": "2026-09-28"
        },
        {
-        "id": "esp-8450b71f00",
-        "text": "this app really sucks",
-        "date": "2026-09-23"
+        "id": "esp-b22218591b",
+        "text": "this app just does not login all of a sudden. hangs on the intro and say unexpected error. cleared cache and storage and still same issue. cannot login",
+        "date": "2026-10-28"
        }
       ]
      },
      {
       "rank": 7,
-      "theme_name": "Excessive ads and interface clutter",
-      "score": 48.33,
-      "n_reviews": 6,
-      "share": 0.02,
-      "negativity": 0.8333333333333334,
-      "recency": 0.16666666666666666,
-      "frequency": 0.33333333333333337,
-      "n_negative": 5,
+      "theme_name": "Ad frequency and intrusive placements",
+      "score": 39.25,
+      "n_reviews": 10,
+      "share": 0.03333333333333333,
+      "negativity": 0.9,
+      "recency": 0.1,
+      "frequency": 0.125,
+      "n_negative": 9,
       "n_neutral": 1,
       "n_positive": 0,
       "keywords": [
        "ads",
-       "clutter",
-       "disappearing"
+       "advertising",
+       "placement"
       ],
-      "description": "The app includes too many advertisements and cluttered interfaces that disrupt the user experience.",
+      "description": "Excessive or intrusive advertisements affecting user experience.",
       "quotes": [
        {
         "id": "esp-def72c91ae",
@@ -2542,9 +3129,9 @@
         "date": "2026-09-30"
        },
        {
-        "id": "esp-6466758efd",
-        "text": "Needlessly difficult to use. It takes multiple menus just to change players. No scoreboards available. Equal screen space given to ads, promotions and gambling recruitment as the actual fantasy football interface",
-        "date": "2026-09-27"
+        "id": "esp-261c4d5bab",
+        "text": "links do not work and they have no easy support",
+        "date": "2026-09-04"
        },
        {
         "id": "esp-80ace6227f",
@@ -2555,22 +3142,22 @@
      },
      {
       "rank": 8,
-      "theme_name": "Comparison to previous versions",
-      "score": 46.28,
-      "n_reviews": 10,
-      "share": 0.03333333333333333,
-      "negativity": 0.4,
-      "recency": 0.3,
-      "frequency": 0.5555555555555556,
-      "n_negative": 4,
-      "n_neutral": 5,
+      "theme_name": "Comparison to previous versions and competitors",
+      "score": 37.41,
+      "n_reviews": 21,
+      "share": 0.07,
+      "negativity": 0.5714285714285714,
+      "recency": 0.2857142857142857,
+      "frequency": 0.2625,
+      "n_negative": 12,
+      "n_neutral": 8,
       "n_positive": 1,
       "keywords": [
+       "previous",
        "old app",
-       "better previous version",
-       "comparisons"
+       "better"
       ],
-      "description": "Users frequently compare the current app to older versions, noting that the previous versions were more user-friendly or functional.",
+      "description": "Dissatisfaction with the current app compared to previous versions or competitor apps.",
       "quotes": [
        {
         "id": "esp-4c253f9862",
@@ -2596,101 +3183,1016 @@
      "recency": 0.15
     },
     "has_dates": true,
-    "unassigned_share": 0.6666666666666666,
+    "unassigned_share": 0.0033333333333333335,
     "sensitivity": [
      {
-      "theme_name": "Crashes after app updates",
+      "theme_name": "App crashes and instability",
       "Baseline": 1,
       "Demand-driven": 1,
-      "Dissatisfaction-driven": 5,
-      "Emerging-issue-driven": 4,
-      "Equal-weight": 4,
-      "avg_rank": 3.0,
-      "rank_range": 4,
-      "top3_count": 2,
-      "top3_share": 0.4
-     },
-     {
-      "theme_name": "Confusing navigation and interface design",
-      "Baseline": 2,
-      "Demand-driven": 2,
-      "Dissatisfaction-driven": 3,
+      "Dissatisfaction-driven": 1,
       "Emerging-issue-driven": 2,
-      "Equal-weight": 2,
-      "avg_rank": 2.2,
+      "Equal-weight": 1,
+      "avg_rank": 1.2,
       "rank_range": 1,
       "top3_count": 5,
       "top3_share": 1.0
      },
      {
-      "theme_name": "Missing or underdeveloped features",
-      "Baseline": 3,
-      "Demand-driven": 5,
-      "Dissatisfaction-driven": 2,
-      "Emerging-issue-driven": 1,
-      "Equal-weight": 1,
-      "avg_rank": 2.4,
-      "rank_range": 4,
-      "top3_count": 4,
-      "top3_share": 0.8
-     },
-     {
-      "theme_name": "App performance instability",
-      "Baseline": 4,
-      "Demand-driven": 4,
-      "Dissatisfaction-driven": 4,
-      "Emerging-issue-driven": 5,
-      "Equal-weight": 5,
-      "avg_rank": 4.4,
-      "rank_range": 1,
-      "top3_count": 0,
-      "top3_share": 0.0
-     },
-     {
-      "theme_name": "App unavailability and failure to load",
-      "Baseline": 5,
-      "Demand-driven": 6,
-      "Dissatisfaction-driven": 1,
+      "theme_name": "Performance and loading speed problems",
+      "Baseline": 2,
+      "Demand-driven": 3,
+      "Dissatisfaction-driven": 3,
       "Emerging-issue-driven": 3,
       "Equal-weight": 3,
-      "avg_rank": 3.6,
+      "avg_rank": 2.8,
+      "rank_range": 1,
+      "top3_count": 5,
+      "top3_share": 1.0
+     },
+     {
+      "theme_name": "UI navigation and layout issues",
+      "Baseline": 3,
+      "Demand-driven": 2,
+      "Dissatisfaction-driven": 4,
+      "Emerging-issue-driven": 4,
+      "Equal-weight": 4,
+      "avg_rank": 3.4,
+      "rank_range": 2,
+      "top3_count": 2,
+      "top3_share": 0.4
+     },
+     {
+      "theme_name": "Feature removals and changes",
+      "Baseline": 4,
+      "Demand-driven": 6,
+      "Dissatisfaction-driven": 2,
+      "Emerging-issue-driven": 1,
+      "Equal-weight": 2,
+      "avg_rank": 3.0,
       "rank_range": 5,
       "top3_count": 3,
       "top3_share": 0.6
      },
      {
-      "theme_name": "App quality and overall satisfaction",
-      "Baseline": 6,
-      "Demand-driven": 3,
-      "Dissatisfaction-driven": 7,
+      "theme_name": "Missing essential features",
+      "Baseline": 5,
+      "Demand-driven": 4,
+      "Dissatisfaction-driven": 9,
       "Emerging-issue-driven": 6,
-      "Equal-weight": 6,
-      "avg_rank": 5.6,
-      "rank_range": 4,
-      "top3_count": 1,
-      "top3_share": 0.2
+      "Equal-weight": 5,
+      "avg_rank": 5.8,
+      "rank_range": 5,
+      "top3_count": 0,
+      "top3_share": 0.0
      },
      {
-      "theme_name": "Excessive ads and interface clutter",
+      "theme_name": "Login and authentication problems",
+      "Baseline": 6,
+      "Demand-driven": 8,
+      "Dissatisfaction-driven": 10,
+      "Emerging-issue-driven": 8,
+      "Equal-weight": 7,
+      "avg_rank": 7.8,
+      "rank_range": 4,
+      "top3_count": 0,
+      "top3_share": 0.0
+     },
+     {
+      "theme_name": "Ad frequency and intrusive placements",
       "Baseline": 7,
+      "Demand-driven": 7,
+      "Dissatisfaction-driven": 11,
+      "Emerging-issue-driven": 10,
+      "Equal-weight": 8,
+      "avg_rank": 8.6,
+      "rank_range": 4,
+      "top3_count": 0,
+      "top3_share": 0.0
+     },
+     {
+      "theme_name": "Comparison to previous versions and competitors",
+      "Baseline": 8,
+      "Demand-driven": 5,
+      "Dissatisfaction-driven": 14,
+      "Emerging-issue-driven": 9,
+      "Equal-weight": 9,
+      "avg_rank": 9.0,
+      "rank_range": 9,
+      "top3_count": 0,
+      "top3_share": 0.0
+     }
+    ],
+    "sensitivity_summary": {
+     "n_themes": 22,
+     "scenarios": {
+      "Baseline": {
+       "frequency": 0.5,
+       "negativity": 0.35,
+       "recency": 0.15
+      },
+      "Demand-driven": {
+       "frequency": 0.7,
+       "negativity": 0.2,
+       "recency": 0.1
+      },
+      "Dissatisfaction-driven": {
+       "frequency": 0.25,
+       "negativity": 0.6,
+       "recency": 0.15
+      },
+      "Emerging-issue-driven": {
+       "frequency": 0.3,
+       "negativity": 0.3,
+       "recency": 0.4
+      },
+      "Equal-weight": {
+       "frequency": 0.3333333333333333,
+       "negativity": 0.3333333333333333,
+       "recency": 0.3333333333333333
+      }
+     },
+     "rank_correlation_vs_baseline": {
+      "Demand-driven": {
+       "spearman_rho": 0.962,
+       "kendall_tau": 0.879
+      },
+      "Dissatisfaction-driven": {
+       "spearman_rho": 0.886,
+       "kendall_tau": 0.784
+      },
+      "Emerging-issue-driven": {
+       "spearman_rho": 0.899,
+       "kendall_tau": 0.784
+      },
+      "Equal-weight": {
+       "spearman_rho": 0.971,
+       "kendall_tau": 0.879
+      }
+     },
+     "baseline_top3_always_top3": 2,
+     "max_rank_range": 10,
+     "mean_rank_range": 4.41,
+     "stable_leaders": [
+      "App crashes and instability",
+      "Performance and loading speed problems"
+     ]
+    }
+   },
+   "snapchat": {
+    "top": [
+     {
+      "rank": 1,
+      "theme_name": "User experience and interface problems",
+      "score": 57.33,
+      "n_reviews": 103,
+      "share": 0.3433333333333333,
+      "negativity": 0.0970873786407767,
+      "recency": 0.2621359223300971,
+      "frequency": 1.0,
+      "n_negative": 10,
+      "n_neutral": 13,
+      "n_positive": 80,
+      "keywords": [
+       "user experience",
+       "interface",
+       "story problems"
+      ],
+      "description": "Issues with the app's user interface, navigation, and overall user experience",
+      "quotes": [
+       {
+        "id": "sna-795527457c",
+        "text": "Very very very very very very very very very very very very very very very very very very very very very very very very excellent",
+        "date": "2026-12-01"
+       },
+       {
+        "id": "sna-f5c27c6273",
+        "text": "This app is best.",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-60bbce94dd",
+        "text": "good app snap chat \ud83d\ude01",
+        "date": "2026-11-28"
+       }
+      ]
+     },
+     {
+      "rank": 2,
+      "theme_name": "Lock screen and notification management",
+      "score": 50.49,
+      "n_reviews": 1,
+      "share": 0.0033333333333333335,
+      "negativity": 1.0,
+      "recency": 1.0,
+      "frequency": 0.00970873786407767,
+      "n_negative": 1,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "lock screen",
+       "snap notifications",
+       "disable"
+      ],
+      "description": "Issues with disabling lock screen snap notifications and managing notification permissions",
+      "quotes": [
+       {
+        "id": "sna-25b36e990d",
+        "text": "Annoyed, I don't want snap on my lock screen. I should have to say no once not everytime I open the app. Please fix this, it's annoying.",
+        "date": "2026-11-30"
+       }
+      ]
+     },
+     {
+      "rank": 3,
+      "theme_name": "App crashes and stability issues",
+      "score": 48.51,
+      "n_reviews": 52,
+      "share": 0.17333333333333334,
+      "negativity": 0.5576923076923077,
+      "recency": 0.25,
+      "frequency": 0.5048543689320388,
+      "n_negative": 29,
+      "n_neutral": 11,
+      "n_positive": 12,
+      "keywords": [
+       "crashes",
+       "stability",
+       "updates"
+      ],
+      "description": "Frequent app crashes, instability, and problems with updates causing crashes",
+      "quotes": [
+       {
+        "id": "sna-4888842015",
+        "text": "I love the app, but a bug I found was when it shows my Recaps of the mouth they go through all my snap memories and my recap doesn't move along fix it please and a bug where I can't swipe to see my stories and I keep swiping to my public profile",
+        "date": "2026-11-27"
+       },
+       {
+        "id": "sna-62ba2ff699",
+        "text": "my own is not opening",
+        "date": "2026-11-26"
+       },
+       {
+        "id": "sna-c623fd874a",
+        "text": "is not downloading app",
+        "date": "2026-11-29"
+       }
+      ]
+     },
+     {
+      "rank": 4,
+      "theme_name": "Ad and promotional content issues",
+      "score": 47.95,
+      "n_reviews": 15,
+      "share": 0.05,
+      "negativity": 0.9333333333333333,
+      "recency": 0.5333333333333333,
+      "frequency": 0.14563106796116507,
+      "n_negative": 14,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "ads",
+       "promotional notifications",
+       "invasive promotions"
+      ],
+      "description": "Excessive or intrusive advertisements and unwanted promotions",
+      "quotes": [
+       {
+        "id": "sna-1a4bd9b31d",
+        "text": "Despite turning off promotional notifications, Snapchat keeps adding new categories of promotional material that must be manually turned off with each updated item.",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-0f3f610a5f",
+        "text": "I use this app constantly, but for the single reason that they constantly keep re-enabling different types of notifications that I've shut off, I would give 0 stars if I could. Leave my phone alone Snapchat.",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-01345b048a",
+        "text": "lol forced pop ups adds when opening the app, pathetic... also stop messing with my settings.. still",
+        "date": "2026-12-01"
+       }
+      ]
+     },
+     {
+      "rank": 5,
+      "theme_name": "AI features and moderation problems",
+      "score": 41.46,
+      "n_reviews": 3,
+      "share": 0.01,
+      "negativity": 1.0,
+      "recency": 0.3333333333333333,
+      "frequency": 0.02912621359223301,
+      "n_negative": 3,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "AI moderation",
+       "incorrectly flagged",
+       "AI slop"
+      ],
+      "description": "Issues with AI content moderation, filters, and related features",
+      "quotes": [
+       {
+        "id": "sna-ca81160b58",
+        "text": "Just a garbage filled app now; nothing but AI slop EVERYWHERE! No form of support available, nor even an ability to provide feedback. Just garbage service.",
+        "date": "2026-12-01"
+       },
+       {
+        "id": "sna-752cc7e541",
+        "text": "As legitimate small business owner that used snap and spent money on ads and plus features I'm hugely disappointed in the AI moderation being used. It has inappropriately flagged my content incorrectly repeatedly. If you are a creator or a small business wanting to grow\u2026",
+        "date": "2026-11-27"
+       },
+       {
+        "id": "sna-7cbd035cfb",
+        "text": "umm this app is preena good we can talk even call if we don't have friends so we can talk to ai but only 3 start cause the ai don't see reels and we can't even save sticker properly from comment",
+        "date": "2026-11-28"
+       }
+      ]
+     },
+     {
+      "rank": 6,
+      "theme_name": "App performance and speed",
+      "score": 41.2,
+      "n_reviews": 16,
+      "share": 0.05333333333333334,
+      "negativity": 0.875,
+      "recency": 0.1875,
+      "frequency": 0.15533980582524273,
+      "n_negative": 14,
+      "n_neutral": 2,
+      "n_positive": 0,
+      "keywords": [
+       "performance",
+       "slow",
+       "loading issues"
+      ],
+      "description": "Issues with app speed, loading times, and responsiveness",
+      "quotes": [
+       {
+        "id": "sna-12a43fcc69",
+        "text": "the app runs slow",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-de5a5b4035",
+        "text": "hanging can't add music why doing vd with flitter",
+        "date": "2026-11-30"
+       },
+       {
+        "id": "sna-57576281ec",
+        "text": "have changed my username but when I check it from my friend's phone, it is showing the old name only.",
+        "date": "2026-11-27"
+       }
+      ]
+     },
+     {
+      "rank": 7,
+      "theme_name": "Notification and privacy settings",
+      "score": 39.16,
+      "n_reviews": 12,
+      "share": 0.04,
+      "negativity": 0.9166666666666666,
+      "recency": 0.08333333333333333,
+      "frequency": 0.11650485436893204,
+      "n_negative": 11,
+      "n_neutral": 0,
+      "n_positive": 1,
+      "keywords": [
+       "notifications",
+       "privacy",
+       "promotional notifications"
+      ],
+      "description": "Problems with notification permissions, privacy settings, and promotional notifications",
+      "quotes": [
+       {
+        "id": "sna-ee7e426d17",
+        "text": "You setup your notifications and every month or so snapchat adds some feature you absolutely don't care about so that they can send you new notifications since you technically haven't turned off this new feature's notifications. Dear Snapchat, I want notifications when someone\u2026",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-dfd26a3c1f",
+        "text": "I'm Australian and was using a VPN with my location set to America to look up some stuff. After doing this my quick add is now full of people from America, I never allowed Snapchat access to my location, so they're making these recommendations based on my spoofed IP address?\u2026",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-798caf7d84",
+        "text": "Getting notifications daily about friendship flashbacks with no way to turn them off makes me want to delete the app.",
+        "date": "2026-11-30"
+       }
+      ]
+     },
+     {
+      "rank": 8,
+      "theme_name": "Account management and security concerns",
+      "score": 36.31,
+      "n_reviews": 13,
+      "share": 0.043333333333333335,
+      "negativity": 0.6923076923076923,
+      "recency": 0.38461538461538464,
+      "frequency": 0.1262135922330097,
+      "n_negative": 9,
+      "n_neutral": 4,
+      "n_positive": 0,
+      "keywords": [
+       "account",
+       "lock",
+       "suspension"
+      ],
+      "description": "Issues with account lockouts, suspensions, and security features",
+      "quotes": [
+       {
+        "id": "sna-246fedbfdc",
+        "text": "Mera account kyon lock kiya gaya hai",
+        "date": "2026-12-02"
+       },
+       {
+        "id": "sna-b7bcb3d2f4",
+        "text": "can you add chat lock or app lock features in next update ?",
+        "date": "2026-12-01"
+       },
+       {
+        "id": "sna-d30584dfe4",
+        "text": "they keep blocking my account \ud83d\ude12",
+        "date": "2026-11-27"
+       }
+      ]
+     }
+    ],
+    "weights_used": {
+     "frequency": 0.5,
+     "negativity": 0.35,
+     "recency": 0.15
+    },
+    "has_dates": true,
+    "unassigned_share": 0.02,
+    "sensitivity": [
+     {
+      "theme_name": "User experience and interface problems",
+      "Baseline": 1,
+      "Demand-driven": 1,
+      "Dissatisfaction-driven": 12,
+      "Emerging-issue-driven": 4,
+      "Equal-weight": 4,
+      "avg_rank": 4.4,
+      "rank_range": 11,
+      "top3_count": 2,
+      "top3_share": 0.4
+     },
+     {
+      "theme_name": "Lock screen and notification management",
+      "Baseline": 2,
+      "Demand-driven": 4,
+      "Dissatisfaction-driven": 1,
+      "Emerging-issue-driven": 1,
+      "Equal-weight": 1,
+      "avg_rank": 1.8,
+      "rank_range": 3,
+      "top3_count": 4,
+      "top3_share": 0.8
+     },
+     {
+      "theme_name": "App crashes and stability issues",
+      "Baseline": 3,
+      "Demand-driven": 2,
+      "Dissatisfaction-driven": 8,
+      "Emerging-issue-driven": 5,
+      "Equal-weight": 5,
+      "avg_rank": 4.6,
+      "rank_range": 6,
+      "top3_count": 2,
+      "top3_share": 0.4
+     },
+     {
+      "theme_name": "Ad and promotional content issues",
+      "Baseline": 4,
+      "Demand-driven": 3,
+      "Dissatisfaction-driven": 2,
+      "Emerging-issue-driven": 2,
+      "Equal-weight": 2,
+      "avg_rank": 2.6,
+      "rank_range": 2,
+      "top3_count": 4,
+      "top3_share": 0.8
+     },
+     {
+      "theme_name": "AI features and moderation problems",
+      "Baseline": 5,
+      "Demand-driven": 9,
+      "Dissatisfaction-driven": 3,
+      "Emerging-issue-driven": 3,
+      "Equal-weight": 3,
+      "avg_rank": 4.6,
+      "rank_range": 6,
+      "top3_count": 3,
+      "top3_share": 0.6
+     },
+     {
+      "theme_name": "App performance and speed",
+      "Baseline": 6,
+      "Demand-driven": 5,
+      "Dissatisfaction-driven": 4,
+      "Emerging-issue-driven": 7,
+      "Equal-weight": 6,
+      "avg_rank": 5.6,
+      "rank_range": 3,
+      "top3_count": 0,
+      "top3_share": 0.0
+     },
+     {
+      "theme_name": "Notification and privacy settings",
+      "Baseline": 7,
+      "Demand-driven": 7,
+      "Dissatisfaction-driven": 5,
+      "Emerging-issue-driven": 9,
+      "Equal-weight": 8,
+      "avg_rank": 7.2,
+      "rank_range": 4,
+      "top3_count": 0,
+      "top3_share": 0.0
+     },
+     {
+      "theme_name": "Account management and security concerns",
+      "Baseline": 8,
       "Demand-driven": 8,
       "Dissatisfaction-driven": 6,
-      "Emerging-issue-driven": 7,
+      "Emerging-issue-driven": 6,
       "Equal-weight": 7,
       "avg_rank": 7.0,
       "rank_range": 2,
       "top3_count": 0,
       "top3_share": 0.0
+     }
+    ],
+    "sensitivity_summary": {
+     "n_themes": 14,
+     "scenarios": {
+      "Baseline": {
+       "frequency": 0.5,
+       "negativity": 0.35,
+       "recency": 0.15
+      },
+      "Demand-driven": {
+       "frequency": 0.7,
+       "negativity": 0.2,
+       "recency": 0.1
+      },
+      "Dissatisfaction-driven": {
+       "frequency": 0.25,
+       "negativity": 0.6,
+       "recency": 0.15
+      },
+      "Emerging-issue-driven": {
+       "frequency": 0.3,
+       "negativity": 0.3,
+       "recency": 0.4
+      },
+      "Equal-weight": {
+       "frequency": 0.3333333333333333,
+       "negativity": 0.3333333333333333,
+       "recency": 0.3333333333333333
+      }
+     },
+     "rank_correlation_vs_baseline": {
+      "Demand-driven": {
+       "spearman_rho": 0.899,
+       "kendall_tau": 0.758
+      },
+      "Dissatisfaction-driven": {
+       "spearman_rho": 0.6,
+       "kendall_tau": 0.56
+      },
+      "Emerging-issue-driven": {
+       "spearman_rho": 0.916,
+       "kendall_tau": 0.78
+      },
+      "Equal-weight": {
+       "spearman_rho": 0.943,
+       "kendall_tau": 0.846
+      }
+     },
+     "baseline_top3_always_top3": 0,
+     "max_rank_range": 11,
+     "mean_rank_range": 4.0,
+     "stable_leaders": []
+    }
+   }
+  },
+  "C": {
+   "cal_ai": {
+    "top": [
+     {
+      "rank": 1,
+      "theme_name": "Paywall & Misleading 'Free' Pricing",
+      "score": 70.3,
+      "n_reviews": 39,
+      "share": 0.13,
+      "negativity": 0.9230769230769231,
+      "recency": 0.4358974358974359,
+      "frequency": 0.6290322580645161,
+      "n_negative": 36,
+      "n_neutral": 3,
+      "n_positive": 0,
+      "keywords": [
+       "paywall",
+       "not free",
+       "subscription",
+       "pay",
+       "onboarding",
+       "price"
+      ],
+      "description": "Users feel misled that the app requires a paid subscription after long onboarding, find it overpriced, and say it is not truly free.",
+      "quotes": [
+       {
+        "id": "cal-b5f6199eb1",
+        "text": "auto pays yearly without any permission, you'll just get notified thru gmail that you've avail yearly plan.",
+        "date": "2026-07-23"
+       },
+       {
+        "id": "cal-e4f70935d2",
+        "text": "I'm giving it a 1 star because you have to pay. I don't have the money to pay, not all people have money, don't download if you don't have money",
+        "date": "2026-01-23"
+       },
+       {
+        "id": "cal-403a847ba9",
+        "text": "app is garbage. doesn't work the day you pay for it. $30 wasted!",
+        "date": "2026-01-12"
+       }
+      ]
      },
      {
-      "theme_name": "Comparison to previous versions",
-      "Baseline": 8,
-      "Demand-driven": 7,
-      "Dissatisfaction-driven": 9,
-      "Emerging-issue-driven": 8,
-      "Equal-weight": 8,
-      "avg_rank": 8.0,
+      "rank": 2,
+      "theme_name": "Inaccurate AI Food Recognition & Calorie Data",
+      "score": 65.18,
+      "n_reviews": 32,
+      "share": 0.10666666666666667,
+      "negativity": 0.9375,
+      "recency": 0.4375,
+      "frequency": 0.5161290322580645,
+      "n_negative": 30,
+      "n_neutral": 0,
+      "n_positive": 2,
+      "keywords": [
+       "inaccurate",
+       "AI photo scan",
+       "barcode",
+       "calories wrong",
+       "macros",
+       "database"
+      ],
+      "description": "Photo and barcode scanning misidentify foods or portions and produce wrong calorie, macro and nutrition values, with limited food database coverage and unreliable edits.",
+      "quotes": [
+       {
+        "id": "cal-ee48a5568c",
+        "text": "Awful. AI photos feature results are WAAAYYY off! I really wanted to like this app so I didn't have to weigh all my ingredients but it simply doesn't work. 9 out of 10 times I've used the photo feature I've been really surprised by the results and when cross checking against\u2026",
+        "date": "2026-08-08"
+       },
+       {
+        "id": "cal-be774e74e7",
+        "text": "I took a picture of 3 eggs and it said there was 2... I tried to contact support about canceling and getting a refund (after only a few days of using this app) and they have not responded over a week later. Do not recommend. Also it does not let you choose the exact grams of the\u2026",
+        "date": "2026-01-09"
+       },
+       {
+        "id": "cal-2f119e0fe1",
+        "text": "things don't add up! as I log food, when I add up a macro or calories given on the food log, it's far off from the day's total summary given at the top. IE: app said I'd had 1368 calories but when I add up the calories from all my logged food it was actually 1133. it said 144\u2026",
+        "date": "2026-03-11"
+       }
+      ]
+     },
+     {
+      "rank": 3,
+      "theme_name": "Crashes, Lag & Bugs",
+      "score": 63.8,
+      "n_reviews": 38,
+      "share": 0.12666666666666668,
+      "negativity": 0.7894736842105263,
+      "recency": 0.3684210526315789,
+      "frequency": 0.6129032258064516,
+      "n_negative": 30,
+      "n_neutral": 4,
+      "n_positive": 4,
+      "keywords": [
+       "crashing",
+       "lag",
+       "buggy",
+       "glitches",
+       "widget",
+       "notifications"
+      ],
+      "description": "General technical failures including crashes, slowness, glitches, stuck loading, broken widget, push notification spam and broken features such as search, meal maker, water logging and badges.",
+      "quotes": [
+       {
+        "id": "cal-1d58f9c33c",
+        "text": "unusable at this point use to be good now lags pointless",
+        "date": "2026-11-26"
+       },
+       {
+        "id": "cal-10e9cbb00b",
+        "text": "tiene una semana que no me deja ocupar el bot\u00f3n mas par a subir mi comida",
+        "date": "2026-09-10"
+       },
+       {
+        "id": "cal-0ed3eb6013",
+        "text": "I've paid for the subscription but the app has processing difficulties and I haven't been able to log a meal since making payment. The support Email address option doesn't even take me through to any page or platform",
+        "date": "2026-02-21"
+       }
+      ]
+     },
+     {
+      "rank": 4,
+      "theme_name": "Account, Login & Platform Friction",
+      "score": 51.34,
+      "n_reviews": 16,
+      "share": 0.05333333333333334,
+      "negativity": 0.9375,
+      "recency": 0.375,
+      "frequency": 0.25806451612903225,
+      "n_negative": 15,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "sign in",
+       "account",
+       "onboarding",
+       "family plan",
+       "Samsung Health",
+       "sync"
+      ],
+      "description": "Sign-in failures, forced account creation, annoying onboarding, device-tied subscriptions, and Android/iPhone and integration limitations.",
+      "quotes": [
+       {
+        "id": "cal-5164db6ebf",
+        "text": "this app thrusts a request to review it before you have a chance to take the first photo of your first meal. let's hope that's not an indicator of how thoughtful and useful their program is.",
+        "date": "2026-02-22"
+       },
+       {
+        "id": "cal-f973bb5fd0",
+        "text": "I was unable to use my apple subscription so now I have a second one that I have to make. it was very difficult. Signing in with my gmail.",
+        "date": "2026-08-15"
+       },
+       {
+        "id": "cal-72a5ce88d6",
+        "text": "They're all the same, ask a lot of questions instead of getting to the point: estimating calories.",
+        "date": "2026-03-11"
+       }
+      ]
+     },
+     {
+      "rank": 5,
+      "theme_name": "Easy to Use & General Praise",
+      "score": 50.73,
+      "n_reviews": 62,
+      "share": 0.20666666666666667,
+      "negativity": 0.0,
+      "recency": 0.04838709677419355,
+      "frequency": 1.0,
+      "n_negative": 0,
+      "n_neutral": 1,
+      "n_positive": 61,
+      "keywords": [
+       "easy to use",
+       "best app",
+       "great",
+       "good",
+       "polished",
+       "love it"
+      ],
+      "description": "Short positive reviews and praise for the app's simplicity, polish and usefulness.",
+      "quotes": [
+       {
+        "id": "cal-16812e0f53",
+        "text": "I think is good \ud83d\udc4d",
+        "date": "2026-03-20"
+       },
+       {
+        "id": "cal-2f724310a9",
+        "text": "best thing I used",
+        "date": "2026-05-14"
+       },
+       {
+        "id": "cal-17653e9137",
+        "text": "it helped me , thanks cal AI \ud83d\udd25\ud83d\udc9e",
+        "date": "2026-06-08"
+       }
+      ]
+     },
+     {
+      "rank": 6,
+      "theme_name": "Trial, Billing & Refund Problems",
+      "score": 49.15,
+      "n_reviews": 14,
+      "share": 0.04666666666666667,
+      "negativity": 0.9285714285714286,
+      "recency": 0.35714285714285715,
+      "frequency": 0.22580645161290325,
+      "n_negative": 13,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "free trial",
+       "charged",
+       "refund",
+       "cancel",
+       "auto-renewal",
+       "credit card"
+      ],
+      "description": "Complaints about free trials that charge immediately, unexpected auto-renewals, charges after cancelling, and refunds denied or ignored.",
+      "quotes": [
+       {
+        "id": "cal-0d7ee71587",
+        "text": "I thought I had a trial period. I was charged $27 for a full year. This app isn't worth $5. The AI search is often wrong & hangs. Eating home made recipes you add each ingredient one by one. If you use ground turkey you have to edit every meal and then the calorie, fat and\u2026",
+        "date": "2026-08-29"
+       },
+       {
+        "id": "cal-a204d7edc1",
+        "text": "makes you go through a whole process then tells you you have to pay",
+        "date": "2026-01-14"
+       },
+       {
+        "id": "cal-a6ac03fa78",
+        "text": "the free trial is a lie",
+        "date": "2026-10-21"
+       }
+      ]
+     },
+     {
+      "rank": 7,
+      "theme_name": "Data Loss, Streak & Goal Resets",
+      "score": 46.45,
+      "n_reviews": 8,
+      "share": 0.02666666666666667,
+      "negativity": 0.875,
+      "recency": 0.625,
+      "frequency": 0.12903225806451613,
+      "n_negative": 7,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "streak",
+       "lost data",
+       "reset",
+       "history",
+       "edits not saving"
+      ],
+      "description": "Streaks reset despite daily logging, and logged food, history, edits or goals are lost or changed unexpectedly.",
+      "quotes": [
+       {
+        "id": "cal-52632fac44",
+        "text": "This app was accidentally deleted from my phone, I redownloaded it and logged into the account I pay for and all of my information is gone. I double checked and made sure it's the correct email with the subscription and all of my entries from over a month of recording, meals,\u2026",
+        "date": "2026-08-15"
+       },
+       {
+        "id": "cal-2e6a4e1158",
+        "text": "I have been using this app for almost 3 months on Premium. It has helped me track and be mindful of my calories however, the AI scanner doesn't work super well. I have to correct most things which is easy enough but a bit tedious. I don't think it's very good at calculating\u2026",
+        "date": "2026-08-27"
+       },
+       {
+        "id": "cal-615fbaaf3b",
+        "text": "I have no idea what happened. but, after one week, I lost all the food I recorded. None, nada is saved in my app. They already took one year worth of membership fee. My next fee is due March 31st, 2027. I don't even know what to think. Especially when there are two apps doing\u2026",
+        "date": "2026-04-08"
+       }
+      ]
+     },
+     {
+      "rank": 8,
+      "theme_name": "Unresponsive Customer Support",
+      "score": 45.03,
+      "n_reviews": 5,
+      "share": 0.016666666666666666,
+      "negativity": 1.0,
+      "recency": 0.4,
+      "frequency": 0.08064516129032258,
+      "n_negative": 5,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "support",
+       "email",
+       "no response",
+       "ignored",
+       "unhelpful"
+      ],
+      "description": "Support emails go unanswered or issues, refunds and transactions are not resolved.",
+      "quotes": [
+       {
+        "id": "cal-8c8afd7f25",
+        "text": "terrible app and garbage customer support i have a problem with this app and they said they would look into it when I messaged them back 2 weeks later because I didn't hear anything from them they ignored me and didn't respond",
+        "date": "2026-09-09"
+       },
+       {
+        "id": "cal-a60e7303e5",
+        "text": "DO NOT SUBS! Worst app ever 1/5 - i had worst experience on their email support. wont give me refund. their free 3 day trial is a trap. $26 is not something you could earn here in 1 day. it would take at least whole week to earn that. I have to do OT's and weekend shift just to\u2026",
+        "date": "2026-03-14"
+       },
+       {
+        "id": "cal-3ed440a3fc",
+        "text": "So many glitches, and support is very unhelpful",
+        "date": "2026-08-23"
+       }
+      ]
+     }
+    ],
+    "weights_used": {
+     "frequency": 0.5,
+     "negativity": 0.35,
+     "recency": 0.15
+    },
+    "has_dates": true,
+    "unassigned_share": 0.006666666666666667,
+    "sensitivity": [
+     {
+      "theme_name": "Paywall & Misleading 'Free' Pricing",
+      "Baseline": 1,
+      "Demand-driven": 2,
+      "Dissatisfaction-driven": 1,
+      "Emerging-issue-driven": 1,
+      "Equal-weight": 1,
+      "avg_rank": 1.2,
+      "rank_range": 1,
+      "top3_count": 5,
+      "top3_share": 1.0
+     },
+     {
+      "theme_name": "Inaccurate AI Food Recognition & Calorie Data",
+      "Baseline": 2,
+      "Demand-driven": 4,
+      "Dissatisfaction-driven": 2,
+      "Emerging-issue-driven": 2,
+      "Equal-weight": 2,
+      "avg_rank": 2.4,
       "rank_range": 2,
+      "top3_count": 4,
+      "top3_share": 0.8
+     },
+     {
+      "theme_name": "Crashes, Lag & Bugs",
+      "Baseline": 3,
+      "Demand-driven": 3,
+      "Dissatisfaction-driven": 4,
+      "Emerging-issue-driven": 3,
+      "Equal-weight": 3,
+      "avg_rank": 3.2,
+      "rank_range": 1,
+      "top3_count": 4,
+      "top3_share": 0.8
+     },
+     {
+      "theme_name": "Account, Login & Platform Friction",
+      "Baseline": 4,
+      "Demand-driven": 6,
+      "Dissatisfaction-driven": 3,
+      "Emerging-issue-driven": 5,
+      "Equal-weight": 5,
+      "avg_rank": 4.6,
+      "rank_range": 3,
+      "top3_count": 1,
+      "top3_share": 0.2
+     },
+     {
+      "theme_name": "Easy to Use & General Praise",
+      "Baseline": 5,
+      "Demand-driven": 1,
+      "Dissatisfaction-driven": 10,
+      "Emerging-issue-driven": 10,
+      "Equal-weight": 9,
+      "avg_rank": 7.0,
+      "rank_range": 9,
+      "top3_count": 1,
+      "top3_share": 0.2
+     },
+     {
+      "theme_name": "Trial, Billing & Refund Problems",
+      "Baseline": 6,
+      "Demand-driven": 7,
+      "Dissatisfaction-driven": 6,
+      "Emerging-issue-driven": 6,
+      "Equal-weight": 6,
+      "avg_rank": 6.2,
+      "rank_range": 1,
+      "top3_count": 0,
+      "top3_share": 0.0
+     },
+     {
+      "theme_name": "Data Loss, Streak & Goal Resets",
+      "Baseline": 7,
+      "Demand-driven": 8,
+      "Dissatisfaction-driven": 7,
+      "Emerging-issue-driven": 4,
+      "Equal-weight": 4,
+      "avg_rank": 6.0,
+      "rank_range": 4,
+      "top3_count": 0,
+      "top3_share": 0.0
+     },
+     {
+      "theme_name": "Unresponsive Customer Support",
+      "Baseline": 8,
+      "Demand-driven": 10,
+      "Dissatisfaction-driven": 5,
+      "Emerging-issue-driven": 7,
+      "Equal-weight": 7,
+      "avg_rank": 7.4,
+      "rank_range": 5,
       "top3_count": 0,
       "top3_share": 0.0
      }
@@ -2726,291 +4228,339 @@
      },
      "rank_correlation_vs_baseline": {
       "Demand-driven": {
-       "spearman_rho": 0.944,
-       "kendall_tau": 0.848
-      },
-      "Dissatisfaction-driven": {
-       "spearman_rho": 0.853,
+       "spearman_rho": 0.825,
        "kendall_tau": 0.667
       },
+      "Dissatisfaction-driven": {
+       "spearman_rho": 0.832,
+       "kendall_tau": 0.697
+      },
       "Emerging-issue-driven": {
-       "spearman_rho": 0.937,
-       "kendall_tau": 0.848
+       "spearman_rho": 0.832,
+       "kendall_tau": 0.727
       },
       "Equal-weight": {
-       "spearman_rho": 0.937,
-       "kendall_tau": 0.848
+       "spearman_rho": 0.874,
+       "kendall_tau": 0.758
       }
      },
      "baseline_top3_always_top3": 1,
-     "max_rank_range": 5,
-     "mean_rank_range": 2.17,
+     "max_rank_range": 9,
+     "mean_rank_range": 3.17,
      "stable_leaders": [
-      "Confusing navigation and interface design"
+      "Paywall & Misleading 'Free' Pricing"
      ]
     }
    },
-   "snapchat": {
+   "espn_fantasy": {
     "top": [
      {
       "rank": 1,
-      "theme_name": "Real-time activity tracking",
-      "score": 66.9,
-      "n_reviews": 29,
-      "share": 0.09666666666666666,
-      "negativity": 0.3793103448275862,
-      "recency": 0.2413793103448276,
+      "theme_name": "App won't open or stuck loading",
+      "score": 86.92,
+      "n_reviews": 78,
+      "share": 0.26,
+      "negativity": 0.9615384615384616,
+      "recency": 0.21794871794871795,
       "frequency": 1.0,
-      "n_negative": 11,
-      "n_neutral": 7,
-      "n_positive": 11,
+      "n_negative": 75,
+      "n_neutral": 2,
+      "n_positive": 1,
       "keywords": [
-       "real time",
-       "active",
-       "status"
+       "won't open",
+       "loading screen",
+       "splash screen",
+       "reinstall",
+       "stuck",
+       "clear cache"
       ],
-      "description": "Customers report missing real-time activity tracking functionality",
+      "description": "The app fails to launch or hangs on the logo/loading screen, often persisting through reinstalls and cache clearing.",
       "quotes": [
        {
-        "id": "sna-13609ee41a",
-        "text": "this is too good bt something which is missing is that its not showing real time when they are active",
-        "date": "2026-11-28"
+        "id": "esp-f6978c2ae2",
+        "text": "absolute waste of time app doesn't open when I click it now. Its only opened for me twice now it doesn't all I get is just get a pulsating logo unless this is fixed I wouldn't bother with it.",
+        "date": "2026-10-04"
        },
        {
-        "id": "sna-b0ab688aae",
-        "text": "very nice really \ud83d\udc4d\ud83d\ude03\ud83d\ude03\ud83d\ude07",
-        "date": "2026-11-28"
+        "id": "esp-93d297a2f7",
+        "text": "I have to uninstall and reinstall the app repeatedly to get it to load. gets stuck on the loading screen. almost every time",
+        "date": "2026-09-18"
        },
        {
-        "id": "sna-4128bdf160",
-        "text": ".5x is not there for android",
-        "date": "2026-11-29"
+        "id": "esp-728b378dfc",
+        "text": "my fav thing about this app is that sometimes it refuses to open and just pulses the logo forwver",
+        "date": "2026-09-13"
        }
       ]
      },
      {
       "rank": 2,
-      "theme_name": "Lock screen notifications",
-      "score": 51.72,
-      "n_reviews": 1,
-      "share": 0.0033333333333333335,
-      "negativity": 1.0,
-      "recency": 1.0,
-      "frequency": 0.034482758620689655,
-      "n_negative": 1,
-      "n_neutral": 0,
-      "n_positive": 0,
+      "theme_name": "Crashes, glitches and slow performance",
+      "score": 58.35,
+      "n_reviews": 36,
+      "share": 0.12,
+      "negativity": 0.8888888888888888,
+      "recency": 0.2777777777777778,
+      "frequency": 0.4615384615384615,
+      "n_negative": 32,
+      "n_neutral": 2,
+      "n_positive": 2,
       "keywords": [
-       "lock screen",
-       "snap notifications",
-       "disable"
+       "crashes",
+       "freezes",
+       "glitchy",
+       "slow",
+       "takes forever",
+       "reload"
       ],
-      "description": "Customers report being unable to disable snap notifications on lock screen",
+      "description": "The app crashes, freezes, glitches, shows wrong data, or is very slow and intermittent to load and reload.",
       "quotes": [
        {
-        "id": "sna-25b36e990d",
-        "text": "Annoyed, I don't want snap on my lock screen. I should have to say no once not everytime I open the app. Please fix this, it's annoying.",
-        "date": "2026-11-30"
+        "id": "esp-9fc5ed6f56",
+        "text": "opening night of the season and the app crashes. sucks.",
+        "date": "2026-09-10"
+       },
+       {
+        "id": "esp-b954ba569c",
+        "text": "super clunky. takes forever to load at times and constantly crashes.",
+        "date": "2026-10-15"
+       },
+       {
+        "id": "esp-15f073771a",
+        "text": "The absolute worst fantasy app I've used. I have used CBS, nfl network, Yahoo, sleeper. Had to close out the app and go back in way too much. I didn't even make my final 5 picks because of that. The aesthetics is aweful. Ease of use, selections and overall only proves why its\u2026",
+        "date": "2026-09-04"
        }
       ]
      },
      {
       "rank": 3,
-      "theme_name": "In-app ads and pop-ups",
-      "score": 51.72,
-      "n_reviews": 1,
-      "share": 0.0033333333333333335,
-      "negativity": 1.0,
-      "recency": 1.0,
-      "frequency": 0.034482758620689655,
-      "n_negative": 1,
-      "n_neutral": 0,
-      "n_positive": 0,
+      "theme_name": "Confusing UI, layout and navigation",
+      "score": 55.23,
+      "n_reviews": 30,
+      "share": 0.1,
+      "negativity": 0.9,
+      "recency": 0.3,
+      "frequency": 0.38461538461538464,
+      "n_negative": 27,
+      "n_neutral": 2,
+      "n_positive": 1,
       "keywords": [
-       "ads",
-       "pop-ups",
-       "forced",
-       "messing"
+       "navigate",
+       "confusing",
+       "layout",
+       "cluttered",
+       "user friendly",
+       "redesign"
       ],
-      "description": "Excessive or unwanted ads and pop-ups",
+      "description": "The redesigned interface is cluttered, unintuitive, and hard to navigate or use, with a learning curve for some.",
       "quotes": [
        {
-        "id": "sna-01345b048a",
-        "text": "lol forced pop ups adds when opening the app, pathetic... also stop messing with my settings.. still",
-        "date": "2026-12-01"
+        "id": "esp-35aa92291e",
+        "text": "TERRIBLE! Crashes all the time and is confusing to navigate.",
+        "date": "2026-10-06"
+       },
+       {
+        "id": "esp-11b863eb54",
+        "text": "not easy to recognize \"headers\"/not the meaning. not easy to \"toggle\" between my team and available players. titles of positions are not displayed on my bench, also not the easiest, considering the effectiveness or efficiency. make the waiver more obvious...it matters! word on\u2026",
+        "date": "2026-10-16"
+       },
+       {
+        "id": "esp-6466758efd",
+        "text": "Needlessly difficult to use. It takes multiple menus just to change players. No scoreboards available. Equal screen space given to ads, promotions and gambling recruitment as the actual fantasy football interface",
+        "date": "2026-09-27"
        }
       ]
      },
      {
       "rank": 4,
-      "theme_name": "Camera support for specific devices",
-      "score": 51.72,
-      "n_reviews": 1,
-      "share": 0.0033333333333333335,
-      "negativity": 1.0,
-      "recency": 1.0,
-      "frequency": 0.034482758620689655,
-      "n_negative": 1,
-      "n_neutral": 0,
+      "theme_name": "Missing or removed fantasy features",
+      "score": 53.64,
+      "n_reviews": 32,
+      "share": 0.10666666666666667,
+      "negativity": 0.8125,
+      "recency": 0.3125,
+      "frequency": 0.41025641025641024,
+      "n_negative": 26,
+      "n_neutral": 6,
       "n_positive": 0,
       "keywords": [
-       "vivo",
-       "camera",
-       "telephoto",
-       "ultra wide"
+       "missing features",
+       "auto draft",
+       "waiver",
+       "transactions",
+       "stats",
+       "commissioner"
       ],
-      "description": "Customers report camera features not being supported on certain devices",
+      "description": "Users cite missing or removed league, draft, roster, stats, and waiver functionality compared with other platforms or earlier versions.",
       "quotes": [
        {
-        "id": "sna-eea4dd1c7e",
-        "text": "my vivo v70 has ultra wide camera and telephoto camera, But it doesn't show on snapchat so please add theses to snapchat in all vivo phone origin os",
-        "date": "2026-12-01"
+        "id": "esp-3eb36af2d4",
+        "text": "It's alright , Wish players weren't locked on your BENCH kinda stupid",
+        "date": "2026-09-13"
+       },
+       {
+        "id": "esp-f8be11d6fb",
+        "text": "brutal. full names and no positions for players on bench. not a fan but guess I have to. losing sponsored by miller lite ffs \ud83e\udee3",
+        "date": "2026-09-15"
+       },
+       {
+        "id": "esp-f41af47e5d",
+        "text": "Worst app on my phone! Takes multiple opening and shutdowns of the App until you get in, sometimes you don't. Easier to go to the website than use this app. The UI for Match view has some lock symbols instead of showing your players points, so dumb. Also the filters for player\u2026",
+        "date": "2026-10-04"
        }
       ]
      },
      {
       "rank": 5,
-      "theme_name": "Account blocking without appeal",
-      "score": 47.84,
-      "n_reviews": 6,
-      "share": 0.02,
+      "theme_name": "Worse than old NFL Fantasy app after merger",
+      "score": 53.0,
+      "n_reviews": 23,
+      "share": 0.07666666666666666,
       "negativity": 1.0,
-      "recency": 0.16666666666666666,
-      "frequency": 0.20689655172413793,
-      "n_negative": 6,
+      "recency": 0.21739130434782608,
+      "frequency": 0.2948717948717948,
+      "n_negative": 23,
       "n_neutral": 0,
       "n_positive": 0,
       "keywords": [
-       "blocked",
-       "locked",
-       "no information",
-       "appeal"
+       "NFL Fantasy",
+       "merge",
+       "old app",
+       "migration",
+       "bring back",
+       "downgrade"
       ],
-      "description": "Customers report account being blocked without explanation or appeal process",
+      "description": "Users forced to migrate from the NFL Fantasy app find ESPN inferior and want the old app back.",
       "quotes": [
        {
-        "id": "sna-d30584dfe4",
-        "text": "they keep blocking my account \ud83d\ude12",
-        "date": "2026-11-27"
+        "id": "esp-93f6bf499d",
+        "text": "Would have preferred they didn't merge NFL Fantasy and this app. NFL was much easier to navigate.",
+        "date": "2026-09-23"
        },
        {
-        "id": "sna-2984eb0bfa",
-        "text": "They locked my account for a day without any information as to why and no clear way to appeal. Their AI sucks. I deleted both my account and the app. multiple years of memories can be stolen from you with no explanation. Companies do NOT take care of customers anymore and I will\u2026",
-        "date": "2026-11-30"
+        "id": "esp-4182d3e23b",
+        "text": "nfl fantasy was way better",
+        "date": "2026-09-10"
        },
        {
-        "id": "sna-de5a5b4035",
-        "text": "hanging can't add music why doing vd with flitter",
-        "date": "2026-11-30"
+        "id": "esp-0ab802bd3d",
+        "text": "Always down. Wish Disney and ESPN did not buy nfl network thier fantasy football app was miles better. Avoid this if you can. Go to a different fantasy app.",
+        "date": "2026-10-18"
        }
       ]
      },
      {
       "rank": 6,
-      "theme_name": "Notification spam",
-      "score": 43.62,
-      "n_reviews": 5,
-      "share": 0.016666666666666666,
+      "theme_name": "General dislike and negative opinions",
+      "score": 45.19,
+      "n_reviews": 12,
+      "share": 0.04,
       "negativity": 1.0,
-      "recency": 0.0,
-      "frequency": 0.1724137931034483,
-      "n_negative": 5,
+      "recency": 0.16666666666666666,
+      "frequency": 0.15384615384615385,
+      "n_negative": 12,
       "n_neutral": 0,
       "n_positive": 0,
       "keywords": [
-       "push notifications",
-       "notification spam",
-       "notification settings"
+       "terrible",
+       "worst",
+       "trash",
+       "sucks",
+       "hate",
+       "garbage"
       ],
-      "description": "Excessive push notifications that users find intrusive and unmanageable",
+      "description": "Broad dissatisfaction without a specific issue, calling the app trash or the worst.",
       "quotes": [
        {
-        "id": "sna-559812098f",
-        "text": "STOP with the push notifications. I have turned them off a half dozen times in the last 6 weeks. listen to my choice. I am strongly considering using other platforms and deleting my snap account and uninstalling",
-        "date": "2026-11-26"
+        "id": "esp-85bf223405",
+        "text": "just terrible.. can't believe this is a Disney company product",
+        "date": "2026-09-29"
        },
        {
-        "id": "sna-4e7fd92216",
-        "text": "EVERY SINGLE UPDATE CHANGES SETTING WITHOUT PERMISSION. NOTIFICATIONS I DO NOT WANT KEEP POPPING UP.",
-        "date": "2026-11-26"
+        "id": "esp-0b6d709220",
+        "text": "dogshit compared to the old fantasy app",
+        "date": "2026-09-28"
        },
        {
-        "id": "sna-c81dc59710",
-        "text": "Snapchat would still be relevant and used today if they just stopped pushing unimportant notifications every 2-3 hours. I can see how people get annoyed and turn off all notifications, making the app essentially useless. There are 29 different notification settings for this app,\u2026",
-        "date": "2026-11-29"
+        "id": "esp-4c253f9862",
+        "text": "I do not like the new app. I miss the old app.",
+        "date": "2026-10-22"
        }
       ]
      },
      {
       "rank": 7,
-      "theme_name": "App crashes and installation problems",
-      "score": 40.17,
-      "n_reviews": 3,
-      "share": 0.01,
-      "negativity": 1.0,
-      "recency": 0.0,
-      "frequency": 0.10344827586206896,
-      "n_negative": 3,
-      "n_neutral": 0,
+      "theme_name": "Preference for competitor apps",
+      "score": 42.41,
+      "n_reviews": 10,
+      "share": 0.03333333333333333,
+      "negativity": 0.9,
+      "recency": 0.3,
+      "frequency": 0.1282051282051282,
+      "n_negative": 9,
+      "n_neutral": 1,
       "n_positive": 0,
       "keywords": [
-       "install",
-       "crashes",
-       "data lost",
-       "uninstall"
+       "Sleeper",
+       "Yahoo",
+       "switch",
+       "move my league",
+       "better"
       ],
-      "description": "Issues with app installation, crashes, or data loss",
+      "description": "Users say Sleeper, Yahoo, or other apps are better and plan to move their leagues.",
       "quotes": [
        {
-        "id": "sna-7242deacc6",
-        "text": "not able to install and my all data is lost",
-        "date": "2026-11-29"
+        "id": "esp-6ee53bf854",
+        "text": "I've played fantasy sports for as long as there's been fantasy sports online. This is the absolute worst format I've ever used. From the layout, which is the complete opposite of User Friendly, to the scoring systems used in all the sports, it's ALL bad. It's an embarrassment to\u2026",
+        "date": "2026-11-17"
        },
        {
-        "id": "sna-4efb827910",
-        "text": "uninstalled app due to having some issue. now it will not reinstall on my S24 ultra",
-        "date": "2026-11-28"
+        "id": "esp-bfd4f82d6d",
+        "text": "this app is the worst fantasy app imo, will move my league elsewhere next year",
+        "date": "2026-11-01"
        },
        {
-        "id": "sna-3048163fdf",
-        "text": "I can't not saved any one snap...",
-        "date": "2026-11-26"
+        "id": "esp-e3018b2902",
+        "text": "always load slow sleeper's so much better lol",
+        "date": "2026-09-20"
        }
       ]
      },
      {
       "rank": 8,
-      "theme_name": "App performance issues",
-      "score": 40.17,
-      "n_reviews": 3,
-      "share": 0.01,
+      "theme_name": "Broken after recent update or inaccurate data",
+      "score": 41.31,
+      "n_reviews": 4,
+      "share": 0.013333333333333334,
       "negativity": 1.0,
-      "recency": 0.0,
-      "frequency": 0.10344827586206896,
-      "n_negative": 3,
+      "recency": 0.25,
+      "frequency": 0.05128205128205128,
+      "n_negative": 4,
       "n_neutral": 0,
       "n_positive": 0,
       "keywords": [
-       "slow",
-       "performance",
-       "lag"
+       "latest update",
+       "worse this year",
+       "inaccurate",
+       "match percentage",
+       "fix needed"
       ],
-      "description": "Customers report app running slowly or crashing",
+      "description": "The app got worse after the latest update, or shows inaccurate information and odds.",
       "quotes": [
        {
-        "id": "sna-12a43fcc69",
-        "text": "the app runs slow",
-        "date": "2026-11-28"
+        "id": "esp-cd0acf082f",
+        "text": "I received the latest update apparently yesterday and now it does not connect at all. it just cycles and cycles and cycles and Cycles",
+        "date": "2026-09-13"
        },
        {
-        "id": "sna-989c1c05c2",
-        "text": "app is not working with wifi",
-        "date": "2026-11-27"
+        "id": "esp-5e5ac194f3",
+        "text": "App hardly loads anything. Have to restart it multiple times when using. Has definately been worse this year.",
+        "date": "2026-11-19"
        },
        {
-        "id": "sna-83147db8ea",
-        "text": "my snap is not updated",
-        "date": "2026-11-29"
+        "id": "esp-784792950b",
+        "text": "don't believe the match percentage. it changes it with out anything changing. garbage. hard to navigate as well. terrible app",
+        "date": "2026-10-03"
        }
       ]
      }
@@ -3021,107 +4571,107 @@
      "recency": 0.15
     },
     "has_dates": true,
-    "unassigned_share": 0.6666666666666666,
+    "unassigned_share": 0.013333333333333334,
     "sensitivity": [
      {
-      "theme_name": "Real-time activity tracking",
+      "theme_name": "App won't open or stuck loading",
       "Baseline": 1,
       "Demand-driven": 1,
-      "Dissatisfaction-driven": 17,
-      "Emerging-issue-driven": 4,
-      "Equal-weight": 4,
-      "avg_rank": 5.4,
-      "rank_range": 16,
-      "top3_count": 2,
-      "top3_share": 0.4
-     },
-     {
-      "theme_name": "Lock screen notifications",
-      "Baseline": 2,
-      "Demand-driven": 4,
       "Dissatisfaction-driven": 1,
       "Emerging-issue-driven": 1,
       "Equal-weight": 1,
-      "avg_rank": 1.8,
-      "rank_range": 3,
-      "top3_count": 4,
-      "top3_share": 0.8
+      "avg_rank": 1.0,
+      "rank_range": 0,
+      "top3_count": 5,
+      "top3_share": 1.0
      },
      {
-      "theme_name": "In-app ads and pop-ups",
-      "Baseline": 3,
-      "Demand-driven": 5,
-      "Dissatisfaction-driven": 2,
+      "theme_name": "Crashes, glitches and slow performance",
+      "Baseline": 2,
+      "Demand-driven": 2,
+      "Dissatisfaction-driven": 3,
       "Emerging-issue-driven": 2,
       "Equal-weight": 2,
-      "avg_rank": 2.8,
-      "rank_range": 3,
-      "top3_count": 4,
-      "top3_share": 0.8
+      "avg_rank": 2.2,
+      "rank_range": 1,
+      "top3_count": 5,
+      "top3_share": 1.0
      },
      {
-      "theme_name": "Camera support for specific devices",
-      "Baseline": 4,
-      "Demand-driven": 6,
-      "Dissatisfaction-driven": 3,
+      "theme_name": "Confusing UI, layout and navigation",
+      "Baseline": 3,
+      "Demand-driven": 4,
+      "Dissatisfaction-driven": 4,
       "Emerging-issue-driven": 3,
       "Equal-weight": 3,
-      "avg_rank": 3.8,
-      "rank_range": 3,
+      "avg_rank": 3.4,
+      "rank_range": 1,
       "top3_count": 3,
       "top3_share": 0.6
      },
      {
-      "theme_name": "Account blocking without appeal",
-      "Baseline": 5,
+      "theme_name": "Missing or removed fantasy features",
+      "Baseline": 4,
       "Demand-driven": 3,
-      "Dissatisfaction-driven": 4,
-      "Emerging-issue-driven": 5,
-      "Equal-weight": 5,
+      "Dissatisfaction-driven": 7,
+      "Emerging-issue-driven": 4,
+      "Equal-weight": 4,
       "avg_rank": 4.4,
-      "rank_range": 2,
+      "rank_range": 4,
       "top3_count": 1,
       "top3_share": 0.2
      },
      {
-      "theme_name": "Notification spam",
+      "theme_name": "Worse than old NFL Fantasy app after merger",
+      "Baseline": 5,
+      "Demand-driven": 5,
+      "Dissatisfaction-driven": 2,
+      "Emerging-issue-driven": 5,
+      "Equal-weight": 5,
+      "avg_rank": 4.4,
+      "rank_range": 3,
+      "top3_count": 1,
+      "top3_share": 0.2
+     },
+     {
+      "theme_name": "General dislike and negative opinions",
       "Baseline": 6,
       "Demand-driven": 7,
       "Dissatisfaction-driven": 5,
       "Emerging-issue-driven": 8,
-      "Equal-weight": 6,
-      "avg_rank": 6.4,
-      "rank_range": 3,
-      "top3_count": 0,
-      "top3_share": 0.0
-     },
-     {
-      "theme_name": "App crashes and installation problems",
-      "Baseline": 7,
-      "Demand-driven": 9,
-      "Dissatisfaction-driven": 6,
-      "Emerging-issue-driven": 9,
       "Equal-weight": 7,
-      "avg_rank": 7.6,
+      "avg_rank": 6.6,
       "rank_range": 3,
       "top3_count": 0,
       "top3_share": 0.0
      },
      {
-      "theme_name": "App performance issues",
+      "theme_name": "Preference for competitor apps",
+      "Baseline": 7,
+      "Demand-driven": 8,
+      "Dissatisfaction-driven": 8,
+      "Emerging-issue-driven": 6,
+      "Equal-weight": 6,
+      "avg_rank": 7.0,
+      "rank_range": 2,
+      "top3_count": 0,
+      "top3_share": 0.0
+     },
+     {
+      "theme_name": "Broken after recent update or inaccurate data",
       "Baseline": 8,
-      "Demand-driven": 10,
-      "Dissatisfaction-driven": 7,
-      "Emerging-issue-driven": 10,
+      "Demand-driven": 11,
+      "Dissatisfaction-driven": 6,
+      "Emerging-issue-driven": 7,
       "Equal-weight": 8,
-      "avg_rank": 8.6,
-      "rank_range": 3,
+      "avg_rank": 8.0,
+      "rank_range": 5,
       "top3_count": 0,
       "top3_share": 0.0
      }
     ],
     "sensitivity_summary": {
-     "n_themes": 27,
+     "n_themes": 13,
      "scenarios": {
       "Baseline": {
        "frequency": 0.5,
@@ -3151,25 +4701,501 @@
      },
      "rank_correlation_vs_baseline": {
       "Demand-driven": {
-       "spearman_rho": 0.824,
-       "kendall_tau": 0.772
+       "spearman_rho": 0.863,
+       "kendall_tau": 0.769
       },
       "Dissatisfaction-driven": {
-       "spearman_rho": 0.915,
-       "kendall_tau": 0.892
+       "spearman_rho": 0.912,
+       "kendall_tau": 0.795
       },
       "Emerging-issue-driven": {
-       "spearman_rho": 0.77,
-       "kendall_tau": 0.726
+       "spearman_rho": 0.967,
+       "kendall_tau": 0.897
       },
       "Equal-weight": {
-       "spearman_rho": 0.932,
-       "kendall_tau": 0.875
+       "spearman_rho": 0.978,
+       "kendall_tau": 0.923
+      }
+     },
+     "baseline_top3_always_top3": 2,
+     "max_rank_range": 6,
+     "mean_rank_range": 2.31,
+     "stable_leaders": [
+      "App won't open or stuck loading",
+      "Crashes, glitches and slow performance"
+     ]
+    }
+   },
+   "snapchat": {
+    "top": [
+     {
+      "rank": 1,
+      "theme_name": "General praise",
+      "score": 54.35,
+      "n_reviews": 84,
+      "share": 0.28,
+      "negativity": 0.011904761904761904,
+      "recency": 0.2619047619047619,
+      "frequency": 1.0,
+      "n_negative": 1,
+      "n_neutral": 1,
+      "n_positive": 82,
+      "keywords": [
+       "best app",
+       "love",
+       "favourite",
+       "good app",
+       "amazing",
+       "nice"
+      ],
+      "description": "Short, generic positive reviews expressing love for Snapchat without citing specific features or issues.",
+      "quotes": [
+       {
+        "id": "sna-6faca1dbbb",
+        "text": "This app is amazing \ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03\ud83d\ude03",
+        "date": "2026-12-01"
+       },
+       {
+        "id": "sna-75c75850a3",
+        "text": "it's a good app and makes good calls and text and video fun",
+        "date": "2026-11-30"
+       },
+       {
+        "id": "sna-8d5e9efd2e",
+        "text": "one of the best app",
+        "date": "2026-11-29"
+       }
+      ]
+     },
+     {
+      "rank": 2,
+      "theme_name": "Install, download and app not working",
+      "score": 51.57,
+      "n_reviews": 29,
+      "share": 0.09666666666666666,
+      "negativity": 0.8620689655172413,
+      "recency": 0.27586206896551724,
+      "frequency": 0.3452380952380952,
+      "n_negative": 25,
+      "n_neutral": 3,
+      "n_positive": 1,
+      "keywords": [
+       "not downloading",
+       "not opening",
+       "crashing",
+       "install",
+       "glitching",
+       "hanging"
+      ],
+      "description": "The app fails to download, install, open, update, or crashes, hangs and runs slowly or glitches on user devices.",
+      "quotes": [
+       {
+        "id": "sna-62ba2ff699",
+        "text": "my own is not opening",
+        "date": "2026-11-26"
+       },
+       {
+        "id": "sna-03dc80bc5f",
+        "text": "aap nahi open ho raha hai mera",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-71be370117",
+        "text": "please fix the annoying issues in this app, I'm unable to send or reply messages for weeks now please you guys should fix the issue",
+        "date": "2026-12-01"
+       }
+      ]
+     },
+     {
+      "rank": 3,
+      "theme_name": "Account bans, locks and access problems",
+      "score": 50.4,
+      "n_reviews": 20,
+      "share": 0.06666666666666667,
+      "negativity": 0.95,
+      "recency": 0.35,
+      "frequency": 0.23809523809523808,
+      "n_negative": 19,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "account locked",
+       "banned",
+       "suspended",
+       "login",
+       "account recovery",
+       "support"
+      ],
+      "description": "Accounts are locked, banned or suspended without clear reason or appeal, and users cannot log in or recover accounts despite weak support.",
+      "quotes": [
+       {
+        "id": "sna-246fedbfdc",
+        "text": "Mera account kyon lock kiya gaya hai",
+        "date": "2026-12-02"
+       },
+       {
+        "id": "sna-578bd85f12",
+        "text": "\u0628\u0627\u0698 \u0646\u0645\u06cc\u0634\u0647 \u0644\u0637\u0641\u0627 \u0631\u0633\u06cc\u062f\u06af\u06cc \u06a9\u0646\u06cc\u062f",
+        "date": "2026-11-27"
+       },
+       {
+        "id": "sna-d30584dfe4",
+        "text": "they keep blocking my account \ud83d\ude12",
+        "date": "2026-11-27"
+       }
+      ]
+     },
+     {
+      "rank": 4,
+      "theme_name": "Unwanted and re-enabled notifications",
+      "score": 48.68,
+      "n_reviews": 19,
+      "share": 0.06333333333333334,
+      "negativity": 1.0,
+      "recency": 0.15789473684210525,
+      "frequency": 0.2261904761904762,
+      "n_negative": 19,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "notifications",
+       "re-enabled",
+       "promotional",
+       "turned off",
+       "settings changed",
+       "team Snapchat"
+      ],
+      "description": "Users complain that notification settings are changed or promotional and new notification categories are re-enabled after updates and cannot be turned off.",
+      "quotes": [
+       {
+        "id": "sna-1a4bd9b31d",
+        "text": "Despite turning off promotional notifications, Snapchat keeps adding new categories of promotional material that must be manually turned off with each updated item.",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-fc5f1936f0",
+        "text": "STOP TURNING ALL MY NOTIFICATIONS BACK ON. I swear to god I have turned off all the extra b.s. trending story and snap notifications at least three times now, and every time the app updates, it's magically back on. Sorry but I literally do not care about anyone who isn't my\u2026",
+        "date": "2026-11-27"
+       },
+       {
+        "id": "sna-0f3f610a5f",
+        "text": "I use this app constantly, but for the single reason that they constantly keep re-enabling different types of notifications that I've shut off, I would give 0 stars if I could. Leave my phone alone Snapchat.",
+        "date": "2026-11-28"
+       }
+      ]
+     },
+     {
+      "rank": 5,
+      "theme_name": "Intrusive ads, paid features and AI content",
+      "score": 45.06,
+      "n_reviews": 12,
+      "share": 0.04,
+      "negativity": 0.8333333333333334,
+      "recency": 0.5833333333333334,
+      "frequency": 0.14285714285714285,
+      "n_negative": 10,
+      "n_neutral": 1,
+      "n_positive": 1,
+      "keywords": [
+       "ads",
+       "subscription",
+       "paying",
+       "AI slop",
+       "bloated",
+       "promotions"
+      ],
+      "description": "Complaints about aggressive ads, subscriptions and paid storage or lenses, AI-generated content and general bloat.",
+      "quotes": [
+       {
+        "id": "sna-027294ee06",
+        "text": "Too many adds. It has honestly gotten so terrible that you can't make it through a full story without clicking on something. then once it pulls you into a link then you can't get back to that story without it redirrecting you again.",
+        "date": "2026-12-02"
+       },
+       {
+        "id": "sna-9fe6888196",
+        "text": "It's the equivalent of purposefully installing adware and spam!",
+        "date": "2026-11-26"
+       },
+       {
+        "id": "sna-711a6acc45",
+        "text": "\"What an app to let me talk to my loved ones! just a sec grandma I have to get rid of all these forced soft porn videos and aggressive ads before I can even TYPE!\" . Ladies and Gentlemen- SnapChat.",
+        "date": "2026-11-29"
+       }
+      ]
+     },
+     {
+      "rank": 6,
+      "theme_name": "Specific bugs and update regressions",
+      "score": 43.51,
+      "n_reviews": 8,
+      "share": 0.02666666666666667,
+      "negativity": 1.0,
+      "recency": 0.25,
+      "frequency": 0.09523809523809523,
+      "n_negative": 8,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "update",
+       "bug",
+       "mobile money",
+       "username",
+       "black screen",
+       "comments"
+      ],
+      "description": "Concrete functional bugs introduced or left by updates, such as comment replies, payments, username changes and call black screens.",
+      "quotes": [
+       {
+        "id": "sna-a6dea68ca1",
+        "text": "In my country, Ghana the option of using Mobile money to purchase in the app is available but it doesn't work. Please find out what the issue is and fix it.",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-57576281ec",
+        "text": "have changed my username but when I check it from my friend's phone, it is showing the old name only.",
+        "date": "2026-11-27"
+       },
+       {
+        "id": "sna-8d25861bd5",
+        "text": "I used to love Snapchat, but I think a new update or something nuked it. I can't click comment replies in my notifications anymore, I can't search for or find the creators I have followed for years, the screenshot function lets me scroll like... half the time now? and the\u2026",
+        "date": "2026-12-01"
+       }
+      ]
+     },
+     {
+      "rank": 7,
+      "theme_name": "Inappropriate and harmful content",
+      "score": 43.45,
+      "n_reviews": 7,
+      "share": 0.023333333333333334,
+      "negativity": 1.0,
+      "recency": 0.2857142857142857,
+      "frequency": 0.08333333333333333,
+      "n_negative": 7,
+      "n_neutral": 0,
+      "n_positive": 0,
+      "keywords": [
+       "porn",
+       "18+ content",
+       "soft porn",
+       "misinformation",
+       "illegal",
+       "spotlight"
+      ],
+      "description": "Explicit, adult, misleading or illegal content shown in stories and Spotlight despite the app's teen rating.",
+      "quotes": [
+       {
+        "id": "sna-4c130c837c",
+        "text": "may be fun when you are young but man is this app useless when you grow out of it. when you pay for premium you can basically privately spy on others, the most horrible shortform content platform in the world, filled with ai slop and a place for dealers to sell kids vapes,\u2026",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-49bfff1d92",
+        "text": "Most annoying thing I constantly deal with on my phone. Constant notifications suggesting random people and stories, and I often see Snapchat ads in mobile games that constantly keep redirecting me to the Snapchat app when I'm just trying to close the app.",
+        "date": "2026-11-28"
+       },
+       {
+        "id": "sna-7bdd01ce3e",
+        "text": "worst app girls don't pick request \ud83d\udc94\ud83d\ude21",
+        "date": "2026-12-01"
+       }
+      ]
+     },
+     {
+      "rank": 8,
+      "theme_name": "General dissatisfaction",
+      "score": 40.83,
+      "n_reviews": 14,
+      "share": 0.04666666666666667,
+      "negativity": 0.9285714285714286,
+      "recency": 0.0,
+      "frequency": 0.16666666666666666,
+      "n_negative": 13,
+      "n_neutral": 1,
+      "n_positive": 0,
+      "keywords": [
+       "worst app",
+       "useless",
+       "waste your time",
+       "very bad",
+       "not needed",
+       "hate"
+      ],
+      "description": "Vague negative or lukewarm reviews with no specific cause, calling the app bad, useless or unnecessary.",
+      "quotes": [
+       {
+        "id": "sna-ea8cabfd25",
+        "text": "This app is waste your time don't use app",
+        "date": "2026-11-29"
+       },
+       {
+        "id": "sna-affbdc919d",
+        "text": "very bad app don't use this app i am so disappointed to this app \ud83d\ude1e \ud83d\ude14",
+        "date": "2026-11-26"
+       },
+       {
+        "id": "sna-5d845ac108",
+        "text": "its just a mid version of the sms on your phone",
+        "date": "2026-11-30"
+       }
+      ]
+     }
+    ],
+    "weights_used": {
+     "frequency": 0.5,
+     "negativity": 0.35,
+     "recency": 0.15
+    },
+    "has_dates": true,
+    "unassigned_share": 0.023333333333333334,
+    "sensitivity": [
+     {
+      "theme_name": "General praise",
+      "Baseline": 1,
+      "Demand-driven": 1,
+      "Dissatisfaction-driven": 11,
+      "Emerging-issue-driven": 7,
+      "Equal-weight": 7,
+      "avg_rank": 5.4,
+      "rank_range": 10,
+      "top3_count": 2,
+      "top3_share": 0.4
+     },
+     {
+      "theme_name": "Install, download and app not working",
+      "Baseline": 2,
+      "Demand-driven": 2,
+      "Dissatisfaction-driven": 5,
+      "Emerging-issue-driven": 3,
+      "Equal-weight": 3,
+      "avg_rank": 3.0,
+      "rank_range": 3,
+      "top3_count": 4,
+      "top3_share": 0.8
+     },
+     {
+      "theme_name": "Account bans, locks and access problems",
+      "Baseline": 3,
+      "Demand-driven": 4,
+      "Dissatisfaction-driven": 1,
+      "Emerging-issue-driven": 2,
+      "Equal-weight": 2,
+      "avg_rank": 2.4,
+      "rank_range": 3,
+      "top3_count": 4,
+      "top3_share": 0.8
+     },
+     {
+      "theme_name": "Unwanted and re-enabled notifications",
+      "Baseline": 4,
+      "Demand-driven": 5,
+      "Dissatisfaction-driven": 2,
+      "Emerging-issue-driven": 5,
+      "Equal-weight": 4,
+      "avg_rank": 4.0,
+      "rank_range": 3,
+      "top3_count": 1,
+      "top3_share": 0.2
+     },
+     {
+      "theme_name": "Intrusive ads, paid features and AI content",
+      "Baseline": 5,
+      "Demand-driven": 7,
+      "Dissatisfaction-driven": 6,
+      "Emerging-issue-driven": 1,
+      "Equal-weight": 1,
+      "avg_rank": 4.0,
+      "rank_range": 6,
+      "top3_count": 2,
+      "top3_share": 0.4
+     },
+     {
+      "theme_name": "Specific bugs and update regressions",
+      "Baseline": 6,
+      "Demand-driven": 9,
+      "Dissatisfaction-driven": 4,
+      "Emerging-issue-driven": 6,
+      "Equal-weight": 6,
+      "avg_rank": 6.2,
+      "rank_range": 5,
+      "top3_count": 0,
+      "top3_share": 0.0
+     },
+     {
+      "theme_name": "Inappropriate and harmful content",
+      "Baseline": 7,
+      "Demand-driven": 10,
+      "Dissatisfaction-driven": 3,
+      "Emerging-issue-driven": 4,
+      "Equal-weight": 5,
+      "avg_rank": 5.8,
+      "rank_range": 7,
+      "top3_count": 1,
+      "top3_share": 0.2
+     },
+     {
+      "theme_name": "General dissatisfaction",
+      "Baseline": 8,
+      "Demand-driven": 8,
+      "Dissatisfaction-driven": 7,
+      "Emerging-issue-driven": 8,
+      "Equal-weight": 8,
+      "avg_rank": 7.8,
+      "rank_range": 1,
+      "top3_count": 0,
+      "top3_share": 0.0
+     }
+    ],
+    "sensitivity_summary": {
+     "n_themes": 13,
+     "scenarios": {
+      "Baseline": {
+       "frequency": 0.5,
+       "negativity": 0.35,
+       "recency": 0.15
+      },
+      "Demand-driven": {
+       "frequency": 0.7,
+       "negativity": 0.2,
+       "recency": 0.1
+      },
+      "Dissatisfaction-driven": {
+       "frequency": 0.25,
+       "negativity": 0.6,
+       "recency": 0.15
+      },
+      "Emerging-issue-driven": {
+       "frequency": 0.3,
+       "negativity": 0.3,
+       "recency": 0.4
+      },
+      "Equal-weight": {
+       "frequency": 0.3333333333333333,
+       "negativity": 0.3333333333333333,
+       "recency": 0.3333333333333333
+      }
+     },
+     "rank_correlation_vs_baseline": {
+      "Demand-driven": {
+       "spearman_rho": 0.764,
+       "kendall_tau": 0.667
+      },
+      "Dissatisfaction-driven": {
+       "spearman_rho": 0.577,
+       "kendall_tau": 0.487
+      },
+      "Emerging-issue-driven": {
+       "spearman_rho": 0.824,
+       "kendall_tau": 0.692
+      },
+      "Equal-weight": {
+       "spearman_rho": 0.835,
+       "kendall_tau": 0.692
       }
      },
      "baseline_top3_always_top3": 0,
-     "max_rank_range": 18,
-     "mean_rank_range": 5.74,
+     "max_rank_range": 10,
+     "mean_rank_range": 4.38,
      "stable_leaders": []
     }
    }

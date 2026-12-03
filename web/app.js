@@ -56,7 +56,7 @@ function renderFindings() {
       accK.slice(1).map(k => `${esc(pipeName(k))}: ${pct(ov[k].accuracy)}`).join(", ") + "." + (missingC ? " Claude: pending." : ""))
     : card("Most accurate", null, PENDING, "Needs human labels and predictions.");
   const v2 = fast.length ? card("Fastest", fast[0].pipeline, `${fmt(fast[0].median_throughput, 1)}<small style="font-size:14px;font-weight:500;color:var(--muted)"> reviews/s</small>`,
-      `${fast[0].sample_size} reviews in ${fmt(fast[0].median_s, 1)} s (median of ${fast[0].trials} trials). ` +
+      `${fast[0].sample_size} reviews in ${fmt(fast[0].median_s, 1)} s (${fast[0].trials === 1 ? "single run" : "median of " + fast[0].trials + " runs"}). ` +
       fast.slice(1).map(r => `${esc(pipeName(r.pipeline))}: ${fmt(r.median_s, 0)} s`).join(", ") + ".")
     : card("Fastest", null, PENDING, "Needs timing trials.");
   const v3 = cheap.length ? card("Cheapest per 1,000 reviews", cheap[0], "$" + fmt(per1k(cheap[0]), per1k(cheap[0]) < 0.01 ? 4 : 2),
