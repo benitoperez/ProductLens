@@ -1,0 +1,21 @@
+{
+  "batch_id": "full-20261203-145308",
+  "config": "full",
+  "sizes": [
+    900
+  ],
+  "trials": 3,
+  "pipelines_run": [
+    "C"
+  ],
+  "pipelines_skipped": {},
+  "load_times_s": {
+    "C": 0.0
+  },
+  "runs": 1,
+  "uncompleted": [],
+  "hosted_spend_usd": 0.9238,
+  "spend_limit_usd": 0.95,
+  "dataset_hash": "fd27bc070b236b59",
+  "finished_at": "2026-12-03T20:00:48+00:00"
+}

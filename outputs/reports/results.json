@@ -6379,7 +6379,7 @@
       }
     }
   },
-  "n_runs": 39,
+  "n_runs": 41,
   "timing": [
     {
       "pipeline": "A",
@@ -6517,16 +6517,16 @@
     {
       "pipeline": "B",
       "sample_size": 900,
-      "trials": 2,
-      "median_s": 1333.371,
-      "mean_s": 1333.371,
+      "trials": 3,
+      "median_s": 1447.432,
+      "mean_s": 1371.391,
       "min_s": 1179.255,
       "max_s": 1487.487,
-      "std_s": 217.953,
-      "median_throughput": 0.684,
+      "std_s": 167.596,
+      "median_throughput": 0.622,
       "min_throughput": 0.605,
       "max_throughput": 0.763,
-      "median_latency_per_review_ms": 1481.52,
+      "median_latency_per_review_ms": 1608.26,
       "median_cost_usd": 0.0,
       "total_cost_usd": 0.0,
       "median_input_tokens": 98227.0,
@@ -6536,20 +6536,20 @@
     {
       "pipeline": "C",
       "sample_size": 900,
-      "trials": 2,
-      "median_s": 472.45,
-      "mean_s": 472.45,
-      "min_s": 470.046,
+      "trials": 3,
+      "median_s": 470.046,
+      "mean_s": 468.318,
+      "min_s": 460.055,
       "max_s": 474.854,
-      "std_s": 3.4,
-      "median_throughput": 1.905,
+      "std_s": 7.549,
+      "median_throughput": 1.915,
       "min_throughput": 1.895,
-      "max_throughput": 1.915,
-      "median_latency_per_review_ms": 524.94,
-      "median_cost_usd": 0.9039,
-      "total_cost_usd": 1.80779,
-      "median_input_tokens": 103214.0,
-      "median_output_tokens": 69102.0,
+      "max_throughput": 1.956,
+      "median_latency_per_review_ms": 522.27,
+      "median_cost_usd": 0.9095,
+      "total_cost_usd": 2.73163,
+      "median_input_tokens": 103370.0,
+      "median_output_tokens": 69550.0,
       "model_loading_s": 0.0
     }
   ],
@@ -6598,9 +6598,9 @@
       "pipeline": "B",
       "sample_size": 900,
       "preprocessing": 0.0,
-      "sentiment_inference": 287.9729,
+      "sentiment_inference": 296.6952,
       "embedding": NaN,
-      "theme_discovery": 1045.39265
+      "theme_discovery": 1091.0989
     },
     {
       "pipeline": "C",
@@ -6622,9 +6622,9 @@
       "pipeline": "C",
       "sample_size": 900,
       "preprocessing": 0.0,
-      "sentiment_inference": 144.06455,
+      "sentiment_inference": 142.8319,
       "embedding": NaN,
-      "theme_discovery": 328.38435
+      "theme_discovery": 323.8497
     }
   ],
   "resources": [
@@ -6681,27 +6681,27 @@
     },
     {
       "pipeline": "B",
-      "runs": 12,
-      "predictions": 3800,
+      "runs": 13,
+      "predictions": 4700,
       "failures": 0,
-      "calls": 319,
-      "failed_calls": 2,
-      "retries": 6,
+      "calls": 391,
+      "failed_calls": 3,
+      "retries": 9,
       "invalid_outputs": 0,
-      "mean_unassigned": 0.0014814814814814814,
+      "mean_unassigned": 0.0020512820512820513,
       "budget_stops": 0,
       "completion_rate": 1.0
     },
     {
       "pipeline": "C",
-      "runs": 12,
-      "predictions": 3800,
+      "runs": 13,
+      "predictions": 4700,
       "failures": 0,
-      "calls": 319,
+      "calls": 391,
       "failed_calls": 0,
       "retries": 0,
       "invalid_outputs": 0,
-      "mean_unassigned": 0.010092592592592592,
+      "mean_unassigned": 0.01,
       "budget_stops": 0,
       "completion_rate": 1.0
     }
@@ -6731,7 +6731,7 @@
         "identical_label_share": 1.0
       },
       "900": {
-        "trials": 2,
+        "trials": 3,
         "identical_label_share": 1.0
       }
     },
@@ -6745,8 +6745,8 @@
         "identical_label_share": 0.98
       },
       "900": {
-        "trials": 2,
-        "identical_label_share": 0.9889
+        "trials": 3,
+        "identical_label_share": 0.9822
       }
     }
   },
@@ -6790,8 +6790,8 @@
       "model_loading_s": 9.65
     }
   ],
-  "hosted_spend_total_usd": 3.9692,
-  "hosted_spend_full_usd": 3.9692,
+  "hosted_spend_total_usd": 4.893,
+  "hosted_spend_full_usd": 4.893,
   "hardware": {
     "os": "Windows 11 (10.0.26300)",
     "machine": "AMD64",
@@ -6800,7 +6800,7 @@
     "cpu_physical_cores": 8,
     "cpu_logical_cores": 16,
     "ram_gb": 31.7,
-    "disk_free_gb": 500.1,
+    "disk_free_gb": 499.7,
     "torch_cuda": true,
     "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
     "gpu_vram_gb": 8.0,
@@ -6820,20 +6820,7 @@
       "quantization": "n/a (provider-hosted)"
     }
   },
-  "uncompleted": [
-    {
-      "pipeline": "B",
-      "sample_size": 900,
-      "trial": 3,
-      "reason": "not completed (host ran out of memory / spend cap)"
-    },
-    {
-      "pipeline": "C",
-      "sample_size": 900,
-      "trial": 3,
-      "reason": "not completed (host ran out of memory / spend cap)"
-    }
-  ],
+  "uncompleted": [],
   "costs": {
     "A": {
       "basis_sample_size": 900,
@@ -6861,7 +6848,7 @@
     "B": {
       "basis_sample_size": 900,
       "api_usd_per_review": 0.0,
-      "electricity_usd_per_review_assumed": 8.395e-06,
+      "electricity_usd_per_review_assumed": 9.113e-06,
       "api_projection": {
         "per_1": 0.0,
         "per_100": 0.0,
@@ -6871,10 +6858,10 @@
       },
       "electricity_projection_assumed": {
         "per_1": 0.0,
-        "per_100": 0.0008,
-        "per_1,000": 0.0084,
-        "per_10,000": 0.084,
-        "per_100,000": 0.8395
+        "per_100": 0.0009,
+        "per_1,000": 0.0091,
+        "per_10,000": 0.0911,
+        "per_100,000": 0.9113
       },
       "assumptions": {
         "watts": 120.0,
@@ -6883,14 +6870,14 @@
     },
     "C": {
       "basis_sample_size": 900,
-      "api_usd_per_review": 0.0010043,
+      "api_usd_per_review": 0.0010106,
       "electricity_usd_per_review_assumed": 0.0,
       "api_projection": {
         "per_1": 0.001,
-        "per_100": 0.1004,
-        "per_1,000": 1.0043,
-        "per_10,000": 10.0433,
-        "per_100,000": 100.4333
+        "per_100": 0.1011,
+        "per_1,000": 1.0106,
+        "per_10,000": 10.1056,
+        "per_100,000": 101.0556
       },
       "electricity_projection_assumed": {
         "per_1": 0.0,
@@ -6928,9 +6915,9 @@
         "B / C": 0.46
       },
       "900": {
-        "A / B": 151.03,
-        "A / C": 54.23,
-        "B / C": 0.36
+        "A / B": 166.08,
+        "A / C": 53.94,
+        "B / C": 0.32
       }
     },
     "speed_multiplier": {
@@ -6945,14 +6932,14 @@
         "B faster than C by": 0.46
       },
       "900": {
-        "A faster than B by": 153.05,
-        "A faster than C by": 54.23,
-        "B faster than C by": 0.35
+        "A faster than B by": 166.14,
+        "A faster than C by": 53.95,
+        "B faster than C by": 0.32
       }
     },
     "cost_ratio": {
-      "C api / A electricity (assumed)": 18260.0,
-      "C api / B electricity (assumed)": 119.6
+      "C api / A electricity (assumed)": 18374.5,
+      "C api / B electricity (assumed)": 110.9
     },
     "memory": {
       "A": {
@@ -6980,7 +6967,7 @@
     },
     "H3": {
       "status": "Supported",
-      "basis": "A estimated marginal cost $5.50e-08/review (assumed 120.0 W, $0.17/kWh) vs B $8.40e-06/review, C $1.00e-03/review. Local values are estimates from assumed power draw; C is measured token usage x list price."
+      "basis": "A estimated marginal cost $5.50e-08/review (assumed 120.0 W, $0.17/kWh) vs B $9.11e-06/review, C $1.01e-03/review. Local values are estimates from assumed power draw; C is measured token usage x list price."
     },
     "H4": {
       "status": "Inconclusive",

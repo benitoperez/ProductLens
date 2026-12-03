@@ -2,20 +2,18 @@
 
 _Generated 2026-12-03 from saved results by `scripts/generate_report.py`. Exploratory research and educational project, not a formal academic study._
 
-> **Uncompleted planned trials:** 2 (B n=900 t=3: not completed (host ran out of memory / spend cap); C n=900 t=3: not completed (host ran out of memory / spend cap)).
-
 ## 1. Executive summary
 
 ProductLens turns public app reviews into ranked, evidence-linked product opportunities, and uses that workload to measure the trade-offs between three AI architectures performing identical tasks: a specialized ML stack (RoBERTa sentiment classifier + Qwen3 embeddings + HDBSCAN), a small local LLM (Qwen3 4B via Ollama) and a frontier hosted LLM (Claude Sonnet 5.5).
 
 - Sentiment accuracy on 30 independently human-labeled reviews: Frontier LLM (Claude Sonnet 5.5) 100% (95% CI 89% to 100%), Specialized ML 83% (95% CI 66% to 93%), Local LLM (Qwen3 4B) 77% (95% CI 59% to 88%).
 - Statistically significant pairwise differences after Holm correction: B vs C.
-- Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.68 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.91 reviews/s.
-- Specialized ML processed reviews 153x faster than Local LLM (Qwen3 4B) (median of repeated warm trials).
+- Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.62 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.92 reviews/s.
+- Specialized ML processed reviews 166x faster than Local LLM (Qwen3 4B) (median of repeated warm trials).
 - Specialized ML processed reviews 54x faster than Frontier LLM (Claude Sonnet 5.5) (median of repeated warm trials).
-- Claude API cost measured from billed tokens: $1.00 per 1,000 reviews (projected $100 per 100,000).
+- Claude API cost measured from billed tokens: $1.01 per 1,000 reviews (projected $101 per 100,000).
 - Specialized ML estimated electricity: $0.0001 per 1,000 reviews (assumes 120 W at $0.17/kWh).
-- Local LLM (Qwen3 4B) estimated electricity: $0.0084 per 1,000 reviews (assumes 120 W at $0.17/kWh).
+- Local LLM (Qwen3 4B) estimated electricity: $0.0091 per 1,000 reviews (assumes 120 W at $0.17/kWh).
 - Pairwise sentiment agreement across all analyzed reviews: A vs B 82%, A vs C 84%, B vs C 87% (agreement, not accuracy).
 
 
@@ -148,9 +146,9 @@ With n = 30, a Wilson interval around 80% accuracy spans roughly 63% to 90%; onl
 
 - Speed multipliers at n=300: A faster than B by 141.14x, A faster than C by 65.02x, B faster than C by 0.46x
 
-- Speed multipliers at n=900: A faster than B by 153.05x, A faster than C by 54.23x, B faster than C by 0.35x
+- Speed multipliers at n=900: A faster than B by 166.14x, A faster than C by 53.95x, B faster than C by 0.32x
 
-- Cost ratios: C api / A electricity (assumed) = 18260.0x, C api / B electricity (assumed) = 119.6x
+- Cost ratios: C api / A electricity (assumed) = 18374.5x, C api / B electricity (assumed) = 110.9x
 
 - Peak local memory: Specialized ML 3049.3 MB RAM, GPU device peak 7821.0 MB, Local LLM (Qwen3 4B) 3142.7 MB RAM, GPU device peak 7828.0 MB, Frontier LLM (Claude Sonnet 5.5) 696.6 MB RAM, GPU device peak 7823.0 MB
 
@@ -226,8 +224,8 @@ No independently annotated reference topics exist, so no theme-discovery accurac
 | B · Local LLM | 300 | 5 | 392.638 | 477.495 | 357.311 | 858.881 | 214.241 | 0.764 | 1308.79 | 0.0 | 31.38 |
 | C · Frontier LLM | 300 | 5 | 180.878 | 183.678 | 178.445 | 190.851 | 5.243 | 1.659 | 602.93 | 0.33704 | 0.0 |
 | A · Specialized ML | 900 | 3 | 8.712 | 8.677 | 7.921 | 9.398 | 0.739 | 103.303 | 9.68 | 0.0 | 12.98 |
-| B · Local LLM | 900 | 2 | 1333.371 | 1333.371 | 1179.255 | 1487.487 | 217.953 | 0.684 | 1481.52 | 0.0 | 0.44 |
-| C · Frontier LLM | 900 | 2 | 472.45 | 472.45 | 470.046 | 474.854 | 3.4 | 1.905 | 524.94 | 0.9039 | 0.0 |
+| B · Local LLM | 900 | 3 | 1447.432 | 1371.391 | 1179.255 | 1487.487 | 167.596 | 0.622 | 1608.26 | 0.0 | 0.44 |
+| C · Frontier LLM | 900 | 3 | 470.046 | 468.318 | 460.055 | 474.854 | 7.549 | 1.915 | 522.27 | 0.9095 | 0.0 |
 
 ![Repeated trials](../charts/05_trial_distributions.png)
 ![Accuracy vs latency](../charts/02_accuracy_vs_latency.png)
@@ -243,10 +241,10 @@ Median stage timings (s):
 | A | 900 | 0.001 | 3.544 | 4.497 | 0.502 |
 | B | 100 | 0.0 | 42.223 |  | 79.128 |
 | B | 300 | 0.0 | 108.869 |  | 279.263 |
-| B | 900 | 0.0 | 287.973 |  | 1045.393 |
+| B | 900 | 0.0 | 296.695 |  | 1091.099 |
 | C | 100 | 0.0 | 15.87 |  | 38.901 |
 | C | 300 | 0.0 | 45.294 |  | 135.814 |
-| C | 900 | 0.0 | 144.065 |  | 328.384 |
+| C | 900 | 0.0 | 142.832 |  | 323.85 |
 
 ## 20. Scalability and throughput
 
@@ -257,13 +255,13 @@ Throughput = successfully processed reviews / end-to-end processing time.
 
 ## 21. API costs and local compute estimates
 
-Total estimated API spend across all logged runs: **$3.97** (full experiment: $3.97), computed from provider-reported input, output and cache tokens at list prices verified 2026-12-03. Local pipelines incur no per-token charges; their electricity figures use measured duration but ASSUMED power draw and price, and exclude hardware depreciation.
+Total estimated API spend across all logged runs: **$4.89** (full experiment: $4.89), computed from provider-reported input, output and cache tokens at list prices verified 2026-12-03. Local pipelines incur no per-token charges; their electricity figures use measured duration but ASSUMED power draw and price, and exclude hardware depreciation.
 
 | Pipeline | Basis | Per review | Per 100 | Per 1,000 | Per 10,000 (projected) | Per 100,000 (projected) |
 |---|---|---|---|---|---|---|
 | Specialized ML | measured time x ASSUMED power x ASSUMED price | $0.000000 | $0.0000 | $0.000 | $0.00 | $0.01 |
-| Local LLM (Qwen3 4B) | measured time x ASSUMED power x ASSUMED price | $0.000008 | $0.0008 | $0.008 | $0.08 | $0.84 |
-| Frontier LLM (Claude Sonnet 5.5) | measured tokens x list price | $0.001004 | $0.1004 | $1.004 | $10.04 | $100.43 |
+| Local LLM (Qwen3 4B) | measured time x ASSUMED power x ASSUMED price | $0.000009 | $0.0009 | $0.009 | $0.09 | $0.91 |
+| Frontier LLM (Claude Sonnet 5.5) | measured tokens x list price | $0.001011 | $0.1011 | $1.011 | $10.11 | $101.06 |
 ![Cost vs workload](../charts/06_cost_vs_workload.png)
 
 ## 22. Resource consumption
@@ -282,21 +280,21 @@ Reliability:
 | pipeline | runs | predictions | failures | calls | failed_calls | retries | invalid_outputs | mean_unassigned | budget_stops | completion_rate |
 |---|---|---|---|---|---|---|---|---|---|---|
 | A | 13 | 4700 | 0 | 0 | 0 | 0 | 0 | 0.4248717948717949 | 0 | 1.0 |
-| B | 12 | 3800 | 0 | 319 | 2 | 6 | 0 | 0.0014814814814814814 | 0 | 1.0 |
-| C | 12 | 3800 | 0 | 319 | 0 | 0 | 0 | 0.010092592592592592 | 0 | 1.0 |
+| B | 13 | 4700 | 0 | 391 | 3 | 9 | 0 | 0.0020512820512820513 | 0 | 1.0 |
+| C | 13 | 4700 | 0 | 391 | 0 | 0 | 0 | 0.01 | 0 | 1.0 |
 
-Output consistency across repeated trials (share of reviews with identical sentiment in every trial): Specialized ML: n=100 100.0%, n=300 100.0%, n=900 100.0%; Local LLM (Qwen3 4B): n=100 100.0%, n=300 100.0%, n=900 100.0%; Frontier LLM (Claude Sonnet 5.5): n=100 97.0%, n=300 98.0%, n=900 98.9%
+Output consistency across repeated trials (share of reviews with identical sentiment in every trial): Specialized ML: n=100 100.0%, n=300 100.0%, n=900 100.0%; Local LLM (Qwen3 4B): n=100 100.0%, n=300 100.0%, n=900 100.0%; Frontier LLM (Claude Sonnet 5.5): n=100 97.0%, n=300 98.0%, n=900 98.2%
 
 ## 23. Overall comparative findings
 
 - Sentiment accuracy on 30 independently human-labeled reviews: Frontier LLM (Claude Sonnet 5.5) 100% (95% CI 89% to 100%), Specialized ML 83% (95% CI 66% to 93%), Local LLM (Qwen3 4B) 77% (95% CI 59% to 88%).
 - Statistically significant pairwise differences after Holm correction: B vs C.
-- Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.68 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.91 reviews/s.
-- Specialized ML processed reviews 153x faster than Local LLM (Qwen3 4B) (median of repeated warm trials).
+- Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.62 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.92 reviews/s.
+- Specialized ML processed reviews 166x faster than Local LLM (Qwen3 4B) (median of repeated warm trials).
 - Specialized ML processed reviews 54x faster than Frontier LLM (Claude Sonnet 5.5) (median of repeated warm trials).
-- Claude API cost measured from billed tokens: $1.00 per 1,000 reviews (projected $100 per 100,000).
+- Claude API cost measured from billed tokens: $1.01 per 1,000 reviews (projected $101 per 100,000).
 - Specialized ML estimated electricity: $0.0001 per 1,000 reviews (assumes 120 W at $0.17/kWh).
-- Local LLM (Qwen3 4B) estimated electricity: $0.0084 per 1,000 reviews (assumes 120 W at $0.17/kWh).
+- Local LLM (Qwen3 4B) estimated electricity: $0.0091 per 1,000 reviews (assumes 120 W at $0.17/kWh).
 - Pairwise sentiment agreement across all analyzed reviews: A vs B 82%, A vs C 84%, B vs C 87% (agreement, not accuracy).
 
 ## 24. Secondary application-specific findings
@@ -450,7 +448,7 @@ Sensitivity: mean rank range 3.0 (max 3); top-3 under all five scenarios: none. 
 |---|---|---|
 | H1 | Inconclusive | C has the highest accuracy (100.0%), but it is not significantly better than every alternative at n=30: vs A: Holm p=0.125 (not significant); vs B: Holm p=0.047 (significant). |
 | H2 | Supported | A's slowest trial beat the other pipeline's fastest trial in 6/6 size-by-pipeline comparisons (median throughput reported in the timing table). |
-| H3 | Supported | A estimated marginal cost $5.50e-08/review (assumed 120.0 W, $0.17/kWh) vs B $8.40e-06/review, C $1.00e-03/review. Local values are estimates from assumed power draw; C is measured token usage x list price. |
+| H3 | Supported | A estimated marginal cost $5.50e-08/review (assumed 120.0 W, $0.17/kWh) vs B $9.11e-06/review, C $1.01e-03/review. Local values are estimates from assumed power draw; C is measured token usage x list price. |
 | H4 | Inconclusive | On 9 hard human-labeled cases (human=neutral OR star/label conflict OR pipelines disagree): A 44%, B 22%, C 100%. Too few cases for inferential claims. |
 | H5 | Inconclusive | No independently annotated reference topics or completed human rubric; only descriptive and agreement evidence exists. |
 
@@ -487,7 +485,6 @@ H4 hard-case subset (n=9; human=neutral OR star/label conflict OR pipelines disa
 - Theme quality has no independent reference annotation; H5 remains descriptive.
 - Claude's runs overlapped in time with the local Qwen runs (to fit the session); Claude work is network/provider-bound and used little local CPU, but local timings were not taken on an idle machine. Claude's 900-review trial 3 was stopped right after starting and re-run under the remaining budget; at most one or two calls from the aborted start (a few cents) were billed but not logged.
 - Generative outputs can vary run to run; repeated-trial label consistency is reported.
-- Uncompleted trials: 2.
 
 ## 30. Opportunities for future research
 
@@ -499,11 +496,11 @@ H4 hard-case subset (n=9; human=neutral OR star/label conflict OR pipelines disa
 
 ## 31. Final conclusion
 
-Measured on 900 real reviews across three unrelated apps, the architecture choice is a trade-off rather than a ranking. Sentiment accuracy on 30 independently human-labeled reviews: Frontier LLM (Claude Sonnet 5.5) 100% (95% CI 89% to 100%), Specialized ML 83% (95% CI 66% to 93%), Local LLM (Qwen3 4B) 77% (95% CI 59% to 88%). Statistically significant pairwise differences after Holm correction: B vs C. Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.68 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.91 reviews/s. The right default for an AI-native feedback product is to reserve frontier LLM calls for the steps where language understanding changes the decision, and to run everything else on fast, cheap, deterministic models. These conclusions are exploratory and hardware-specific.
+Measured on 900 real reviews across three unrelated apps, the architecture choice is a trade-off rather than a ranking. Sentiment accuracy on 30 independently human-labeled reviews: Frontier LLM (Claude Sonnet 5.5) 100% (95% CI 89% to 100%), Specialized ML 83% (95% CI 66% to 93%), Local LLM (Qwen3 4B) 77% (95% CI 59% to 88%). Statistically significant pairwise differences after Holm correction: B vs C. Median end-to-end throughput at n=900: Specialized ML 103.30 reviews/s, Local LLM (Qwen3 4B) 0.62 reviews/s, Frontier LLM (Claude Sonnet 5.5) 1.92 reviews/s. The right default for an AI-native feedback product is to reserve frontier LLM calls for the steps where language understanding changes the decision, and to run everything else on fast, cheap, deterministic models. These conclusions are exploratory and hardware-specific.
 
 
 ---
-**Hardware:** os: Windows 11 (10.0.26300), machine: AMD64, python: 3.12.10, cpu: 11th Gen Intel(R) Core(TM) i7-11850H @ 2.50GHz, cpu_physical_cores: 8, cpu_logical_cores: 16, ram_gb: 31.7, disk_free_gb: 500.1, torch_cuda: True, gpu: NVIDIA GeForce RTX 3070 Laptop GPU, gpu_vram_gb: 8.0, cuda_version: 12.6
+**Hardware:** os: Windows 11 (10.0.26300), machine: AMD64, python: 3.12.10, cpu: 11th Gen Intel(R) Core(TM) i7-11850H @ 2.50GHz, cpu_physical_cores: 8, cpu_logical_cores: 16, ram_gb: 31.7, disk_free_gb: 499.7, torch_cuda: True, gpu: NVIDIA GeForce RTX 3070 Laptop GPU, gpu_vram_gb: 8.0, cuda_version: 12.6
 
 
 **Model cards / docs:** https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest · https://huggingface.co/Qwen/Qwen3-Embedding-0.6B · https://ollama.com/library/qwen3 · https://docs.claude.com/en/docs/about-claude/models · https://hdbscan.readthedocs.io · https://github.com/JoMingyu/google-play-scraper
