@@ -19,34 +19,31 @@
 <div class="ambient" aria-hidden="true"></div>
 
 <header class="top">
-  <div class="brand"><img src="assets/logo-64.png" alt="" width="32" height="32">ProductLens</div>
   <nav class="seg" aria-label="Sections">
     <a href="#overview" class="active">Overview</a>
-    <a href="#findings">Findings</a>
-    <a href="#opportunities">Opportunities</a>
-    <a href="#benchmark">Benchmark</a>
-    <a href="#method">Method</a>
+    <a href="#findings"><span class="long">Key findings</span><span class="short">Findings</span></a>
+    <a href="#overview" class="brand" aria-label="ProductLens, back to top"><img src="assets/logo-64.png" alt="" width="36" height="36"><span>ProductLens</span></a>
+    <a href="#opportunities"><span class="long">Product insights</span><span class="short">Insights</span></a>
+    <a href="#benchmark">Performance</a>
   </nav>
 </header>
 
 <main>
   <section id="overview" class="sec">
-    <p class="eyebrow">Overview</p>
-    <h1>What customers complain about, and which AI is worth paying for to find out</h1>
-    <p class="lede">ProductLens reads public app reviews and turns them into a ranked list of product problems, each linked to the reviews behind it. It analyzed <b data-k="n_reviews">900</b> real Google Play reviews for three unrelated apps. Along the way it measured how three kinds of AI compare when doing exactly the same job.</p>
+    <h1>Turning customer reviews into product priorities</h1>
+    <p class="lede">ProductLens reads public app reviews and turns them into a ranked list of what to fix, with the real reviews behind every item.</p>
+    <p class="detail">I built it as both a product and an experiment. In practice, an app like this would collect feedback from app stores and other public sources on its own. Behind it was my own question: for customer feedback analysis (finding sentiment and recurring topics in text), which AI architecture gives the best balance of accuracy, speed and cost? To find out, I ran the same <b data-k="n_reviews">900</b> Google Play reviews from Cal AI, Snapchat and ESPN Fantasy through a specialized machine learning model, a small local LLM, and Claude, a frontier LLM, then measured each one side by side. The answer matters for this app, and for any team deciding how much AI a text-analysis task really needs.</p>
     <div class="steps">
       <div class="glass step"><span class="num">1</span><h3>Collect</h3><p>Recent public reviews for Cal AI, Snapchat and ESPN Fantasy, cleaned and frozen so every model sees identical text.</p></div>
       <div class="glass step"><span class="num">2</span><h3>Analyze three ways</h3><p>Each review gets a sentiment and a topic from three pipelines: specialized models, a small local LLM, and Claude.</p></div>
-      <div class="glass step"><span class="num">3</span><h3>Rank and measure</h3><p>Topics are scored by how common, negative and recent they are. Quality, speed and cost are measured against human labels.</p></div>
+      <div class="glass step"><span class="num">3</span><h3>Rank and measure</h3><p>Topics are scored by how common, negative and recent they are. Quality, speed and cost are measured for each model.</p></div>
     </div>
-    <div class="pipes" id="pipe-legend"></div>
     <div class="kpis" id="kpis"></div>
+    <div class="pipe-cards" id="pipe-legend"></div>
   </section>
 
   <section id="findings" class="sec">
-    <p class="eyebrow">Key findings</p>
-    <h2>The short version</h2>
-    <p class="explain">Plain-English verdicts from the measurements. Each card shows the evidence behind it.</p>
+    <h2>Key findings <span class="divider">|</span> TLDR</h2>
     <div class="cards3" id="verdicts"></div>
     <div class="glass tradeoff" id="tradeoff"></div>
     <div class="glass block hybrid" id="hybrid"></div>
@@ -54,45 +51,43 @@
   </section>
 
   <section id="opportunities" class="sec">
-    <p class="eyebrow">Product opportunities</p>
-    <h2>What to investigate first, per app</h2>
-    <p class="explain">Customer problems ranked by an Opportunity Signal Score (0 to 100). Pick an app and the AI pipeline that found the topics. Open a row to read real reviews.</p>
+    <h2>Highest-priority product feedback per app</h2>
+    <p class="explain">Customer problems ranked by an Opportunity Signal Score (0 to 100). Pick an app and the AI model that found the topics, then open a row to read real reviews.</p>
     <div class="controls">
       <div class="pill-group" id="app-switch" role="tablist" aria-label="Application"></div>
       <div class="pill-group" id="pipe-switch" role="tablist" aria-label="Pipeline"></div>
     </div>
     <div id="opp-list" class="opp-list"></div>
     <div class="glass sens" id="sens"></div>
-    <p class="note">Score = 50% frequency + 35% share negative + 15% recency. These weights are heuristic assumptions, not validated coefficients. A ranking that stays stable across weightings is robust to those assumptions; it is not proof of business impact. Public reviewers are a biased sample of customers.</p>
+    <p class="note">Score = 50% frequency + 35% share negative + 15% recency. These weights are transparent, adjustable assumptions; a ranking that stays stable across weightings does not depend on them.</p>
   </section>
 
   <section id="benchmark" class="sec">
-    <p class="eyebrow">AI benchmark</p>
     <h2>Three architectures, same job</h2>
-    <p class="explain">How accurate, fast and expensive each pipeline was. Accuracy is checked against 30 reviews labeled blind by a human.</p>
+    <p class="explain">How accurate, fast and expensive each model was. Accuracy is checked against 30 reviews labeled blind by a human.</p>
     <div class="grid2">
-      <div class="glass chart-card"><h3>Sentiment accuracy</h3><p class="sub">Bars: accuracy vs human labels. Whiskers: 95% confidence interval.</p><div id="ch-acc" class="chart"></div></div>
-      <div class="glass chart-card"><h3>Throughput</h3><p class="sub">Reviews processed per second (log scale). Higher is faster.</p><div id="ch-thr" class="chart"></div></div>
+      <div class="glass chart-card"><h3>Sentiment accuracy</h3><p class="sub">Bars: accuracy vs human labels. Whiskers: 95% confidence interval</p><div id="ch-acc" class="chart"></div></div>
+      <div class="glass chart-card"><h3>Throughput</h3><p class="sub">Reviews processed per second (log scale). Higher is faster</p><div id="ch-thr" class="chart"></div></div>
       <div class="glass chart-card"><h3>Time vs workload</h3><p class="sub">End-to-end processing time as the number of reviews grows</p><div id="ch-size" class="chart"></div></div>
-      <div class="glass chart-card"><h3>Cost per 1,000 reviews</h3><p class="sub">Claude: billed tokens × list price. Local: electricity at an assumed power draw.</p><div id="cost-table"></div></div>
+      <div class="glass chart-card"><h3>Cost per 1,000 reviews</h3><p class="sub">Claude: billed tokens × list price. Local: electricity at an assumed power draw</p><div id="cost-table"></div></div>
     </div>
-    <div class="glass block"><h3>Is the accuracy gap real?</h3><p class="sub">Exact McNemar tests on the same 30 reviews, Holm-corrected. With 30 labels only large gaps can be detected; "no" does not mean the pipelines are equal.</p><div id="sig-table"></div></div>
-    <div class="glass block"><h3>Hypotheses</h3><p class="sub">Each one was stated before measuring, then classified from the evidence</p><div id="hyp"></div></div>
-  </section>
+    <div class="glass block"><h3>Is the accuracy gap real?</h3><p class="sub">Each row compares two models on the same 30 test reviews. A real difference means the gap is unlikely to be luck (exact McNemar test, Holm-corrected).</p><div id="sig-table"></div></div>
+    <div class="glass block hyp-block"><h3>Hypotheses</h3><p class="sub">Each one was written before measuring, then judged from the results</p><div id="hyp"></div></div>
 
-  <section id="method" class="sec">
-    <h2>Method and Limitations</h2>
-    <div class="grid2">
-      <div class="glass block"><h3>Method</h3><ul id="method-list"></ul></div>
-      <div class="glass block"><h3>Scope</h3><ul>
-        <li>A focused exploratory study, built end to end as a side project.</li>
-        <li>Accuracy is benchmarked against 30 reviews hand-labeled blind, balanced across apps and star ratings.</li>
-        <li>Three apps from unrelated categories, drawn from the most recent public Google Play reviews.</li>
-        <li>Speed measured on a consumer laptop GPU; Claude timings include real network time.</li>
-        <li>Local electricity cost is estimated from typical power draw.</li>
-        <li>Topic quality is compared side by side so readers can judge usefulness for their own product.</li>
-        <li>Designed to scale: more annotators, more apps and more sources plug into the same pipeline.</li>
-      </ul></div>
+    <div id="method" class="method">
+      <h2>How I did it</h2>
+      <div class="grid2">
+        <div class="glass block"><h3>Method</h3><ul id="method-list"></ul></div>
+        <div class="glass block"><h3>Scope</h3><ul>
+          <li>A focused exploratory study, built end to end as a side project.</li>
+          <li>Accuracy is benchmarked against 30 reviews hand-labeled blind, balanced across apps and star ratings.</li>
+          <li>Three apps from unrelated categories, drawn from the most recent public Google Play reviews.</li>
+          <li>Speed measured on a consumer laptop GPU; Claude timings include real network time.</li>
+          <li>Local electricity cost is estimated from typical power draw.</li>
+          <li>Topic quality is compared side by side so readers can judge usefulness for their own product.</li>
+          <li>Designed to scale: more annotators, more apps and more sources plug into the same pipeline.</li>
+        </ul></div>
+      </div>
     </div>
   </section>
 </main>

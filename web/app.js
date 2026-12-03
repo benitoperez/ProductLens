@@ -22,21 +22,33 @@ function pipeChip(k, label) { return `<span class="chip"><i style="background:${
 function largest(rows) { if (!rows || !rows.length) return []; const m = Math.max(...rows.map(r => r.sample_size)); return rows.filter(r => r.sample_size === m); }
 
 /* ---------- overview ---------- */
+const PIPE_INFO = {
+  A: {logo: "assets/huggingface.svg", detail: "RoBERTa for sentiment, Qwen3 embeddings and HDBSCAN clustering for topics. Runs on my laptop."},
+  B: {logo: "assets/qwen.svg", detail: "Qwen3 4B, a small general-purpose LLM, through Ollama. Runs on my laptop."},
+  C: {logo: "assets/claude.svg", detail: "Claude Sonnet 5.5 through the Anthropic API. Runs in the cloud."},
+};
 function renderOverview() {
   document.querySelectorAll('[data-k="n_reviews"]').forEach(e => e.textContent = D.dataset.n.toLocaleString());
-  $("pipe-legend").innerHTML = ["A", "B", "C"].map(k => pipeChip(k)).join("");
-  const h = D.human || {};
+  $("pipe-legend").innerHTML = ["A", "B", "C"].map(k => `<div class="glass pipe-card">
+    <img src="${PIPE_INFO[k].logo}" alt="" width="40" height="40">
+    <div><div class="pn"><i style="background:${P[k].color}"></i>${esc(pipeName(k))}</div><div class="pd">${esc(PIPE_INFO[k].detail)}</div></div></div>`).join("");
   const runs = (D.timing || []).reduce((s, r) => s + (r.trials || 0), 0);
   const kp = [
-    ["Reviews analyzed", D.dataset.n.toLocaleString(), Object.entries(D.dataset.by_app).map(([a, n]) => `${a} ${n}`).join(" · ")],
-    ["Apps", Object.keys(D.dataset.by_app).length, "unrelated categories"],
-    ["Human labels", `${h.n_labeled ?? 0}/${h.n_target ?? 30}`, "blind reference set"],
-    ["Timed trials", runs || "Pending", "repeated, warm"],
+    ["Reviews analyzed", D.dataset.n.toLocaleString()],
+    ["Apps analyzed", Object.keys(D.dataset.by_app).length],
+    ["AI approaches compared", Object.keys(P).length],
+    ["Timed test runs", runs || "Pending"],
   ];
-  $("kpis").innerHTML = kp.map(([l, v, s]) => `<div class="glass kpi"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
+  $("kpis").innerHTML = kp.map(([l, v]) => `<div class="glass kpi"><div class="l">${esc(l)}</div><div class="v">${v}</div></div>`).join("");
 }
 
 /* ---------- findings ---------- */
+function dur(sec) {
+  if (!isNum(sec)) return PENDING;
+  if (sec < 90) return `${Math.round(sec)} seconds`;
+  return `${Math.round(sec / 60)} minutes`;
+}
+function money(v) { return "$" + (v < 0.01 ? v.toFixed(4) : v.toFixed(2)); }
 function renderFindings() {
   const ov = (D.human_eval && D.human_eval.overall) || {};
   const accK = Object.keys(ov).sort((a, b) => ov[b].accuracy - ov[a].accuracy);
@@ -45,35 +57,37 @@ function renderFindings() {
   const costs = D.costs || {};
   const per1k = k => 1000 * ((costs[k].api_usd_per_review || 0) + (costs[k].electricity_usd_per_review_assumed || 0));
   const cheap = Object.keys(costs).sort((a, b) => per1k(a) - per1k(b));
-  const missingC = !ov.C;
+  const nm = k => esc(pipeName(k));
 
-  const card = (q, k, big, p) => `<div class="glass verdict"><div class="q">${q}</div>` +
-    (k ? `<div class="w"><i style="background:${P[k].color}"></i>${esc(pipeName(k))}</div>` : `<div class="w">${PENDING}</div>`) +
-    `<div class="big">${big}</div><p>${p}</p></div>`;
+  const card = (q, k, bigv, p) => `<div class="glass verdict"><div class="q">${q}</div>` +
+    (k ? `<div class="w"><i style="background:${P[k].color}"></i>${nm(k)}</div>` : `<div class="w">${PENDING}</div>`) +
+    `<div class="big">${bigv}</div><p>${p}</p></div>`;
 
   const v1 = accK.length ? card("Most accurate", accK[0], pct(ov[accK[0]].accuracy),
-      `${ov[accK[0]].correct} of ${ov[accK[0]].n} human-labeled reviews correct (95% CI ${pct(ov[accK[0]].ci_low)} to ${pct(ov[accK[0]].ci_high)}). ` +
-      accK.slice(1).map(k => `${esc(pipeName(k))}: ${pct(ov[k].accuracy)}`).join(", ") + "." + (missingC ? " Claude: pending." : ""))
-    : card("Most accurate", null, PENDING, "Needs human labels and predictions.");
-  const v2 = fast.length ? card("Fastest", fast[0].pipeline, `${fmt(fast[0].median_throughput, 1)}<small style="font-size:14px;font-weight:500;color:var(--muted)"> reviews/s</small>`,
-      `${fast[0].sample_size} reviews in ${fmt(fast[0].median_s, 1)} s (${fast[0].trials === 1 ? "single run" : "median of " + fast[0].trials + " runs"}). ` +
-      fast.slice(1).map(r => `${esc(pipeName(r.pipeline))}: ${fmt(r.median_s, 0)} s`).join(", ") + ".")
-    : card("Fastest", null, PENDING, "Needs timing trials.");
-  const v3 = cheap.length ? card("Cheapest per 1,000 reviews", cheap[0], "$" + fmt(per1k(cheap[0]), per1k(cheap[0]) < 0.01 ? 4 : 2),
-      cheap.map(k => `${esc(pipeName(k))}: $${fmt(per1k(k), per1k(k) < 0.01 ? 4 : 2)}` + (k === "C" ? " API" : " electricity (assumed W)")).join(", ") +
-      (costs.C ? "." : ". Claude API cost: pending."))
-    : card("Cheapest", null, PENDING, "Needs timing or token data.");
+      `Got ${ov[accK[0]].correct} of ${ov[accK[0]].n} test reviews right. ` +
+      accK.slice(1).map(k => `${nm(k)}: ${pct(ov[k].accuracy)}`).join(". ") + ".")
+    : card("Most accurate", null, PENDING, "Needs human labels.");
+  const v2 = fast.length ? card("Fastest", fast[0].pipeline, `${fmt(fast[0].median_throughput, 1)}<small> reviews per second</small>`,
+      `Finished all ${fast[0].sample_size} reviews in ${dur(fast[0].median_s)}. ` +
+      fast.slice(1).map(r => `${nm(r.pipeline)}: ${dur(r.median_s)}`).join(". ") + ".")
+    : card("Fastest", null, PENDING, "Needs timing runs.");
+  const what = k => k === "C" ? "in API fees" : "in electricity";
+  const v3 = cheap.length ? card("Cheapest <span class=\"qs\">(per 1,000 reviews)</span>", cheap[0], money(per1k(cheap[0])),
+      `Costs only electricity. ` + cheap.slice(1).map(k => `${nm(k)}: ${money(per1k(k))} ${what(k)}`).join(". ") + ".")
+    : card("Cheapest <span class=\"qs\">(per 1,000 reviews)</span>", null, PENDING, "Needs cost data.");
   $("verdicts").innerHTML = v1 + v2 + v3;
 
-  let t = "";
-  if (accK.length && fast.length) {
-    const gap = accK.length > 1 ? 100 * (ov[accK[0]].accuracy - ov[accK[accK.length - 1]].accuracy) : null;
-    const speedup = fast.length > 1 ? fast[0].median_throughput / fast[fast.length - 1].median_throughput : null;
-    t = `<b>The trade-off:</b> ` + (gap !== null ? `accuracy differed by ${gap.toFixed(0)} points between the best and worst pipeline, ` : "") +
-        (speedup ? `while speed differed by about ${speedup >= 10 ? Math.round(speedup) : speedup.toFixed(1)}x. ` : "") +
-        `Speed and cost gaps were much larger than quality gaps, so a more expensive model has to earn its place on the specific step where judgment matters. One way to get both is shown below.` +
-        (missingC ? ` <span class="pending">Claude results are pending; this sentence will update.</span>` : "");
-  } else t = `<b>The trade-off:</b> ${PENDING}`;
+  let t = `<div class="tt">Major tradeoff</div>`;
+  if (accK.length > 1 && fast.length > 1) {
+    const hi = accK[0], lo = accK[accK.length - 1];
+    const gap = 100 * (ov[hi].accuracy - ov[lo].accuracy);
+    const f0 = fast[0];
+    const vs = fast.slice(1).sort((a, b) => a.median_throughput - b.median_throughput)
+      .map(r => `${Math.round(f0.median_throughput / r.median_throughput)}x faster than the ${nm(r.pipeline)}`);
+    t += `<p>Accuracy differed by ${gap.toFixed(0)} points: the ${nm(hi)} scored ${pct(ov[hi].accuracy)} and the ${nm(lo)} scored ${pct(ov[lo].accuracy)}.
+      Speed differed far more: the ${nm(f0.pipeline)} was about ${vs.join(" and ")}.
+      So the more expensive model is worth using only where its extra accuracy changes a decision. One way to get both is below.</p>`;
+  } else t += `<p>${PENDING}</p>`;
   $("tradeoff").innerHTML = t;
   const b = D.basis || {};
   const notes = Object.entries(b).map(([k, v]) => `${pipeName(k)}: topics from ${esc(v.analysis || "n/a")}; accuracy from ${esc(v.accuracy || "n/a")}`);
@@ -86,43 +100,46 @@ function renderHybrid() {
   const cur = H && H.curves && H.curves.C;
   if (!cur || !cur.length) { el.style.display = "none"; return; }
   const bal = H.balanced_example, full = cur[cur.length - 1];
-  const money = v => "$" + (v < 0.01 ? v.toFixed(4) : v.toFixed(2));
   const start = Math.max(0, cur.findIndex(r => r.threshold === bal.threshold));
-  el.innerHTML = `<h3>Mix them: fast model first, Claude only when it is unsure</h3>
-    <p class="sub">The specialized model labels every review and scores how sure it is. Reviews below a confidence cut-off go to Claude.
-    You choose the cut-off, so you control how much you spend.</p>
+  const share = r => Math.round(100 * r.share_escalated) + "%";
+  el.innerHTML = `<h3>Accuracy and cost when only the unsure reviews go to Claude</h3>
+    <p class="sub">An optimal approach could be to mix them: the fast specialized model handles every review, and Claude checks only the ones it is unsure about. Drag the slider to choose how many.</p>
     <div class="hy-grid"><div>
       <div class="hy-stats">
-        <div><b id="hy-share"></b><span>of reviews sent to Claude</span></div>
-        <div><b id="hy-acc"></b><span>accuracy (30 labels)</span></div>
+        <div><b id="hy-share"></b><span>checked by Claude</span></div>
+        <div><b id="hy-acc"></b><span>accuracy</span></div>
         <div><b id="hy-cost"></b><span>per 1,000 reviews</span></div>
       </div>
-      <input type="range" id="hy-range" min="0" max="${cur.length - 1}" step="1" value="${start}" aria-label="Share of reviews sent to Claude">
+      <input type="range" id="hy-range" min="0" max="${cur.length - 1}" step="1" value="${start}" aria-label="Share of reviews checked by Claude">
       <div class="hy-ticks"><span>Fast model only</span><span>Claude only</span></div>
-      <p class="sub" id="hy-msg" style="margin-top:12px"></p>
+      <p id="hy-msg" class="hy-msg"></p>
     </div><div id="hy-chart" class="hy-chart"></div></div>
-    <p class="note">One balanced setting: sending the least confident ~${Math.round(100 * bal.share_escalated)}% of reviews to Claude matched Claude's
-    ${pct(bal.accuracy)} accuracy on the labeled reviews for about ${money(bal.usd_per_1k)} per 1,000 reviews, versus ${money(full.usd_per_1k)} for Claude alone,
-    and ran about ${(bal.reviews_per_s / full.reviews_per_s).toFixed(1)}x faster. Simulated from saved predictions; the cut-off was tuned on the same 30 reviews,
-    so treat it as a promising setup to confirm on more labels. Sending unsure reviews to the local LLM instead did not raise accuracy.</p>`;
+    <details class="more"><summary>More info</summary>
+      <p>In this test, letting Claude check the ${share(bal)} of reviews the fast model was least sure about got ${pct(bal.accuracy)} of the test reviews right, the same as using Claude for everything.
+      It cost about ${money(bal.usd_per_1k)} per 1,000 reviews instead of ${money(full.usd_per_1k)}, and ran about ${(bal.reviews_per_s / full.reviews_per_s).toFixed(1)}x faster.</p>
+      <p>Nothing new was run for this. It combines the answers both models already gave. The cut-off was picked using the same 30 test reviews, so it should be checked on new reviews before relying on it.
+      Sending the unsure reviews to the local LLM instead did not improve accuracy.</p>
+    </details>`;
   const show = i => {
     const r = cur[i];
-    $("hy-share").textContent = Math.round(100 * r.share_escalated) + "%";
+    $("hy-share").textContent = share(r);
     $("hy-acc").textContent = pct(r.accuracy);
     $("hy-cost").textContent = money(r.usd_per_1k);
-    $("hy-msg").innerHTML = r.share_escalated === 0 ? "Fast model only: cheapest and fastest, least accurate."
-      : r.share_escalated === 1 ? "Claude on everything: most accurate, highest cost."
-      : (r.threshold === bal.threshold ? `<b>Balanced setting.</b> ` : "") + `Reviews the fast model is less than ${Math.round(100 * r.threshold)}% sure about go to Claude (${r.correct} of ${r.n} labeled reviews correct).`;
+    const part = Math.round(100 * r.usd_per_1k / full.usd_per_1k);
+    $("hy-msg").innerHTML = r.share_escalated === 0 ? "Only the fast model. Cheapest and fastest, but the least accurate."
+      : r.share_escalated === 1 ? "Claude checks every review. The most accurate, and the most expensive."
+      : (r.threshold === bal.threshold ? "<b>Balanced:</b> " : "") +
+        `Claude checks the ${share(r)} of reviews the fast model is least sure about. ${pct(r.accuracy)} accurate for ${part}% of Claude's full cost.`;
     if (window.Plotly && $("hy-chart").data) Plotly.restyle("hy-chart", {x: [[100 * r.share_escalated]], y: [[100 * r.accuracy]]}, [1]);
   };
   plot("hy-chart", [
     {type: "scatter", mode: "lines+markers", x: cur.map(r => 100 * r.share_escalated), y: cur.map(r => 100 * r.accuracy),
       line: {color: P.C.color, width: 2, shape: "hv"}, marker: {size: 6, color: P.C.color},
-      customdata: cur.map(r => money(r.usd_per_1k)), hovertemplate: "%{x:.0f}% to Claude: %{y:.0f}% accurate, %{customdata}/1k<extra></extra>"},
+      customdata: cur.map(r => money(r.usd_per_1k)), hovertemplate: "%{x:.0f}% checked by Claude: %{y:.0f}% accurate, %{customdata} per 1,000<extra></extra>"},
     {type: "scatter", mode: "markers", x: [100 * cur[start].share_escalated], y: [100 * cur[start].accuracy],
       marker: {size: 15, color: "rgba(255,255,255,.95)", line: {color: P.C.color, width: 3}}, hoverinfo: "skip"}],
     {showlegend: false, margin: {l: 48, r: 14, t: 8, b: 42},
-     xaxis: Object.assign({}, LAYOUT.xaxis, {title: "% of reviews sent to Claude", range: [-3, 103]}),
+     xaxis: Object.assign({}, LAYOUT.xaxis, {title: "% of reviews checked by Claude", range: [-3, 103]}),
      yaxis: Object.assign({}, LAYOUT.yaxis, {title: "Accuracy (%)", range: [75, 103]})});
   $("hy-range").oninput = e => show(+e.target.value);
   show(start);
@@ -150,11 +167,11 @@ function renderOpps() {
   if (!o) { $("opp-list").innerHTML = `<p class="note">No topics for this combination yet.</p>`; $("sens").innerHTML = ""; return; }
   const col = P[state.pipe].color;
   $("opp-list").innerHTML = o.top.map((r, i) => {
-    const q = (r.quotes || []).map(x => `<blockquote>${esc(x.text)}<small>Google Play review · ${esc(x.date)}</small></blockquote>`).join("");
+    const q = (r.quotes || []).map(x => `<blockquote>${esc(x.text)}<small>Google Play review - ${esc(x.date)}</small></blockquote>`).join("");
     const kw = (r.keywords || []).length ? `<div class="kw">${r.keywords.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : "";
     return `<details class="glass opp"${i === 0 ? " open" : ""}><summary>
       <span class="rk">${r.rank}</span>
-      <span><span class="nm">${esc(r.theme_name)}</span><br><span class="meta">${r.n_reviews} review${r.n_reviews === 1 ? "" : "s"} · ${pct(r.negativity)} negative</span></span>
+      <span><span class="nm">${esc(r.theme_name)}</span><br><span class="meta">${r.n_reviews} review${r.n_reviews === 1 ? "" : "s"} - ${pct(r.negativity)} negative</span></span>
       <span class="bar"><span style="width:${Math.max(2, r.score)}%;background:${col}"></span></span>
       <span class="sc">${fmt(r.score, 0)}</span></summary>
       <div class="body">
@@ -234,18 +251,31 @@ function renderBenchmark() {
   const sig = (D.human_eval && D.human_eval.significance) || [];
   const boot = Object.fromEntries(((D.human_eval && D.human_eval.bootstrap) || []).map(b => [b.pair, b]));
   const name = s => s.replace(/\b([ABC])\b/g, m => pipeName(m));
-  $("sig-table").innerHTML = sig.length ? `<div class="tbl"><table><thead><tr><th>Comparison</th><th>Accuracy gap</th><th>95% CI of gap</th><th>Reviews where they differ</th><th>p (Holm)</th><th>Real difference?</th></tr></thead><tbody>` +
-    sig.map(s => { const b = boot[s.pair] || {}; return `<tr><td>${esc(name(s.pair))}</td><td>${isNum(b.diff) ? (100 * b.diff > 0 ? "+" : "") + (100 * b.diff).toFixed(0) + " pts" : PENDING}</td>
-      <td>${isNum(b.lo) ? (100 * b.lo).toFixed(0) + " to " + (100 * b.hi).toFixed(0) : PENDING}</td><td>${s.discordant}</td><td>${s.p_holm.toFixed(3)}</td>
-      <td>${s.significant_holm ? '<span class="st sup">Yes</span>' : '<span class="st inc">Not shown</span>'}</td></tr>`; }).join("") + `</tbody></table></div>`
+  const ovA = (D.human_eval && D.human_eval.overall) || {};
+  $("sig-table").innerHTML = sig.length ? `<div class="tbl"><table class="sig"><thead><tr><th>Comparison</th><th>More accurate</th><th>Accuracy gap</th><th>Likely range of the gap</th><th>Reviews only one got right</th><th class="nw">p-value</th><th>Real difference?</th></tr></thead><tbody>` +
+    sig.map(s => {
+      const b = boot[s.pair] || {};
+      const aWins = ovA[s.a].accuracy >= ovA[s.b].accuracy, w = aWins ? s.a : s.b, l = aWins ? s.b : s.a;
+      const sign = aWins ? 1 : -1;
+      const lo = isNum(b.lo) ? Math.min(sign * b.lo, sign * b.hi) : null, hi = isNum(b.hi) ? Math.max(sign * b.lo, sign * b.hi) : null;
+      const pts = v => (v > 0 ? "+" : "") + (100 * v).toFixed(0);
+      const onlyW = aWins ? s.a_only_correct : s.b_only_correct, onlyL = aWins ? s.b_only_correct : s.a_only_correct;
+      return `<tr><td>${pipeName(s.a)} vs ${pipeName(s.b)}</td>
+      <td><span class="chip"><i style="background:${P[w].color}"></i>${esc(pipeName(w))}</span></td>
+      <td class="nw"><b>+${(100 * (ovA[w].accuracy - ovA[l].accuracy)).toFixed(0)} pts</b><div class="dim">${pct(ovA[w].accuracy)} vs ${pct(ovA[l].accuracy)}</div></td>
+      <td class="nw">${lo !== null ? pts(lo) + " to " + pts(hi) + " pts" : PENDING}</td>
+      <td><b>${s.discordant}</b><div class="dim">${esc(pipeName(w))} ${onlyW}, ${esc(pipeName(l))} ${onlyL}</div></td>
+      <td>${s.p_holm.toFixed(3)}</td>
+      <td class="nw">${s.significant_holm ? '<span class="st sup">Yes</span>' : '<span class="st inc">Not proven yet</span>'}</td></tr>`; }).join("") + `</tbody></table></div>`
     : `<p>${PENDING}</p>`;
 
   const H = D.hypotheses || {};
   const label = {H1: "Frontier LLM is most accurate", H2: "Specialized ML is fastest", H3: "Specialized ML is cheapest at scale",
     H4: "LLMs handle tricky, mixed reviews better", H5: "Which topics are more useful to a product team"};
   const cls = s => s.startsWith("Supported") ? "sup" : s.startsWith("Not supported") ? "not" : s.startsWith("Pending") ? "pen" : "inc";
-  $("hyp").innerHTML = Object.entries(H).map(([h, v]) => `<div class="hyp"><div><span class="st ${cls(v.status)}">${esc(v.status)}</span></div>
-    <div><div class="t">${h} · ${esc(label[h] || "")}</div><p>${esc(v.basis)}</p></div></div>`).join("");
+  $("hyp").innerHTML = Object.entries(H).map(([h, v]) => `<div class="hyp">
+    <div class="t">${h} - ${esc(label[h] || "")} <span class="st ${cls(v.status)}">${esc(v.status)}</span></div>
+    <p>${esc(name(v.basis))}</p></div>`).join("");
 }
 
 /* ---------- method ---------- */
@@ -267,13 +297,12 @@ function renderMethod() {
 
 /* ---------- nav highlight ---------- */
 function setupNav() {
-  const links = [...document.querySelectorAll(".seg a")];
+  const links = [...document.querySelectorAll(".seg a:not(.brand)")];
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     links.forEach(a => {
       const on = a.getAttribute("href") === "#" + e.target.id;
       a.classList.toggle("active", on);
-      if (on) { const nav = a.parentElement; nav.scrollTo({left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth"}); }
     });
   }), {rootMargin: "-45% 0px -50% 0px"});
   document.querySelectorAll("section.sec").forEach(s => io.observe(s));
