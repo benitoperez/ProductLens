@@ -1,0 +1,17 @@
+[server]
+# Local-only: the app can spend API credit and shows private uploads, so never bind to the network.
+address = "127.0.0.1"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
+
+[theme]
+base = "dark"
+primaryColor = "#38BDF8"
+backgroundColor = "#05070d"
+secondaryBackgroundColor = "#0f172a"
+textColor = "#E5E7EB"
+font = "sans serif"

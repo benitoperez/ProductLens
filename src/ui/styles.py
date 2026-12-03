@@ -26,11 +26,12 @@ html, body, [data-testid="stAppViewContainer"]{ background:var(--bg) !important;
 [data-testid="stAppViewContainer"]::before{
   content:""; position:fixed; inset:-10%; z-index:0; pointer-events:none; filter:blur(48px) saturate(115%);
   background:
-    radial-gradient(18% 30% at 8% 18%, rgba(56,189,248,.20), transparent 70%),
+    radial-gradient(18% 30% at 8% 18%, rgba(56,189,248,.30), transparent 70%),
     radial-gradient(14% 24% at 22% 70%, rgba(14,165,233,.12), transparent 70%),
-    radial-gradient(20% 34% at 86% 14%, rgba(167,139,250,.18), transparent 70%),
+    radial-gradient(20% 34% at 86% 14%, rgba(167,139,250,.26), transparent 70%),
     radial-gradient(16% 26% at 74% 82%, rgba(245,158,11,.10), transparent 70%),
-    repeating-linear-gradient(90deg, rgba(148,163,184,.05) 0 2px, transparent 2px 120px),
+    repeating-linear-gradient(90deg, rgba(148,163,184,.07) 0 3px, transparent 3px 140px),
+    repeating-linear-gradient(0deg, rgba(56,189,248,.10) 0 2px, transparent 2px 9px, transparent 9px 64px),
     repeating-linear-gradient(0deg, rgba(56,189,248,.045) 0 1px, transparent 1px 22px),
     linear-gradient(180deg, #070b16 0%, #05070d 60%, #04060a 100%);
 }
@@ -47,17 +48,23 @@ code, .mono{ font-family:'JetBrains Mono',monospace; }
 small, .muted{ color:var(--muted); }
 
 /* liquid-glass tabs */
-.stTabs [data-baseweb="tab-list"]{ gap:6px; padding:6px; border-radius:999px; width:fit-content;
+.stTabs [data-baseweb="tab-list"], .stTabs [role="tablist"]{ gap:6px; padding:6px; border-radius:999px; width:fit-content;
   background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
   border:1px solid var(--border-strong); backdrop-filter:blur(20px) saturate(160%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 10px 30px rgba(0,0,0,.35); }
-.stTabs [data-baseweb="tab"]{ height:38px; padding:0 18px; border-radius:999px; color:var(--muted);
+.stTabs [data-baseweb="tab"], .stTabs [data-testid="stTab"]{ height:38px; padding:0 18px; border-radius:999px; color:var(--muted);
   font-weight:500; background:transparent; transition:background .25s ease,color .25s ease; }
-.stTabs [data-baseweb="tab"]:hover{ color:#F1F5F9; background:rgba(255,255,255,.05); }
-.stTabs [aria-selected="true"]{ color:#F8FAFC !important;
+.stTabs [data-baseweb="tab"]:hover, .stTabs [data-testid="stTab"]:hover{ color:#F1F5F9; background:rgba(255,255,255,.05); }
+.stTabs [aria-selected="true"]{ border-bottom:none !important; color:#F8FAFC !important;
   background:linear-gradient(180deg, rgba(56,189,248,.22), rgba(56,189,248,.08)) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 0 18px rgba(56,189,248,.18); }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"]{ display:none; }
+.stTabs [role="tablist"]{ border-bottom:none !important; display:flex; align-items:center; }
+.stTabs [data-testid="stTab"]{ display:flex; align-items:center; cursor:pointer; border:none !important; }
+.stTabs [data-testid="stTab"] p{ font-weight:500; font-size:.92rem; }
+/* quiet multiselect chips */
+[data-testid="stMultiSelectTagsContainer"] span[data-tag]{ background:rgba(56,189,248,.12) !important;
+  color:#BAE6FD !important; border:1px solid rgba(56,189,248,.28) !important; border-radius:8px !important; }
 
 /* glass cards */
 .pl-card{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);

@@ -192,7 +192,7 @@ with tabs[0]:
 
     with c2:
         section("Models & hardware")
-        hw = st.cache_data(hardware_info)()
+        hw = st.cache_data(show_spinner=False)(hardware_info)()
         ol = OllamaLLM()
         ok_ol, why_ol = ol.available()
         model_rows = [

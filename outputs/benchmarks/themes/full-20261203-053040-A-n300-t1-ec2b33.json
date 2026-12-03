@@ -1,0 +1,514 @@
+{
+  "themes": [
+    {
+      "theme_id": "A-cal_ai-c0",
+      "theme_name": "Pay / yearly / money",
+      "theme_description": "Statistical cluster of 5 reviews; top terms: pay, yearly, money, free, you've avail, auto",
+      "keywords": [
+        "pay",
+        "yearly",
+        "money",
+        "free",
+        "you've avail",
+        "auto"
+      ],
+      "associated_feedback_ids": [
+        "cal-e4f70935d2",
+        "cal-b5f6199eb1",
+        "cal-a204d7edc1",
+        "cal-289535aed9",
+        "cal-93e8e617bd"
+      ],
+      "representative_feedback_ids": [
+        "cal-a204d7edc1",
+        "cal-289535aed9",
+        "cal-b5f6199eb1"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "A-cal_ai-c1",
+      "theme_name": "Best / free trial / trusting",
+      "theme_description": "Statistical cluster of 25 reviews; top terms: best, free trial, trusting, good trying, easy, think",
+      "keywords": [
+        "best",
+        "free trial",
+        "trusting",
+        "good trying",
+        "easy",
+        "think"
+      ],
+      "associated_feedback_ids": [
+        "cal-70f381da59",
+        "cal-23021acf67",
+        "cal-16812e0f53",
+        "cal-2f724310a9",
+        "cal-95501faae8",
+        "cal-db33a45eff",
+        "cal-4f0919ad24",
+        "cal-8e53edb3a2",
+        "cal-212b05dd29",
+        "cal-fc9e87da1c",
+        "cal-5c0684cf62",
+        "cal-31787b9a59",
+        "cal-a6ac03fa78",
+        "cal-01293e5d62",
+        "cal-b4ff6a7d07",
+        "cal-69f261e29a",
+        "cal-127976582c",
+        "cal-493c0a2881",
+        "cal-b1b6b006e4",
+        "cal-a34dcaed26",
+        "cal-100c1b9fb7",
+        "cal-91536404ac",
+        "cal-51e34178c7",
+        "cal-f61c634c6c",
+        "cal-42ed7a0ed9"
+      ],
+      "representative_feedback_ids": [
+        "cal-70f381da59",
+        "cal-493c0a2881",
+        "cal-fc9e87da1c"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "A-cal_ai-c2",
+      "theme_name": "Meal / calories / food",
+      "theme_description": "Statistical cluster of 9 reviews; top terms: meal, calories, food, add, correctly, work",
+      "keywords": [
+        "meal",
+        "calories",
+        "food",
+        "add",
+        "correctly",
+        "work"
+      ],
+      "associated_feedback_ids": [
+        "cal-f71ccddc5d",
+        "cal-2e6a4e1158",
+        "cal-2f119e0fe1",
+        "cal-5ce6bace19",
+        "cal-1bad384577",
+        "cal-a4441fafc1",
+        "cal-731b026a2b",
+        "cal-b8486a1417",
+        "cal-98b10d3245"
+      ],
+      "representative_feedback_ids": [
+        "cal-1bad384577",
+        "cal-a4441fafc1",
+        "cal-b8486a1417"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "A-cal_ai-c3",
+      "theme_name": "Weight / lose / calories",
+      "theme_description": "Statistical cluster of 13 reviews; top terms: weight, lose, calories, gain, health, loss",
+      "keywords": [
+        "weight",
+        "lose",
+        "calories",
+        "gain",
+        "health",
+        "loss"
+      ],
+      "associated_feedback_ids": [
+        "cal-d35d818722",
+        "cal-f0049eab57",
+        "cal-bcfc0bee02",
+        "cal-449b02934a",
+        "cal-ddaa44ee7f",
+        "cal-7333457b6e",
+        "cal-72a5ce88d6",
+        "cal-fc23769a03",
+        "cal-5eefc8fc79",
+        "cal-a6402230df",
+        "cal-d61ec4dca8",
+        "cal-f42344c5fe",
+        "cal-c003d6ae39"
+      ],
+      "representative_feedback_ids": [
+        "cal-f42344c5fe",
+        "cal-fc23769a03",
+        "cal-7333457b6e"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "A-espn_fantasy-c0",
+      "theme_name": "League / anymore / season",
+      "theme_description": "Statistical cluster of 6 reviews; top terms: league, anymore, season, track spending, agent awful, there's website",
+      "keywords": [
+        "league",
+        "anymore",
+        "season",
+        "track spending",
+        "agent awful",
+        "there's website"
+      ],
+      "associated_feedback_ids": [
+        "esp-40fd03758c",
+        "esp-56f7286df2",
+        "esp-f8be11d6fb",
+        "esp-8b294bdaf2",
+        "esp-e8ec069aab",
+        "esp-6c682110de"
+      ],
+      "representative_feedback_ids": [
+        "esp-6c682110de",
+        "esp-40fd03758c",
+        "esp-e8ec069aab"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "A-espn_fantasy-c1",
+      "theme_name": "Fantasy / nfl / football",
+      "theme_description": "Statistical cluster of 28 reviews; top terms: fantasy, nfl, football, team, espn, better",
+      "keywords": [
+        "fantasy",
+        "nfl",
+        "football",
+        "team",
+        "espn",
+        "better"
+      ],
+      "associated_feedback_ids": [
+        "esp-e4ff4f80ac",
+        "esp-93f6bf499d",
+        "esp-95440f6256",
+        "esp-64543494ef",
+        "esp-11b863eb54",
+        "esp-4182d3e23b",
+        "esp-f41af47e5d",
+        "esp-0ab802bd3d",
+        "esp-51e617ccf4",
+        "esp-074bac36c9",
+        "esp-6466758efd",
+        "esp-b9e44f009e",
+        "esp-37ef64f626",
+        "esp-6173572f7e",
+        "esp-06b0d9de66",
+        "esp-8c9c285e1b",
+        "esp-262a4d5ecf",
+        "esp-1e2f71b738",
+        "esp-bda4066e93",
+        "esp-0fd2c20896",
+        "esp-15f073771a",
+        "esp-df93ccd7c3",
+        "esp-eab8b82d62",
+        "esp-da46e98c61",
+        "esp-27b197362e",
+        "esp-380e34083d",
+        "esp-39c8e30922",
+        "esp-d7b6133931"
+      ],
+      "representative_feedback_ids": [
+        "esp-93f6bf499d",
+        "esp-e4ff4f80ac",
+        "esp-37ef64f626"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "A-espn_fantasy-c2",
+      "theme_name": "Navigate / old / easy",
+      "theme_description": "Statistical cluster of 13 reviews; top terms: navigate, old, easy, sucks, ui literally, difficult worst",
+      "keywords": [
+        "navigate",
+        "old",
+        "easy",
+        "sucks",
+        "ui literally",
+        "difficult worst"
+      ],
+      "associated_feedback_ids": [
+        "esp-4c253f9862",
+        "esp-1b89d9b638",
+        "esp-ff32ebd8a2",
+        "esp-987622f98c",
+        "esp-6571a74f29",
+        "esp-88b3bb9e63",
+        "esp-bb9114b72a",
+        "esp-ab7284e14e",
+        "esp-c3a544292c",
+        "esp-93bd5922e0",
+        "esp-437c206570",
+        "esp-198c2e06a8",
+        "esp-faeb93ba8e"
+      ],
+      "representative_feedback_ids": [
+        "esp-437c206570",
+        "esp-bb9114b72a",
+        "esp-c3a544292c"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "A-espn_fantasy-c3",
+      "theme_name": "Objectively trash / sucks objectively / trash guys",
+      "theme_description": "Statistical cluster of 4 reviews; top terms: objectively trash, sucks objectively, trash guys, zero stars, horrible far, guys zero",
+      "keywords": [
+        "objectively trash",
+        "sucks objectively",
+        "trash guys",
+        "zero stars",
+        "horrible far",
+        "guys zero"
+      ],
+      "associated_feedback_ids": [
+        "esp-69a9e71930",
+        "esp-8450b71f00",
+        "esp-b3229f2137",
+        "esp-b3eaf0e2e9"
+      ],
+      "representative_feedback_ids": [
+        "esp-8450b71f00",
+        "esp-69a9e71930",
+        "esp-b3229f2137"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "A-espn_fantasy-c4",
+      "theme_name": "Open / won't / install",
+      "theme_description": "Statistical cluster of 8 reviews; top terms: open, won't, install, logo, doesn't, season",
+      "keywords": [
+        "open",
+        "won't",
+        "install",
+        "logo",
+        "doesn't",
+        "season"
+      ],
+      "associated_feedback_ids": [
+        "esp-f6978c2ae2",
+        "esp-9c28fcab4e",
+        "esp-464079e3a0",
+        "esp-e97798eebf",
+        "esp-20c80d9e0f",
+        "esp-728b378dfc",
+        "esp-597447e645",
+        "esp-3a1943e729"
+      ],
+      "representative_feedback_ids": [
+        "esp-597447e645",
+        "esp-464079e3a0",
+        "esp-728b378dfc"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "A-espn_fantasy-c5",
+      "theme_name": "Load / work / fails",
+      "theme_description": "Statistical cluster of 11 reviews; top terms: load, work, fails, forever, stuck, gets",
+      "keywords": [
+        "load",
+        "work",
+        "fails",
+        "forever",
+        "stuck",
+        "gets"
+      ],
+      "associated_feedback_ids": [
+        "esp-efb2e4f1e2",
+        "esp-93d297a2f7",
+        "esp-be98c793f8",
+        "esp-b954ba569c",
+        "esp-4eaa29b962",
+        "esp-36dc0113cd",
+        "esp-f02e462210",
+        "esp-439b4f1073",
+        "esp-44f080abcd",
+        "esp-df7b288015",
+        "esp-58113afe1d"
+      ],
+      "representative_feedback_ids": [
+        "esp-efb2e4f1e2",
+        "esp-93d297a2f7",
+        "esp-4eaa29b962"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "A-snapchat-c0",
+      "theme_name": "Camera / snaps / vivo",
+      "theme_description": "Statistical cluster of 12 reviews; top terms: camera, snaps, vivo, snapchat, love, texting",
+      "keywords": [
+        "camera",
+        "snaps",
+        "vivo",
+        "snapchat",
+        "love",
+        "texting"
+      ],
+      "associated_feedback_ids": [
+        "sna-eea4dd1c7e",
+        "sna-75c75850a3",
+        "sna-17decaa5ce",
+        "sna-a9a2790a47",
+        "sna-60bbce94dd",
+        "sna-4d04fb4029",
+        "sna-3048163fdf",
+        "sna-bb53f1018e",
+        "sna-cbb4cfd584",
+        "sna-83147db8ea",
+        "sna-79d8077afe",
+        "sna-f19a3b63c5"
+      ],
+      "representative_feedback_ids": [
+        "sna-79d8077afe",
+        "sna-cbb4cfd584",
+        "sna-eea4dd1c7e"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "A-snapchat-c1",
+      "theme_name": "Notifications / snapchat / constantly",
+      "theme_description": "Statistical cluster of 10 reviews; top terms: notifications, snapchat, constantly, people, turned, year",
+      "keywords": [
+        "notifications",
+        "snapchat",
+        "constantly",
+        "people",
+        "turned",
+        "year"
+      ],
+      "associated_feedback_ids": [
+        "sna-1a4bd9b31d",
+        "sna-0f3f610a5f",
+        "sna-d5d6021296",
+        "sna-49bfff1d92",
+        "sna-ee7e426d17",
+        "sna-dfd26a3c1f",
+        "sna-559812098f",
+        "sna-4e7fd92216",
+        "sna-06751fa92c",
+        "sna-c81dc59710"
+      ],
+      "representative_feedback_ids": [
+        "sna-0f3f610a5f",
+        "sna-d5d6021296",
+        "sna-1a4bd9b31d"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "A-snapchat-c2",
+      "theme_name": "Opening / pathetic stop / reinstall ultra",
+      "theme_description": "Statistical cluster of 5 reviews; top terms: opening, pathetic stop, reinstall ultra, uninstalled having, pop ups, ultra lol",
+      "keywords": [
+        "opening",
+        "pathetic stop",
+        "reinstall ultra",
+        "uninstalled having",
+        "pop ups",
+        "ultra lol"
+      ],
+      "associated_feedback_ids": [
+        "sna-62ba2ff699",
+        "sna-c623fd874a",
+        "sna-7242deacc6",
+        "sna-4efb827910",
+        "sna-01345b048a"
+      ],
+      "representative_feedback_ids": [
+        "sna-7242deacc6",
+        "sna-c623fd874a",
+        "sna-62ba2ff699"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "A-snapchat-c3",
+      "theme_name": "Application / best / useful",
+      "theme_description": "Statistical cluster of 9 reviews; top terms: application, best, useful, walking, successful, that's great",
+      "keywords": [
+        "application",
+        "best",
+        "useful",
+        "walking",
+        "successful",
+        "that's great"
+      ],
+      "associated_feedback_ids": [
+        "sna-5ba7a99015",
+        "sna-3612a51664",
+        "sna-6faca1dbbb",
+        "sna-8d5e9efd2e",
+        "sna-f5c27c6273",
+        "sna-2895138bca",
+        "sna-57e5cc14c5",
+        "sna-d5c8b95887",
+        "sna-27b1079b88"
+      ],
+      "representative_feedback_ids": [
+        "sna-d5c8b95887",
+        "sna-6faca1dbbb",
+        "sna-27b1079b88"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "A-snapchat-c4",
+      "theme_name": "Amazing nice / pretty good / actually good",
+      "theme_description": "Statistical cluster of 8 reviews; top terms: amazing nice, pretty good, actually good, good actually, good amazing, far",
+      "keywords": [
+        "amazing nice",
+        "pretty good",
+        "actually good",
+        "good actually",
+        "good amazing",
+        "far"
+      ],
+      "associated_feedback_ids": [
+        "sna-b0ab688aae",
+        "sna-fdbfbcd824",
+        "sna-254fafd987",
+        "sna-ce51e7d718",
+        "sna-345f503e2d",
+        "sna-a860a7cb8a",
+        "sna-df21b69e96",
+        "sna-3149308d3d"
+      ],
+      "representative_feedback_ids": [
+        "sna-b0ab688aae",
+        "sna-a860a7cb8a",
+        "sna-254fafd987"
+      ],
+      "product_id": "snapchat"
+    }
+  ],
+  "meta": {
+    "cal_ai": {
+      "min_cluster_size": 4,
+      "min_samples": 2,
+      "pca_dims": 15,
+      "selection": "leaf",
+      "n": 100,
+      "n_clusters": 4,
+      "outliers": 48
+    },
+    "espn_fantasy": {
+      "min_cluster_size": 4,
+      "min_samples": 2,
+      "pca_dims": 15,
+      "selection": "leaf",
+      "n": 100,
+      "n_clusters": 6,
+      "outliers": 30
+    },
+    "snapchat": {
+      "min_cluster_size": 4,
+      "min_samples": 2,
+      "pca_dims": 15,
+      "selection": "leaf",
+      "n": 100,
+      "n_clusters": 5,
+      "outliers": 56
+    }
+  }
+}
