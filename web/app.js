@@ -22,6 +22,8 @@ function pipeChip(k, label) { return `<span class="chip"><i style="background:${
 function largest(rows) { if (!rows || !rows.length) return []; const m = Math.max(...rows.map(r => r.sample_size)); return rows.filter(r => r.sample_size === m); }
 
 /* ---------- overview ---------- */
+const LOGO = {A: "assets/huggingface.svg", B: "assets/qwen.svg", C: "assets/claude.svg"};
+const APP_ICON = a => `assets/app-${a}.png`;
 const PIPE_INFO = {
   A: {logo: "assets/huggingface.svg", detail: "RoBERTa for sentiment, Qwen3 embeddings and HDBSCAN clustering for topics. Runs on my laptop."},
   B: {logo: "assets/qwen.svg", detail: "Qwen3 4B, a small general-purpose LLM, through Ollama. Runs on my laptop."},
@@ -89,9 +91,6 @@ function renderFindings() {
       So the more expensive model is worth using only where its extra accuracy changes a decision. One way to get both is below.</p>`;
   } else t += `<p>${PENDING}</p>`;
   $("tradeoff").innerHTML = t;
-  const b = D.basis || {};
-  const notes = Object.entries(b).map(([k, v]) => `${pipeName(k)}: topics from ${esc(v.analysis || "n/a")}; accuracy from ${esc(v.accuracy || "n/a")}`);
-  $("basis-note").textContent = notes.length ? "Data basis. " + notes.join(". ") + "." : "";
 }
 
 /* ---------- hybrid routing ---------- */
@@ -102,8 +101,9 @@ function renderHybrid() {
   const bal = H.balanced_example, full = cur[cur.length - 1];
   const start = Math.max(0, cur.findIndex(r => r.threshold === bal.threshold));
   const share = r => Math.round(100 * r.share_escalated) + "%";
-  el.innerHTML = `<h3>Accuracy and cost when only the unsure reviews go to Claude</h3>
-    <p class="sub">An optimal approach could be to mix them: the fast specialized model handles every review, and Claude checks only the ones it is unsure about. Drag the slider to choose how many.</p>
+  const basis = Object.entries(D.basis || {}).map(([k, v]) => `${esc(pipeName(k))}: topics from the ${esc(v.analysis || "n/a")}; accuracy from the ${esc(v.accuracy || "n/a")}`);
+  el.innerHTML = `<div class="tt">Potential hybrid approach</div>
+    <p class="lead">An optimal approach could be to mix them: the fast specialized model handles every review and Claude checks only the ones it is unsure about, which keeps accuracy high for much less cost. Drag the slider to choose how many reviews Claude checks.</p>
     <div class="hy-grid"><div>
       <div class="hy-stats">
         <div><b id="hy-share"></b><span>checked by Claude</span></div>
@@ -119,6 +119,7 @@ function renderHybrid() {
       It cost about ${money(bal.usd_per_1k)} per 1,000 reviews instead of ${money(full.usd_per_1k)}, and ran about ${(bal.reviews_per_s / full.reviews_per_s).toFixed(1)}x faster.</p>
       <p>Nothing new was run for this. It combines the answers both models already gave. The cut-off was picked using the same 30 test reviews, so it should be checked on new reviews before relying on it.
       Sending the unsure reviews to the local LLM instead did not improve accuracy.</p>
+      ${basis.length ? `<p class="dim">Data used. ${basis.join(". ")}.</p>` : ""}
     </details>`;
   const show = i => {
     const r = cur[i];
@@ -153,8 +154,11 @@ function setupOpps() {
   state.pipe = pipes[0];
   const apps = Object.keys(opp[state.pipe]).sort();
   state.app = apps[0];
-  $("app-switch").innerHTML = apps.map(a => `<button role="tab" data-app="${a}">${esc(D.apps[a] ? D.apps[a].name : a)}</button>`).join("");
-  $("pipe-switch").innerHTML = pipes.map(k => `<button role="tab" data-pipe="${k}">${esc(pipeName(k))}</button>`).join("");
+  const appName = a => esc(D.apps[a] ? D.apps[a].name : a);
+  $("app-cards").innerHTML = apps.map(a => `<div class="glass app-card"><img src="${APP_ICON(a)}" alt="" width="40" height="40">
+    <div><div class="an">${appName(a)}</div><div class="ac">${esc(D.apps[a] ? D.apps[a].category : "")}</div></div></div>`).join("");
+  $("app-switch").innerHTML = apps.map(a => `<button role="tab" data-app="${a}"><img class="ico" src="${APP_ICON(a)}" alt="">${appName(a)}</button>`).join("");
+  $("pipe-switch").innerHTML = pipes.map(k => `<button role="tab" data-pipe="${k}"><img class="ico" src="${LOGO[k]}" alt="">${esc(pipeName(k))}</button>`).join("");
   $("app-switch").onclick = e => { const b = e.target.closest("button"); if (b) { state.app = b.dataset.app; renderOpps(); } };
   $("pipe-switch").onclick = e => { const b = e.target.closest("button"); if (b) { state.pipe = b.dataset.pipe; renderOpps(); } };
   renderOpps();
@@ -175,19 +179,23 @@ function renderOpps() {
       <span class="bar"><span style="width:${Math.max(2, r.score)}%;background:${col}"></span></span>
       <span class="sc">${fmt(r.score, 0)}</span></summary>
       <div class="body">
-        <div class="comp"><div><div class="l">How common</div><div class="v">${pct(r.share, 1)} of reviews</div></div>
-          <div><div class="l">How negative</div><div class="v">${pct(r.negativity)} negative</div></div>
-          <div><div class="l">How recent</div><div class="v">${isNum(r.recency) ? pct(r.recency) + " in newest quarter" : "n/a"}</div></div></div>
+        <div class="comp"><div><div class="l">% of reviews</div><div class="v">${pct(r.share, 1)}</div></div>
+          <div><div class="l">% negative reviews</div><div class="v">${pct(r.negativity)}</div></div>
+          <div><div class="l">Recent (latest quarter)</div><div class="v">${isNum(r.recency) ? pct(r.recency) : "n/a"}</div></div></div>
         ${q || '<p class="note">No quotes available.</p>'}${kw}
       </div></details>`;
   }).join("");
   const s = o.sensitivity_summary || {};
   const leaders = (s.stable_leaders || []);
+  const answer = leaders.length
+    ? `<b>Mostly no.</b> Whichever of the 5 weightings we use, ${leaders.map(x => `<b>${esc(x)}</b>`).join(" and ")} stay${leaders.length === 1 ? "s" : ""} in the top 3.`
+    : `<b>Somewhat.</b> No topic stayed in the top 3 under all 5 weightings, so treat close scores as ties.`;
   $("sens").innerHTML = `<h3>Does the ranking depend on the weights?</h3>
-    <p class="sub">We re-ranked these topics under five weightings (baseline, demand-driven, dissatisfaction-driven, emerging-issue-driven, equal).</p>
-    <p style="margin:0">${leaders.length ? `In the top 3 under every weighting: <b>${leaders.map(esc).join("</b>, <b>")}</b>. ` : "No topic stayed in the top 3 under every weighting. "}
-    On average a topic moved ${fmt(s.mean_rank_range, 1)} places across scenarios (most: ${s.max_rank_range ?? "n/a"}).
-    ${o.unassigned_share > 0 ? `${pct(o.unassigned_share)} of reviews had no clear topic and are not ranked.` : ""}</p>`;
+    <p class="ans">${answer}</p>
+    <details class="more"><summary>How did we score?</summary>
+      <p>Score (0 to 100) = 50% how many reviews mention the topic + 35% how negative they are + 15% how recent they are (latest quarter).</p>
+      <p>To check the weights do not decide the answer, we re-ranked every topic under 5 weightings: baseline, demand-driven, dissatisfaction-driven, emerging-issue-driven and equal. On average a topic moved ${fmt(s.mean_rank_range, 1)} places (most: ${s.max_rank_range ?? "n/a"}).${o.unassigned_share > 0 ? ` ${pct(o.unassigned_share)} of reviews had no clear topic and are not ranked.` : ""}</p>
+    </details>`;
 }
 
 /* ---------- benchmark ---------- */
@@ -213,7 +221,11 @@ function renderBenchmark() {
         arrayminus: ks.map(k => 100 * (ov[k].accuracy - ov[k].ci_low)), color: "#E6E9EF", thickness: 1.2, width: 6},
       text: ks.map(k => (100 * ov[k].accuracy).toFixed(0) + "%"), textposition: "inside", insidetextanchor: "start", textfont: {color: "#FFFFFF", size: 14},
       hovertemplate: "%{x}: %{y:.0f}%<extra></extra>"}],
-      {yaxis: Object.assign({}, LAYOUT.yaxis, {range: [0, 105], title: "Accuracy (%)"})});
+      {margin: {l: 52, r: 12, t: 8, b: 84},
+       xaxis: Object.assign({}, LAYOUT.xaxis, {ticklabelstandoff: 10}),
+       yaxis: Object.assign({}, LAYOUT.yaxis, {range: [0, 105], title: "Accuracy (%)"}),
+       images: ks.map((k, i) => ({source: LOGO[k], xref: "x", yref: "paper", x: i, y: -0.17, sizex: 0.5, sizey: 0.1,
+         xanchor: "center", yanchor: "top", sizing: "contain", layer: "above"}))});
   } else pendingBox("ch-acc");
   if (!ov.C) $("ch-acc").insertAdjacentHTML("afterend", `<p class="note">Claude (C): <span class="pending">pending</span>.</p>`);
 
@@ -223,7 +235,10 @@ function renderBenchmark() {
       marker: {color: big.map(r => P[r.pipeline].color + "B3"), line: {color: big.map(r => P[r.pipeline].color), width: 1}},
       text: big.map(r => r.median_throughput.toFixed(r.median_throughput < 10 ? 2 : 1) + "/s"), textposition: "outside", cliponaxis: false,
       hovertemplate: "%{y}: %{x:.2f} reviews/s<extra></extra>"}],
-      {margin: {l: 110, r: 50, t: 8, b: 44}, xaxis: Object.assign({}, LAYOUT.xaxis, {type: "log", dtick: 1, title: `reviews/s at n=${big[0].sample_size}`})});
+      {margin: {l: 140, r: 56, t: 8, b: 44}, xaxis: Object.assign({}, LAYOUT.xaxis, {type: "log", dtick: 1, title: `reviews/s at n=${big[0].sample_size}`}),
+       yaxis: Object.assign({}, LAYOUT.yaxis, {ticklabelstandoff: 36}),
+       images: big.map((r, i) => ({source: LOGO[r.pipeline], xref: "paper", yref: "y", x: -0.015, y: i, sizex: 0.07, sizey: 0.42,
+         xanchor: "right", yanchor: "middle", sizing: "contain", layer: "above"}))});
   } else pendingBox("ch-thr");
 
   const tt = D.timing || [];
@@ -234,16 +249,22 @@ function renderBenchmark() {
         line: {color: P[k].color, width: 2.4}, marker: {size: 7},
         error_y: {type: "data", symmetric: false, array: g.map(r => r.max_s - r.median_s), arrayminus: g.map(r => r.median_s - r.min_s), color: P[k].color, thickness: 1, width: 4}};
     });
-    plot("ch-size", traces, {showlegend: true, legend: {orientation: "h", y: -0.25}, margin: {l: 48, r: 12, t: 8, b: 70},
+    const ends = ["A", "B", "C"].filter(k => tt.some(r => r.pipeline === k)).map(k => {
+      const g = tt.filter(r => r.pipeline === k).sort((a, b) => b.sample_size - a.sample_size)[0];
+      return {source: LOGO[k], xref: "paper", yref: "y", x: 1.015, y: Math.log10(g.median_s), sizex: 0.06, sizey: 0.45,
+        xanchor: "left", yanchor: "middle", sizing: "contain", layer: "above"};
+    });
+    plot("ch-size", traces, {showlegend: true, legend: {orientation: "h", y: -0.25}, margin: {l: 52, r: 40, t: 8, b: 70}, images: ends,
       xaxis: Object.assign({}, LAYOUT.xaxis, {title: "reviews"}), yaxis: Object.assign({}, LAYOUT.yaxis, {type: "log", dtick: 1, title: "seconds (log)"})});
   } else pendingBox("ch-size");
 
   const costs = D.costs || {};
   const rows = ["A", "B", "C"].map(k => {
-    if (!costs[k]) return `<tr><td>${pipeChip(k, pipeName(k))}</td><td>${PENDING}</td><td>${PENDING}</td><td></td></tr>`;
+    const nameCell = `<span class="pl-name"><img src="${LOGO[k]}" alt="" width="18" height="18">${esc(pipeName(k))}</span>`;
+    if (!costs[k]) return `<tr><td>${nameCell}</td><td>${PENDING}</td><td>${PENDING}</td><td></td></tr>`;
     const per = costs[k].api_usd_per_review + costs[k].electricity_usd_per_review_assumed;
-    return `<tr><td>${pipeChip(k, pipeName(k))}</td><td>$${fmt(1000 * per, per * 1000 < 0.01 ? 4 : 2)}</td><td>$${fmt(100000 * per, 2)}</td>
-      <td class="meta" style="color:var(--muted);font-size:12px">${k === "C" ? "measured tokens" : "assumed " + costs[k].assumptions.watts + " W"}</td></tr>`;
+    return `<tr><td>${nameCell}</td><td>$${fmt(1000 * per, per * 1000 < 0.01 ? 4 : 2)}</td><td>$${fmt(100000 * per, 2)}</td>
+      <td class="meta nw" style="color:var(--muted);font-size:12px">${k === "C" ? "measured tokens" : "assumed " + costs[k].assumptions.watts + " W"}</td></tr>`;
   }).join("");
   $("cost-table").innerHTML = `<div class="tbl"><table><thead><tr><th>Pipeline</th><th>Per 1,000</th><th>Per 100,000 (projected)</th><th>Basis</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="note">Local pipelines have no per-token bill, but hardware, power and upkeep are not free.</p>`;
