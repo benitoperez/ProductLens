@@ -1,0 +1,249 @@
+{
+  "themes": [
+    {
+      "theme_id": "A-cal_ai-c0",
+      "theme_name": "Pay / subscription / i'm",
+      "theme_description": "Statistical cluster of 8 reviews; top terms: pay, subscription, i'm, useless, day, money",
+      "keywords": [
+        "pay",
+        "subscription",
+        "i'm",
+        "useless",
+        "day",
+        "money"
+      ],
+      "associated_feedback_ids": [
+        "cal-70f381da59",
+        "cal-b59df739e9",
+        "cal-16812e0f53",
+        "cal-2f724310a9",
+        "cal-b84fa9bb58",
+        "cal-403a847ba9",
+        "cal-95501faae8",
+        "cal-e4f70935d2"
+      ],
+      "representative_feedback_ids": [
+        "cal-70f381da59",
+        "cal-95501faae8",
+        "cal-e4f70935d2"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "A-cal_ai-c1",
+      "theme_name": "Weight / trying / lose",
+      "theme_description": "Statistical cluster of 6 reviews; top terms: weight, trying, lose, noice calories, moderate changed, set moderate",
+      "keywords": [
+        "weight",
+        "trying",
+        "lose",
+        "noice calories",
+        "moderate changed",
+        "set moderate"
+      ],
+      "associated_feedback_ids": [
+        "cal-d35d818722",
+        "cal-f0049eab57",
+        "cal-bcfc0bee02",
+        "cal-449b02934a",
+        "cal-ddaa44ee7f",
+        "cal-7333457b6e"
+      ],
+      "representative_feedback_ids": [
+        "cal-7333457b6e",
+        "cal-bcfc0bee02",
+        "cal-d35d818722"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "A-cal_ai-c2",
+      "theme_name": "Food / said / add",
+      "theme_description": "Statistical cluster of 5 reviews; top terms: food, said, add, calories, meal, create",
+      "keywords": [
+        "food",
+        "said",
+        "add",
+        "calories",
+        "meal",
+        "create"
+      ],
+      "associated_feedback_ids": [
+        "cal-231a60ef41",
+        "cal-be774e74e7",
+        "cal-f71ccddc5d",
+        "cal-2e6a4e1158",
+        "cal-2f119e0fe1"
+      ],
+      "representative_feedback_ids": [
+        "cal-2f119e0fe1",
+        "cal-2e6a4e1158",
+        "cal-231a60ef41"
+      ],
+      "product_id": "cal_ai"
+    },
+    {
+      "theme_id": "A-espn_fantasy-c0",
+      "theme_name": "Fantasy / nfl / league",
+      "theme_description": "Statistical cluster of 13 reviews; top terms: fantasy, nfl, league, email, players, team",
+      "keywords": [
+        "fantasy",
+        "nfl",
+        "league",
+        "email",
+        "players",
+        "team"
+      ],
+      "associated_feedback_ids": [
+        "esp-e4ff4f80ac",
+        "esp-93f6bf499d",
+        "esp-40fd03758c",
+        "esp-56f7286df2",
+        "esp-95440f6256",
+        "esp-07eb1d8c9a",
+        "esp-64543494ef",
+        "esp-f8be11d6fb",
+        "esp-eeabddba73",
+        "esp-11b863eb54",
+        "esp-4182d3e23b",
+        "esp-ae8dfb6fad",
+        "esp-f41af47e5d"
+      ],
+      "representative_feedback_ids": [
+        "esp-e4ff4f80ac",
+        "esp-93f6bf499d",
+        "esp-11b863eb54"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "A-espn_fantasy-c1",
+      "theme_name": "Open / won't / doesn't",
+      "theme_description": "Statistical cluster of 13 reviews; top terms: open, won't, doesn't, load, unless, gets stuck",
+      "keywords": [
+        "open",
+        "won't",
+        "doesn't",
+        "load",
+        "unless",
+        "gets stuck"
+      ],
+      "associated_feedback_ids": [
+        "esp-f6978c2ae2",
+        "esp-35aa92291e",
+        "esp-4c253f9862",
+        "esp-9c28fcab4e",
+        "esp-261c4d5bab",
+        "esp-464079e3a0",
+        "esp-efb2e4f1e2",
+        "esp-e97798eebf",
+        "esp-93d297a2f7",
+        "esp-20c80d9e0f",
+        "esp-728b378dfc",
+        "esp-be98c793f8",
+        "esp-c16d9656f7"
+      ],
+      "representative_feedback_ids": [
+        "esp-efb2e4f1e2",
+        "esp-728b378dfc",
+        "esp-93d297a2f7"
+      ],
+      "product_id": "espn_fantasy"
+    },
+    {
+      "theme_id": "A-snapchat-c0",
+      "theme_name": "Application / kuch / karo",
+      "theme_description": "Statistical cluster of 12 reviews; top terms: application, kuch, karo, best, hai, amazing",
+      "keywords": [
+        "application",
+        "kuch",
+        "karo",
+        "best",
+        "hai",
+        "amazing"
+      ],
+      "associated_feedback_ids": [
+        "sna-b0ab688aae",
+        "sna-4128bdf160",
+        "sna-5ba7a99015",
+        "sna-fdbfbcd824",
+        "sna-bf75c0a3ac",
+        "sna-3612a51664",
+        "sna-f28fd665f1",
+        "sna-254fafd987",
+        "sna-ce51e7d718",
+        "sna-6faca1dbbb",
+        "sna-ea95b02632",
+        "sna-570c286bfb"
+      ],
+      "representative_feedback_ids": [
+        "sna-b0ab688aae",
+        "sna-fdbfbcd824",
+        "sna-6faca1dbbb"
+      ],
+      "product_id": "snapchat"
+    },
+    {
+      "theme_id": "A-snapchat-c1",
+      "theme_name": "Snapchat / notifications / annoying",
+      "theme_description": "Statistical cluster of 12 reviews; top terms: snapchat, notifications, annoying, constantly, fix, phone",
+      "keywords": [
+        "snapchat",
+        "notifications",
+        "annoying",
+        "constantly",
+        "fix",
+        "phone"
+      ],
+      "associated_feedback_ids": [
+        "sna-25b36e990d",
+        "sna-eea4dd1c7e",
+        "sna-fc78df54ae",
+        "sna-4888842015",
+        "sna-1a4bd9b31d",
+        "sna-7bdd01ce3e",
+        "sna-71be370117",
+        "sna-fc5f1936f0",
+        "sna-39115beb39",
+        "sna-0f3f610a5f",
+        "sna-d5d6021296",
+        "sna-49bfff1d92"
+      ],
+      "representative_feedback_ids": [
+        "sna-0f3f610a5f",
+        "sna-d5d6021296",
+        "sna-1a4bd9b31d"
+      ],
+      "product_id": "snapchat"
+    }
+  ],
+  "meta": {
+    "cal_ai": {
+      "min_cluster_size": 4,
+      "min_samples": 2,
+      "pca_dims": 15,
+      "selection": "leaf",
+      "n": 34,
+      "n_clusters": 3,
+      "outliers": 15
+    },
+    "espn_fantasy": {
+      "min_cluster_size": 4,
+      "min_samples": 2,
+      "pca_dims": 15,
+      "selection": "leaf",
+      "n": 33,
+      "n_clusters": 2,
+      "outliers": 7
+    },
+    "snapchat": {
+      "min_cluster_size": 4,
+      "min_samples": 2,
+      "pca_dims": 15,
+      "selection": "leaf",
+      "n": 33,
+      "n_clusters": 2,
+      "outliers": 9
+    }
+  }
+}

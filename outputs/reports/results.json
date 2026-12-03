@@ -1,0 +1,398 @@
+{
+  "generated_note": "All numbers below are computed from files saved on disk.",
+  "dataset": {
+    "n": 900,
+    "by_app": {
+      "Cal AI": 300,
+      "Snapchat": 300,
+      "ESPN Fantasy": 300
+    },
+    "rating_by_app": {
+      "Cal AI": {
+        "1": 109,
+        "2": 31,
+        "3": 30,
+        "4": 27,
+        "5": 103
+      },
+      "ESPN Fantasy": {
+        "1": 161,
+        "2": 47,
+        "3": 31,
+        "4": 21,
+        "5": 40
+      },
+      "Snapchat": {
+        "1": 109,
+        "2": 15,
+        "3": 12,
+        "4": 18,
+        "5": 146
+      }
+    },
+    "manifest": {
+      "apps": {
+        "cal_ai": {
+          "product_name": "Cal AI",
+          "google_play_id": "com.viraldevelopment.calai",
+          "raw_fetched": 1600,
+          "after_cleaning": 1167,
+          "selected": 300,
+          "target": 300,
+          "date_min": "2026-01-07T10:41:25+00:00",
+          "date_max": "2026-11-26T13:41:54+00:00",
+          "rating_counts": {
+            "1": 109,
+            "2": 31,
+            "3": 30,
+            "4": 27,
+            "5": 103
+          }
+        },
+        "snapchat": {
+          "product_name": "Snapchat",
+          "google_play_id": "com.snapchat.android",
+          "raw_fetched": 1600,
+          "after_cleaning": 1193,
+          "selected": 300,
+          "target": 300,
+          "date_min": "2026-11-26T12:10:42+00:00",
+          "date_max": "2026-12-02T03:42:59+00:00",
+          "rating_counts": {
+            "1": 109,
+            "2": 15,
+            "3": 12,
+            "4": 18,
+            "5": 146
+          }
+        },
+        "espn_fantasy": {
+          "product_name": "ESPN Fantasy",
+          "google_play_id": "com.espn.fantasy.lm.football",
+          "raw_fetched": 1600,
+          "after_cleaning": 1468,
+          "selected": 300,
+          "target": 300,
+          "date_min": "2026-09-03T20:30:32+00:00",
+          "date_max": "2026-11-29T13:40:46+00:00",
+          "rating_counts": {
+            "1": 161,
+            "2": 47,
+            "3": 31,
+            "4": 21,
+            "5": 40
+          }
+        }
+      },
+      "source": "Google Play public review listings (google-play-scraper), lang=en, country=us, sort=NEWEST",
+      "selection": "Newest-review pool per app, cleaned and deduplicated; reviews with >= 4 words; seeded simple random sample (seed=20261203) of up to target size.",
+      "collected_at": "2026-12-03T09:52:29+00:00",
+      "n_total": 900,
+      "dataset_hash": "fd27bc070b236b59",
+      "raw_pool_file": "data/raw/google_play_pool_2026-12-03T095229+0000.csv",
+      "apple_app_store_rss_status": "Checked 2026-12-03: HTTP 200 but zero review entries for all three apps; not usable as a source."
+    }
+  },
+  "pipelines_available": [],
+  "sentiment_distribution": {},
+  "human": {
+    "n_target": 30,
+    "n_labeled": 0,
+    "label_distribution": {}
+  },
+  "human_eval": {},
+  "agreement": {},
+  "n_disagreements": 0,
+  "theme_descriptives": {},
+  "theme_agreement": {},
+  "theme_meta": {},
+  "opportunities": {},
+  "n_runs": 7,
+  "timing": [
+    {
+      "pipeline": "A",
+      "sample_size": 100,
+      "trials": 3,
+      "median_s": 3.141,
+      "mean_s": 2.956,
+      "min_s": 1.788,
+      "max_s": 3.937,
+      "std_s": 1.086,
+      "median_throughput": 31.839,
+      "min_throughput": 25.398,
+      "max_throughput": 55.914,
+      "median_latency_per_review_ms": 31.41,
+      "median_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "median_input_tokens": 0.0,
+      "median_output_tokens": 0.0,
+      "model_loading_s": 16.37
+    },
+    {
+      "pipeline": "B",
+      "sample_size": 100,
+      "trials": 2,
+      "median_s": 129.852,
+      "mean_s": 129.852,
+      "min_s": 124.35,
+      "max_s": 135.355,
+      "std_s": 7.782,
+      "median_throughput": 0.772,
+      "min_throughput": 0.739,
+      "max_throughput": 0.804,
+      "median_latency_per_review_ms": 1298.52,
+      "median_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "median_input_tokens": 10654.0,
+      "median_output_tokens": 6752.0,
+      "model_loading_s": 31.38
+    }
+  ],
+  "stages": [
+    {
+      "pipeline": "A",
+      "sample_size": 100,
+      "preprocessing": 0.0006,
+      "sentiment_inference": 0.64,
+      "embedding": 1.128,
+      "theme_discovery": 0.9062
+    },
+    {
+      "pipeline": "B",
+      "sample_size": 100,
+      "preprocessing": 0.0,
+      "sentiment_inference": 46.6001,
+      "embedding": NaN,
+      "theme_discovery": 83.2503
+    }
+  ],
+  "resources": [
+    {
+      "pipeline": "A",
+      "python_peak_rss_mb": 3040.5,
+      "ollama_peak_rss_mb": NaN,
+      "combined_local_peak_rss_mb": 3040.5,
+      "torch_peak_allocated_mb": 1749.7,
+      "gpu_device_peak_used_mb": 7483.0,
+      "gpu_device_baseline_mb": 7483.0,
+      "python_mean_cpu_pct": 99.3,
+      "ollama_mean_cpu_pct": NaN,
+      "system_mean_cpu_pct": 60.1
+    },
+    {
+      "pipeline": "B",
+      "python_peak_rss_mb": 2862.7,
+      "ollama_peak_rss_mb": 103.8,
+      "combined_local_peak_rss_mb": 2964.7,
+      "torch_peak_allocated_mb": 1621.2,
+      "gpu_device_peak_used_mb": 7211.0,
+      "gpu_device_baseline_mb": 7211.0,
+      "python_mean_cpu_pct": 11.2,
+      "ollama_mean_cpu_pct": 4.3,
+      "system_mean_cpu_pct": 92.0
+    }
+  ],
+  "reliability": [
+    {
+      "pipeline": "A",
+      "runs": 3,
+      "predictions": 300,
+      "failures": 0,
+      "calls": 0,
+      "failed_calls": 0,
+      "retries": 0,
+      "invalid_outputs": 0,
+      "mean_unassigned": 0.31,
+      "budget_stops": 0,
+      "completion_rate": 1.0
+    },
+    {
+      "pipeline": "B",
+      "runs": 2,
+      "predictions": 200,
+      "failures": 0,
+      "calls": 16,
+      "failed_calls": 0,
+      "retries": 0,
+      "invalid_outputs": 0,
+      "mean_unassigned": 0.0,
+      "budget_stops": 0,
+      "completion_rate": 1.0
+    }
+  ],
+  "consistency": {
+    "A": {
+      "100": {
+        "trials": 3,
+        "identical_label_share": 1.0
+      }
+    },
+    "B": {
+      "100": {
+        "trials": 2,
+        "identical_label_share": 1.0
+      }
+    }
+  },
+  "quick_timing": [
+    {
+      "pipeline": "A",
+      "sample_size": 30,
+      "trials": 1,
+      "median_s": 0.932,
+      "mean_s": 0.932,
+      "min_s": 0.932,
+      "max_s": 0.932,
+      "std_s": 0.0,
+      "median_throughput": 32.174,
+      "min_throughput": 32.174,
+      "max_throughput": 32.174,
+      "median_latency_per_review_ms": 31.08,
+      "median_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "median_input_tokens": 0.0,
+      "median_output_tokens": 0.0,
+      "model_loading_s": 54.77
+    },
+    {
+      "pipeline": "B",
+      "sample_size": 30,
+      "trials": 1,
+      "median_s": 36.894,
+      "mean_s": 36.894,
+      "min_s": 36.894,
+      "max_s": 36.894,
+      "std_s": 0.0,
+      "median_throughput": 0.813,
+      "min_throughput": 0.813,
+      "max_throughput": 0.813,
+      "median_latency_per_review_ms": 1229.81,
+      "median_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "median_input_tokens": 3217.0,
+      "median_output_tokens": 2475.0,
+      "model_loading_s": 9.65
+    }
+  ],
+  "hosted_spend_total_usd": 0.0,
+  "hosted_spend_full_usd": 0.0,
+  "hardware": {
+    "os": "Windows 11 (10.0.26300)",
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11850H @ 2.50GHz",
+    "cpu_physical_cores": 8,
+    "cpu_logical_cores": 16,
+    "ram_gb": 31.7,
+    "disk_free_gb": 503.6,
+    "torch_cuda": true,
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "gpu_vram_gb": 8.0,
+    "cuda_version": "12.6"
+  },
+  "models": {
+    "A": {
+      "exact_model_identifier": "cardiffnlp/twitter-roberta-base-sentiment-latest + Qwen/Qwen3-Embedding-0.6B + HDBSCAN",
+      "quantization": "none (fp32 classifier, fp16 embeddings on CUDA)"
+    },
+    "B": {
+      "exact_model_identifier": "qwen3:4b (digest 359d7dd4bcda)",
+      "quantization": "Q4_K_M"
+    }
+  },
+  "uncompleted": [],
+  "costs": {
+    "A": {
+      "basis_sample_size": 100,
+      "api_usd_per_review": 0.0,
+      "electricity_usd_per_review_assumed": 1.78e-07,
+      "api_projection": {
+        "per_1": 0.0,
+        "per_100": 0.0,
+        "per_1,000": 0.0,
+        "per_10,000": 0.0,
+        "per_100,000": 0.0
+      },
+      "electricity_projection_assumed": {
+        "per_1": 0.0,
+        "per_100": 0.0,
+        "per_1,000": 0.0002,
+        "per_10,000": 0.0018,
+        "per_100,000": 0.0178
+      },
+      "assumptions": {
+        "watts": 120.0,
+        "usd_per_kwh": 0.17
+      }
+    },
+    "B": {
+      "basis_sample_size": 100,
+      "api_usd_per_review": 0.0,
+      "electricity_usd_per_review_assumed": 7.358e-06,
+      "api_projection": {
+        "per_1": 0.0,
+        "per_100": 0.0,
+        "per_1,000": 0.0,
+        "per_10,000": 0.0,
+        "per_100,000": 0.0
+      },
+      "electricity_projection_assumed": {
+        "per_1": 0.0,
+        "per_100": 0.0007,
+        "per_1,000": 0.0074,
+        "per_10,000": 0.0736,
+        "per_100,000": 0.7358
+      },
+      "assumptions": {
+        "watts": 120.0,
+        "usd_per_kwh": 0.17
+      }
+    }
+  },
+  "effects": {
+    "accuracy_pp": {},
+    "throughput_ratio": {
+      "100": {
+        "A / B": 41.24
+      }
+    },
+    "speed_multiplier": {
+      "100": {
+        "A faster than B by": 41.34
+      }
+    },
+    "cost_ratio": {},
+    "memory": {
+      "A": {
+        "combined_local_peak_rss_mb": 3040.5,
+        "gpu_device_peak_used_mb": 7483.0
+      },
+      "B": {
+        "combined_local_peak_rss_mb": 2964.7,
+        "gpu_device_peak_used_mb": 7211.0
+      }
+    }
+  },
+  "hypotheses": {
+    "H1": {
+      "status": "Pending",
+      "basis": "Needs human labels (0/30) and Pipeline C predictions."
+    },
+    "H2": {
+      "status": "Supported",
+      "basis": "A's slowest trial beat the other pipeline's fastest trial in 1/1 size-by-pipeline comparisons (median throughput reported in the timing table)."
+    },
+    "H3": {
+      "status": "Supported",
+      "basis": "A estimated marginal cost $1.78e-07/review (assumed 120.0 W, $0.17/kWh) vs B $7.36e-06/review. Local values are estimates from assumed power draw; C is measured token usage x list price."
+    },
+    "H4": {
+      "status": "Pending",
+      "basis": "Needs human labels on hard/ambiguous cases."
+    },
+    "H5": {
+      "status": "Inconclusive",
+      "basis": "No independently annotated reference topics or completed human rubric; only descriptive and agreement evidence exists."
+    }
+  }
+}

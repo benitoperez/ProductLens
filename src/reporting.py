@@ -103,9 +103,10 @@ def throughput_bars(res):
     vals = big["median_throughput"].tolist()
     err = [np.array(vals) - big["min_throughput"].values, big["max_throughput"].values - np.array(vals)]
     ax.barh([NAMES[k] for k in ks], vals, color=[COLORS[k] for k in ks], xerr=err, capsize=4, alpha=0.9)
-    for i, v in enumerate(vals):
-        ax.text(v * 1.15, i, f"{v:.2f} reviews/s", va="center", fontsize=10)
+    for i, (v, mx) in enumerate(zip(vals, big["max_throughput"].tolist())):
+        ax.text(max(v, mx) * 1.2, i, f"{v:.2f} reviews/s", va="center", fontsize=10, fontweight="bold")
     ax.set_xscale("log")
+    ax.set_xlim(right=max(big["max_throughput"]) * 6)
     ax.set_xlabel("Throughput (reviews per second, log scale; bars = median, whiskers = min-max)")
     ax.set_title(f"Throughput by pipeline (n = {int(big['sample_size'].iloc[0])} reviews, {int(big['trials'].max())} trials)")
     return _save(fig, "03_throughput")
