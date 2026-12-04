@@ -122,7 +122,10 @@ function renderHybrid() {
         <div><b id="hy-acc"></b><span>accuracy</span></div>
         <div><b id="hy-cost"></b><span>per 1,000 reviews</span></div>
       </div>
-      <input type="range" id="hy-range" min="0" max="${cur.length - 1}" step="1" value="${start}" aria-label="Share of reviews checked by Claude">
+      <div class="hy-track">
+        <input type="range" id="hy-range" min="0" max="${cur.length - 1}" step="1" value="${start}" aria-label="Share of reviews checked by Claude">
+        <button type="button" class="hy-mark" id="hy-mark" style="left:calc(8px + (100% - 16px) * ${start / (cur.length - 1)})" title="Jump back to the balance point"><i></i>Balance point</button>
+      </div>
       <div class="hy-ticks"><span>Fast model only</span><span>Claude only</span></div>
       <p id="hy-msg" class="hy-msg"></p>
     </div><div id="hy-chart" class="hy-chart"></div></div>
@@ -155,6 +158,7 @@ function renderHybrid() {
      xaxis: Object.assign({}, LAYOUT.xaxis, {title: "% of reviews checked by Claude", range: [-3, 103]}),
      yaxis: Object.assign({}, LAYOUT.yaxis, {title: "Accuracy (%)", range: [75, 103]})});
   $("hy-range").oninput = e => show(+e.target.value);
+  $("hy-mark").onclick = () => { $("hy-range").value = start; show(start); };
   show(start);
 }
 
