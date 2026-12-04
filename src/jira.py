@@ -96,16 +96,22 @@ def to_adf(text: str) -> dict:
     return {"type": "doc", "version": 1, "content": content}
 
 
+def build_fields(draft: dict, project: str = "KEY", issue_type: str = "Task") -> dict:
+    """The exact `fields` object sent to POST /rest/api/3/issue."""
+    fields = {"project": {"key": project}, "issuetype": {"name": issue_type},
+              "summary": draft["summary"], "description": to_adf(draft["description"]),
+              "labels": draft.get("labels", [])}
+    if draft.get("priority"):
+        fields["priority"] = {"name": draft["priority"]}
+    return fields
+
+
 def create_issue(draft: dict, cfg: JiraConfig, client: httpx.Client | None = None) -> dict:
     """POST /rest/api/3/issue. Retries once without priority if the project does not use that field."""
     if not cfg.ready:
         raise RuntimeError("Jira is not configured. Add JIRA_URL, JIRA_EMAIL, JIRA_API_TOKEN and JIRA_PROJECT_KEY "
                            "to .env.")
-    fields = {"project": {"key": cfg.project}, "issuetype": {"name": cfg.issue_type},
-              "summary": draft["summary"], "description": to_adf(draft["description"]),
-              "labels": draft.get("labels", [])}
-    if draft.get("priority"):
-        fields["priority"] = {"name": draft["priority"]}
+    fields = build_fields(draft, cfg.project, cfg.issue_type)
     http = client or httpx.Client(timeout=30.0)
     url = f"{cfg.url}/rest/api/3/issue"
     r = http.post(url, json={"fields": fields}, auth=(cfg.email, cfg.token))

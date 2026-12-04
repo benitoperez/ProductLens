@@ -187,6 +187,27 @@ div[data-baseweb="select"]>div, .stTextInput input, .stNumberInput input, .stTex
 .pl-top .s span{ font-size:1rem; color:var(--muted); margin-left:2px; }
 .pl-top .m{ color:#CBD5E1; font-size:.9rem; margin:8px 0 6px; }
 .pl-ticket-h{ font-weight:600; font-size:1rem; color:#F8FAFC; margin:2px 0 6px; }
+/* Jira issue preview */
+.pl-jira{ margin:14px 0 10px; border-radius:12px; overflow:hidden; background:#1D2125; border:1px solid #2C333A;
+  font-family:-apple-system,'Segoe UI',Inter,sans-serif; }
+.pl-jira .bar{ padding:8px 16px; background:#22272B; border-bottom:1px solid #2C333A; }
+.pl-jira .note{ font-size:.78rem; color:#FBBF24; }
+.pl-jira .grid{ display:grid; grid-template-columns:1fr 240px; }
+.pl-jira .main{ padding:18px 22px; color:#B6C2CF; font-size:.88rem; line-height:1.55; }
+.pl-jira .crumb{ font-size:.78rem; color:#8C9BAB; }
+.pl-jira .title{ font-size:1.35rem; font-weight:500; color:#DEE4EA; margin:6px 0 14px; }
+.pl-jira .lbl{ font-size:.8rem; font-weight:600; color:#DEE4EA; margin-bottom:6px; }
+.pl-jira .h{ font-weight:600; color:#DEE4EA; margin-top:10px; }
+.pl-jira .p{ margin:4px 0; }
+.pl-jira ul{ margin:4px 0 4px 18px; padding:0; } .pl-jira li{ margin:2px 0; }
+.pl-jira .side{ padding:18px 16px; border-left:1px solid #2C333A; }
+.pl-jira .f{ display:flex; flex-direction:column; gap:3px; margin-bottom:14px; font-size:.82rem; }
+.pl-jira .f span{ color:#8C9BAB; font-size:.75rem; }
+.pl-jira .f b{ font-weight:500; color:#DEE4EA; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.pl-jira .f b i{ width:8px; height:8px; border-radius:2px; display:inline-block; }
+.pl-jira .status{ width:fit-content; padding:1px 8px; border-radius:4px; background:#2C333A; font-size:.75rem; }
+.pl-jira em{ font-style:normal; font-size:.75rem; padding:1px 6px; border-radius:4px; background:#2C333A; }
+@media (max-width:900px){ .pl-jira .grid{ grid-template-columns:1fr; } .pl-jira .side{ border-left:0; border-top:1px solid #2C333A; } }
 </style>
 """
 

@@ -33,7 +33,8 @@ JIRA_PROJECT_KEY=KAN
 APIFY_TOKEN=...             # only needed for private datasets
 ```
 
-Tickets are only created when you click **Send to Jira** on a draft.
+Tickets are only created when you click **Send to Jira** on a draft. Without these settings the button becomes
+**Preview in Jira**, which shows the ticket as it would appear in Jira and the exact API request, without sending anything.
 
 Screenshots: `outputs/screenshots/` (captured from the running app). To take your own: `streamlit run app.py`, then
 use your browser's screenshot tool on each tab.

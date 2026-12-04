@@ -147,6 +147,35 @@ def quotes_for(theme: dict, by_id: pd.DataFrame, n: int = 3) -> list[str]:
     return [str(by_id.loc[f, "cleaned_feedback_text"]) for f in ev if f in by_id.index][:n]
 
 
+def jira_preview(summary: str, prio: str, desc: str, labels: list[str]) -> None:
+    """What the ticket would look like in Jira, and the exact API request. Shown when Jira is not connected."""
+    body = ""
+    for block in jira.to_adf(desc)["content"]:
+        if block["type"] == "paragraph":
+            txt = block["content"][0]["text"]
+            is_h = txt in ("Evidence", "What customers said", "Suggested next steps")
+            body += f'<div class="{"h" if is_h else "p"}">{esc(txt)}</div>'
+        else:
+            body += "<ul>" + "".join(f'<li>{esc(li["content"][0]["content"][0]["text"])}</li>'
+                                     for li in block["content"]) + "</ul>"
+    pc = {"Highest": "#F87171", "High": "#FB923C", "Medium": "#FBBF24", "Low": "#60A5FA", "Lowest": "#94A3B8"}[prio]
+    st.markdown(
+        '<div class="pl-jira"><div class="bar"><span class="note">Preview: Jira is not connected, so nothing was sent'
+        '</span></div><div class="grid"><div class="main"><div class="crumb">Project / New issue</div>'
+        f'<div class="title">{esc(summary)}</div><div class="lbl">Description</div>{body}</div>'
+        '<div class="side"><div class="f"><span>Status</span><b class="status">To Do</b></div>'
+        '<div class="f"><span>Type</span><b>Task</b></div>'
+        f'<div class="f"><span>Priority</span><b><i style="background:{pc}"></i>{esc(prio)}</b></div>'
+        '<div class="f"><span>Labels</span><b>' + " ".join(f'<em>{esc(x)}</em>' for x in labels) + '</b></div>'
+        '<div class="f"><span>Reporter</span><b>ProductLens</b></div></div></div></div>', unsafe_allow_html=True)
+    with st.expander("API request ProductLens sends to Jira"):
+        st.code("POST https://<your-site>.atlassian.net/rest/api/3/issue\nAuthorization: Basic <email:api-token>\n\n"
+                + json.dumps({"fields": jira.build_fields({"summary": summary, "description": desc, "priority": prio,
+                                                           "labels": labels})}, indent=2), language="http")
+    st.caption("To create real tickets, add JIRA_URL, JIRA_EMAIL, JIRA_API_TOKEN and JIRA_PROJECT_KEY to .env and "
+               "restart the app. The Preview button then becomes Send to Jira.")
+
+
 def ticket_editor(tid: str) -> None:
     """Editable draft of a Jira ticket. Nothing is sent until the user clicks Send."""
     d = SS.draft
@@ -159,16 +188,19 @@ def ticket_editor(tid: str) -> None:
     cfg = jira.config_from_env()
     full = f"{summary}\nPriority: {prio}\n\n{desc}"
     b1, b2, b3 = st.columns([1.3, 1, .6])
-    send = b1.button(f"Send to Jira ({cfg.project})" if cfg.ready else "Send to Jira", type="primary",
-                     disabled=not cfg.ready, key=f"tk_send_{tid}", width="stretch")
+    if cfg.ready:
+        send = b1.button(f"Send to Jira ({cfg.project})", type="primary", key=f"tk_send_{tid}", width="stretch")
+    else:
+        send = False
+        if b1.button("Preview in Jira", type="primary", key=f"tk_prev_{tid}", width="stretch"):
+            SS[f"prev_{tid}"] = not SS.get(f"prev_{tid}", False)
     b2.download_button("Download as text", full.encode("utf-8"), file_name="ticket.txt", key=f"tk_dl_{tid}",
                        width="stretch")
     if b3.button("Close", key=f"tk_close_{tid}", width="stretch"):
         SS.draft = None
         st.rerun()
-    if not cfg.ready:
-        st.caption("To send tickets straight to Jira, add JIRA_URL, JIRA_EMAIL, JIRA_API_TOKEN and JIRA_PROJECT_KEY "
-                   "to .env and restart the app. You can copy the text below in the meantime.")
+    if not cfg.ready and SS.get(f"prev_{tid}"):
+        jira_preview(summary, prio, desc, d.get("labels", []))
     with st.expander("Copy as plain text"):
         st.code(full, language=None)
     if send:

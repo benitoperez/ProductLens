@@ -355,10 +355,10 @@ function setupNav() {
   if (!v) return;
   const player = document.getElementById("player"), track = document.getElementById("track"),
     fill = document.getElementById("fill"), time = document.getElementById("time"), chapWrap = document.getElementById("chapters");
-  const CH = [["Intro", 0], ["Overview", 3.6], ["Product opportunities", 27], ["Feedback explorer", 55.5],
-    ["AI benchmark", 76], ["Research studio", 107], ["Run it yourself", 119.5]];
+  const CH = [["Intro", 0], ["Import reviews", 5.1], ["Analyze", 33.5], ["Priorities & Jira", 62.5],
+    ["Compare models", 105], ["Run it yourself", 121.7]];
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-  const dur = () => v.duration || 123.8;
+  const dur = () => v.duration || 126.3;
   const btns = CH.map(([label, t]) => {
     const b = document.createElement("button");
     b.innerHTML = `<span>${fmt(t)}</span>${label}`;
