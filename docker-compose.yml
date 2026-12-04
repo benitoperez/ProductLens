@@ -1,0 +1,39 @@
+# Run the ProductLens prototype locally:  docker compose up
+# Then open http://localhost:8501
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    # Uncomment on a machine with an NVIDIA GPU + NVIDIA Container Toolkit:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  ollama-pull:
+    # One-shot: downloads the local LLM (about 2.5 GB) the first time, then exits.
+    image: ollama/ollama:latest
+    depends_on: [ollama]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "sleep 3 && ollama pull ${PRODUCTLENS_OLLAMA_MODEL:-qwen3:4b}"]
+    restart: "no"
+
+  app:
+    build: .
+    depends_on: [ollama]
+    ports:
+      - "127.0.0.1:8501:8501"   # local only: the app can spend API credit
+    env_file:
+      - path: .env               # optional: ANTHROPIC_API_KEY=... for the Claude pipeline
+        required: false
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      PRODUCTLENS_OLLAMA_MODEL: ${PRODUCTLENS_OLLAMA_MODEL:-qwen3:4b}
+    volumes:
+      - hf-cache:/cache/huggingface
+
+volumes:
+  ollama:
+  hf-cache:

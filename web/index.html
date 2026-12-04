@@ -92,6 +92,47 @@
       </div>
     </div>
   </section>
+
+  <section id="demo" class="sec">
+    <h2>Try the prototype <span class="divider">|</span> 2-minute walkthrough</h2>
+    <p class="explain">A working prototype I built and use, recorded from the real app running locally. Jump to any part with the chapters below.</p>
+    <div class="glass player" id="player">
+      <div class="stage">
+        <video id="demo-video" src="assets/demo.mp4" poster="assets/demo-poster.jpg" preload="metadata" playsinline muted></video>
+        <button class="big-play" id="big-play" aria-label="Play walkthrough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      </div>
+      <div class="pbar">
+        <button class="ctl" id="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+        <div class="track" id="track" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="segs" id="segs"></div><div class="fill" id="fill"></div></div>
+        <span class="time" id="time">0:00 / 2:04</span>
+        <button class="ctl" id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+      <div class="chapters" id="chapters"></div>
+    </div>
+
+    <div class="grid2 run">
+      <div class="glass block">
+        <h3>Run it yourself with Docker</h3>
+        <p class="sub">One command starts the app and the local LLM. Needs Docker Desktop and about 10 GB of disk.</p>
+        <div class="code"><button class="copy" data-copy="cmds">Copy</button><pre id="cmds">git clone https://github.com/benitoperez/ProductLens.git
+cd ProductLens
+cp .env.example .env   # optional: add your Claude API key
+docker compose up --build</pre></div>
+        <p class="sub">Then open <b>localhost:8501</b>. Runs on your machine only, and Claude calls stay off until you allow them, with a $5 spend cap.</p>
+      </div>
+      <div class="glass block">
+        <h3>What's in the box</h3>
+        <ul>
+          <li>The full Streamlit app shown in the video, with all five tabs.</li>
+          <li>The 900-review research dataset and every saved benchmark result.</li>
+          <li>Specialized ML and local LLM pipelines that run offline.</li>
+          <li>Upload your own reviews as a CSV and get a ranked priority list.</li>
+          <li>Claude pipeline with your own API key, behind an explicit opt-in.</li>
+        </ul>
+        <a class="gh" id="gh-link" href="https://github.com/benitoperez/ProductLens" target="_blank" rel="noopener" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code on GitHub</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer><p id="footer-text">Read-only snapshot. The interactive app runs locally.</p></footer>

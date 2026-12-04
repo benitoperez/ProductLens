@@ -77,6 +77,22 @@ for practical significance. Full write-up: [`outputs/reports/EXPERIMENT_REPORT.m
 Charts: `outputs/charts/`. Full analysis: `outputs/reports/EXPERIMENT_REPORT.md`.
 <!-- FINDINGS:END -->
 
+## Quick start with Docker
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) and about 10 GB free disk.
+
+```bash
+git clone https://github.com/benitoperez/ProductLens.git
+cd ProductLens
+cp .env.example .env        # optional: add ANTHROPIC_API_KEY to enable the Claude pipeline
+docker compose up --build
+```
+
+Open http://localhost:8501. The first start downloads the local LLM (qwen3:4b, about 2.5 GB) and the specialized
+models on first use. The image is CPU-only, so the specialized and local models run slower than on a GPU; uncomment the
+`deploy` block in `docker-compose.yml` to give Ollama an NVIDIA GPU. The app is published on `127.0.0.1` only, and Claude
+calls stay off until you authorize them in Research Studio, with the $5 spend limit on by default.
+
 ## Setup
 
 Requirements: Python 3.11 or 3.12, ~8 GB free disk for models, optional NVIDIA GPU, [Ollama](https://ollama.com/download)

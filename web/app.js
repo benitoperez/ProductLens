@@ -348,3 +348,60 @@ function setupNav() {
   }), {rootMargin: "-45% 0px -50% 0px"});
   document.querySelectorAll("section.sec").forEach(s => io.observe(s));
 }
+
+// ---------- demo player ----------
+(() => {
+  const v = document.getElementById("demo-video");
+  if (!v) return;
+  const player = document.getElementById("player"), track = document.getElementById("track"),
+    fill = document.getElementById("fill"), time = document.getElementById("time"), chapWrap = document.getElementById("chapters");
+  const CH = [["Intro", 0], ["Overview", 3.6], ["Product opportunities", 27], ["Feedback explorer", 55.5],
+    ["AI benchmark", 76], ["Research studio", 107], ["Run it yourself", 119.5]];
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const dur = () => v.duration || 123.8;
+  const btns = CH.map(([label, t]) => {
+    const b = document.createElement("button");
+    b.innerHTML = `<span>${fmt(t)}</span>${label}`;
+    b.addEventListener("click", () => { v.currentTime = t; v.play(); });
+    chapWrap.appendChild(b);
+    return b;
+  });
+  const drawSegs = () => {
+    document.getElementById("segs").innerHTML = CH.slice(1).map(([, t]) => `<i style="left:${(t / dur()) * 100}%"></i>`).join("");
+  };
+  drawSegs(); v.addEventListener("loadedmetadata", drawSegs);
+  const toggle = () => (v.paused ? v.play() : v.pause());
+  document.getElementById("big-play").addEventListener("click", e => { e.stopPropagation(); v.play(); });
+  document.getElementById("pp").addEventListener("click", toggle);
+  v.addEventListener("click", toggle);
+  v.addEventListener("play", () => player.classList.add("playing"));
+  v.addEventListener("pause", () => player.classList.remove("playing"));
+  v.addEventListener("timeupdate", () => {
+    const t = v.currentTime, p = (t / dur()) * 100;
+    fill.style.width = p + "%"; track.setAttribute("aria-valuenow", Math.round(p));
+    time.textContent = `${fmt(t)} / ${fmt(dur())}`;
+    let k = 0; CH.forEach(([, s], i) => { if (t >= s - 0.05) k = i; });
+    btns.forEach((b, i) => b.classList.toggle("on", i === k && (t > 0 || !v.paused)));
+  });
+  const seekAt = x => { const r = track.getBoundingClientRect(); v.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * dur(); };
+  let drag = false;
+  track.addEventListener("pointerdown", e => { drag = true; track.setPointerCapture(e.pointerId); seekAt(e.clientX); });
+  track.addEventListener("pointermove", e => drag && seekAt(e.clientX));
+  track.addEventListener("pointerup", () => { drag = false; });
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") v.currentTime = Math.min(dur(), v.currentTime + 5);
+    if (e.key === "ArrowLeft") v.currentTime = Math.max(0, v.currentTime - 5);
+    if (e.key === " ") { e.preventDefault(); toggle(); }
+  });
+  document.getElementById("fs").addEventListener("click", () => {
+    const st = player.querySelector(".stage");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (st.requestFullscreen) st.requestFullscreen();
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  });
+  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+    const txt = document.getElementById(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(txt); b.textContent = "Copied"; } catch { b.textContent = "Select and copy"; }
+    setTimeout(() => (b.textContent = "Copy"), 1600);
+  }));
+})();
