@@ -29,6 +29,7 @@ class JiraConfig:
 
 
 def config_from_env() -> JiraConfig:
+    import src.config  # noqa: F401  (loads .env)
     return JiraConfig(url=os.getenv("JIRA_URL", "").rstrip("/"), email=os.getenv("JIRA_EMAIL", ""),
                       token=os.getenv("JIRA_API_TOKEN", ""), project=os.getenv("JIRA_PROJECT_KEY", ""),
                       issue_type=os.getenv("JIRA_ISSUE_TYPE", "Task"))
