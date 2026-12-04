@@ -1,5 +1,7 @@
 # ProductLens
 
+[![Docker build](https://github.com/benitoperez/ProductLens/actions/workflows/docker.yml/badge.svg)](https://github.com/benitoperez/ProductLens/actions/workflows/docker.yml)
+
 **AI product intelligence and model benchmarking.** ProductLens turns public customer reviews into ranked,
 evidence-backed product opportunities, and uses that real workload to measure the practical trade-offs between three AI
 architectures: specialized ML models, a small local LLM, and a frontier hosted LLM.

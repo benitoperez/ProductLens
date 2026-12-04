@@ -1,0 +1,49 @@
+name: Docker build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet
+
+      - name: Build the app image
+        run: docker build -t productlens:ci .
+
+      - name: Start the app and wait until it is healthy
+        run: |
+          docker run -d --name pl -p 127.0.0.1:8501:8501 productlens:ci
+          for i in $(seq 1 60); do
+            if curl -fs http://127.0.0.1:8501/_stcore/health; then echo " healthy"; exit 0; fi
+            sleep 2
+          done
+          docker logs pl; exit 1
+
+      - name: Render every tab headlessly (no API key, no local LLM)
+        run: |
+          docker exec pl python -c "
+          from streamlit.testing.v1 import AppTest
+          at = AppTest.from_file('app.py', default_timeout=300).run()
+          errs = [e.message for e in at.exception]
+          assert not errs, errs
+          assert len(at.tabs) == 5, len(at.tabs)
+          print('app rendered', len(at.tabs), 'tabs with no errors')"
+
+      - name: Run the unit tests inside the image
+        run: docker exec pl python -m pytest tests -q -p no:cacheprovider
+
+      - name: Container logs
+        if: always()
+        run: docker logs pl || true
