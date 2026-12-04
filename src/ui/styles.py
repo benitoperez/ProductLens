@@ -52,7 +52,7 @@ small, .muted{ color:var(--muted); }
 .stTabs [data-baseweb="tab"]:hover, .stTabs [data-testid="stTab"]:hover{ color:#F1F5F9; background:rgba(255,255,255,.05); }
 .stTabs [aria-selected="true"]{ border-bottom:none !important; color:#F8FAFC !important;
   background:linear-gradient(180deg, rgba(56,189,248,.22), rgba(56,189,248,.08)) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 0 18px rgba(56,189,248,.18); }
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18); }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"]{ display:none; }
 .stTabs [role="tablist"]{ border-bottom:none !important; display:flex; align-items:center; }
 .stTabs [data-testid="stTab"]{ display:flex; align-items:center; cursor:pointer; border:none !important; }
@@ -71,7 +71,7 @@ small, .muted{ color:var(--muted); }
   border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:16px 18px; min-height:96px;
   backdrop-filter:blur(22px) saturate(150%); box-shadow:inset 0 1px 0 rgba(255,255,255,.07); }
 .pl-kpi .lbl{ font-size:.8rem; color:var(--muted); font-weight:500; }
-.pl-kpi .val{ font-size:1.65rem; font-weight:650; color:#F8FAFC; margin-top:2px; font-variant-numeric:tabular-nums;
+.pl-kpi .val{ font-size:1.65rem; font-weight:600; color:#F8FAFC; margin-top:2px; font-variant-numeric:tabular-nums;
   letter-spacing:-.01em; }
 .pl-kpi .sub{ font-size:.78rem; color:var(--faint); margin-top:2px; }
 .pl-kpi .accent{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:8px;
@@ -110,7 +110,7 @@ small, .muted{ color:var(--muted); }
 .pl-verdict{ padding:18px; border-radius:18px; border:1px solid rgba(255,255,255,.08); height:100%;
   background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); backdrop-filter:blur(22px); }
 .pl-verdict .k{ font-size:.8rem; color:var(--muted); }
-.pl-verdict .w{ font-size:1.2rem; font-weight:650; margin-top:4px; }
+.pl-verdict .w{ font-size:1.2rem; font-weight:600; margin-top:4px; }
 .pl-verdict .m{ font-size:1.9rem; font-weight:600; color:#F8FAFC; margin-top:6px; font-variant-numeric:tabular-nums; }
 .pl-verdict .e{ font-size:.82rem; color:#CBD5E1; margin-top:6px; line-height:1.45; }
 @media (max-width: 900px){ .pl-steps{ grid-template-columns:1fr; } }
@@ -146,6 +146,47 @@ small, .muted{ color:var(--muted); }
 [data-testid="stMetric"]{ background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:12px 14px; }
 div[data-baseweb="select"]>div, .stTextInput input, .stNumberInput input, .stTextArea textarea{
   background:rgba(15,23,42,.7) !important; border-color:var(--border-strong) !important; }
+
+/* ---- website match: logo-blue primary actions, calmer surfaces ---- */
+[data-testid="stToolbar"] [data-testid="stAppDeployButton"], .stAppDeployButton{ display:none !important; }
+.stButton>button[kind="primary"], .stDownloadButton>button[kind="primary"], .stLinkButton>a{
+  background:linear-gradient(135deg,#6a9de0 0%,#2f60bc 38%,#1649b0 62%,#011c6f 100%) !important;
+  border:1px solid rgba(186,215,247,.45) !important; color:#fff !important; font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3); }
+.stButton>button[kind="primary"]:hover{ filter:brightness(1.1); }
+.stButton>button[kind="primary"]:disabled{ filter:grayscale(.7) brightness(.7); box-shadow:none; }
+.stTabs [aria-selected="true"]{ background:linear-gradient(135deg,rgba(106,157,224,.35),rgba(22,73,176,.35)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18) !important; }
+.pl-lead{ color:#E6E9EF; font-size:1rem; line-height:1.6; max-width:860px; margin:6px 0 18px; }
+.pl-label{ font-size:.9rem; font-weight:600; color:#F1F5F9; margin:14px 0 6px; }
+.pl-side-brand{ display:flex; gap:10px; align-items:center; margin:0 0 14px; }
+.pl-side-brand .t{ font-weight:600; font-size:1.1rem; color:#F8FAFC; }
+.pl-side-brand .s{ font-size:.78rem; color:var(--muted); }
+.pl-side-h{ font-size:.84rem; font-weight:500; color:var(--muted); margin:24px 0 8px; }
+.pl-conn{ display:flex; align-items:center; gap:8px; font-size:.86rem; color:#E2E8F0; padding:5px 0; }
+.pl-conn .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
+.pl-conn .dot.on{ background:#34D399; }
+.pl-conn .dot.off{ background:#475569; }
+.pl-conn .v{ margin-left:auto; color:var(--muted); font-size:.8rem; }
+.pl-mode{ height:100%; padding:16px 18px; border-radius:18px; border:1px solid rgba(255,255,255,.08);
+  border-top:2px solid var(--c); background:rgba(14,18,30,.58); backdrop-filter:blur(22px); }
+.pl-mode .n{ font-weight:600; font-size:1.05rem; color:#F8FAFC; }
+.pl-mode .d{ color:#CBD5E1; font-size:.84rem; line-height:1.5; margin-top:6px; min-height:84px; }
+.pl-mode .f{ color:#E2E8F0; font-size:.84rem; line-height:1.7; margin-top:10px; padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.07); }
+.pl-mode .f b{ color:#fff; }
+.pl-mode .st{ margin-top:10px; font-size:.78rem; font-weight:600; }
+.pl-mode .st.ok{ color:#34D399; } .pl-mode .st.no{ color:#FBBF24; }
+.pl-top{ position:relative; padding:22px 24px; border-radius:20px; margin:0 0 12px;
+  background:linear-gradient(180deg,rgba(22,73,176,.22),rgba(14,18,30,.6)); border:1px solid rgba(106,157,224,.45);
+  backdrop-filter:blur(22px); }
+.pl-top .k{ font-size:.88rem; font-weight:500; color:#93C5FD; }
+.pl-top .row{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-top:6px; }
+.pl-top .n{ font-size:1.6rem; font-weight:600; color:#fff; letter-spacing:-.01em; }
+.pl-top .s{ font-size:2.6rem; font-weight:600; color:#fff; line-height:1; font-variant-numeric:tabular-nums; }
+.pl-top .s span{ font-size:1rem; color:var(--muted); margin-left:2px; }
+.pl-top .m{ color:#CBD5E1; font-size:.9rem; margin:8px 0 6px; }
+.pl-ticket-h{ font-weight:600; font-size:1rem; color:#F8FAFC; margin:2px 0 6px; }
 </style>
 """
 
@@ -194,6 +235,11 @@ def badge(text: str, kind: str = "real") -> str:
 def section(title: str, sub: str = "") -> None:
     st.markdown(f'<div class="pl-section">{esc(title)}</div>' +
                 (f'<div class="pl-section-sub">{esc(sub)}</div>' if sub else ""), unsafe_allow_html=True)
+
+
+def lead(text: str) -> None:
+    """One plain sentence or two at the top of a tab: what it is for."""
+    st.markdown(f'<div class="pl-lead">{text}</div>', unsafe_allow_html=True)
 
 
 def intro(question: str, answer: str, how: str = "") -> None:

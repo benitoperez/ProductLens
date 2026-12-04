@@ -87,7 +87,7 @@ def load_results(choice: str) -> dict[str, dict]:
         return res
     d = analysis_dir(choice)
     out = {}
-    for k in ("A", "B", "C"):
+    for k in ("A", "B", "C", "H"):
         pf, tf = d / f"{k}_predictions.csv", d / f"{k}_themes.json"
         if pf.exists():
             p = pd.read_csv(pf, dtype={"feedback_id": str})
@@ -98,8 +98,18 @@ def load_results(choice: str) -> dict[str, dict]:
     return out
 
 
+def save_result(choice: str, key: str, res: dict, stages: dict) -> dict:
+    d = analysis_dir(choice)
+    d.mkdir(parents=True, exist_ok=True)
+    preds = res["predictions"].merge(res["assignments"], on="feedback_id", how="left")
+    write_csv(d / f"{key}_predictions.csv", preds)
+    write_json(d / f"{key}_themes.json", {"themes": res["themes"], "meta": res["theme_meta"],
+                                          "timings": stages, "usage": res["ledger"].as_dict()})
+    return {"timings": stages, "usage": res["ledger"].as_dict()}
+
+
 def analyze(choice: str, df: pd.DataFrame, key: str, log, **kw) -> dict:
-    """Run one pipeline on a non-research dataset (uploaded or synthetic) and persist the outputs."""
+    """Run one pipeline on an imported dataset and persist the outputs."""
     from src.benchmarking import make_pipeline
 
     p = make_pipeline(key, **kw)
@@ -109,12 +119,17 @@ def analyze(choice: str, df: pd.DataFrame, key: str, log, **kw) -> dict:
     p.load()
     timer = StageTimer()
     res = p.run(df.reset_index(drop=True), timer, log)
-    d = analysis_dir(choice)
-    d.mkdir(parents=True, exist_ok=True)
-    write_csv(d / f"{key}_predictions.csv", res["predictions"].merge(res["assignments"], on="feedback_id", how="left"))
-    write_json(d / f"{key}_themes.json", {"themes": res["themes"], "meta": res["theme_meta"],
-                                          "timings": timer.stages, "usage": res["ledger"].as_dict()})
-    return {"timings": timer.stages, "usage": res["ledger"].as_dict()}
+    return save_result(choice, key, res, timer.stages)
+
+
+def analyze_balanced(choice: str, df: pd.DataFrame, claude_llm, threshold: float, log) -> dict:
+    from src.balanced import run_balanced
+
+    ok, why = claude_llm.available()
+    if not ok:
+        raise RuntimeError(why)
+    res = run_balanced(df, claude_llm, threshold, log)
+    return save_result(choice, "H", res, res["timings"])
 
 
 def files_signature() -> str:

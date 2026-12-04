@@ -70,7 +70,7 @@ class ClaudeLLM:
 
     def available(self) -> tuple[bool, str]:
         if not self.api_key:
-            return False, "ANTHROPIC_API_KEY not set (enter it in Research Studio or .env)."
+            return False, "ANTHROPIC_API_KEY not set (enter it in the Analyze tab or .env)."
         if not self.authorized:
             return False, "Hosted inference not yet authorized for this session."
         return True, "ok"

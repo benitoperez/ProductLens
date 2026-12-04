@@ -10,13 +10,30 @@ architectures: specialized ML models, a small local LLM, and a frontier hosted L
 
 ## What the app does
 
-| Section | What you can do |
+Import customer reviews, analyze them with the model that fits your budget, and get a ranked list of what to fix,
+ready to send to Jira.
+
+| Tab | What you can do |
 |---|---|
-| **Research Studio** | Load the research dataset (900 real Google Play reviews: Cal AI, Snapchat, ESPN Fantasy), refresh collection, upload your own CSV (auto column detection + manual mapping), check model/hardware/API status, configure pricing and the spend guard, launch quick or full benchmarks |
-| **Overview** | Sentiment distribution, sentiment by app and theme, theme frequency, weekly trends, with filters for app, source, sentiment, date and pipeline |
-| **Feedback Explorer** | Search and filter every review alongside each pipeline's sentiment and theme, the RoBERTa score and your human label; disagreement filter; CSV export. **Human labeling mode** shows one review at a time with all predictions and star ratings hidden |
-| **Product Opportunities** | Per-app Opportunity Signal Score (frequency 50%, negativity 35%, recency 15%; adjustable), verbatim evidence, supporting ids, keywords, validation steps, **weighting sensitivity analysis** across five scenarios, side-by-side pipeline comparison, optional Claude "hybrid" interpretation of statistical clusters |
-| **AI Benchmark Lab** | Accuracy with 95% Wilson CIs, macro F1, confusion matrices, exact McNemar tests (Holm), bootstrap CIs, agreement, disagreement explorer, latency/throughput/scalability, API and electricity cost, memory, reliability, hypothesis status, app-level breakdowns, run history and exports |
+| **1. Import reviews** | Upload a CSV, load an [Apify](https://apify.com) dataset (output of any scraper: Instagram comments, App Store, Trustpilot, Google Maps, ...), fetch the newest reviews for any Google Play app, or use the 900-review sample. Columns are matched automatically and can be corrected |
+| **2. Analyze** | Pick a mode: **Specialized model** (fastest, nearly free), **Local LLM** (nothing leaves your computer), **Claude** (most accurate) or **Balanced** (specialized model first, Claude re-checks only the reviews it is unsure about). Each mode shows its measured accuracy, cost and speed. Claude calls need an API key, explicit consent and a spend limit |
+| **3. Priorities** | Issues ranked by a 0 to 100 priority score (how common, how negative, how recent; weights adjustable), real review quotes behind each, and a **Draft Jira ticket** button: edit the draft, then send it to Jira, download it or copy it |
+| **All reviews** | Every review with each model's sentiment and issue; disagreement filter; CSV export; hand-labeling mode for accuracy testing |
+| **Compare models** | The benchmark: accuracy against 30 hand-labeled reviews with confidence intervals and significance tests, speed, cost, the Balanced cost/accuracy slider, hypotheses and run history |
+
+### Jira and Apify setup (optional)
+
+Add to `.env` (never committed):
+
+```
+JIRA_URL=https://yoursite.atlassian.net
+JIRA_EMAIL=you@example.com
+JIRA_API_TOKEN=...          # https://id.atlassian.com/manage-profile/security/api-tokens
+JIRA_PROJECT_KEY=KAN
+APIFY_TOKEN=...             # only needed for private datasets
+```
+
+Tickets are only created when you click **Send to Jira** on a draft.
 
 Screenshots: `outputs/screenshots/` (captured from the running app). To take your own: `streamlit run app.py`, then
 use your browser's screenshot tool on each tab.
