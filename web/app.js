@@ -83,11 +83,15 @@ function renderFindings() {
   const h4 = D.h4 || {}, ha = h4.accuracy || {};
   const byK = Object.fromEntries(big.map(r => [r.pipeline, r]));
   const x = (a, b) => byK[a] && byK[b] ? Math.round(byK[a].median_throughput / byK[b].median_throughput) : null;
-  let k = `<div class="tt">Key takeaway</div><p class="takeaway-p">`;
-  if (ov.C && isNum(ha.C) && byK.A && byK.C) {
-    k += `Claude was the only model that read nuance reliably: ${pct(ha.C)} on the ${h4.n} trickiest reviews, versus ${pct(ha.A)} for the specialized model and ${pct(ha.B)} for the local LLM.
-      But the specialized model was the surprise, about ${x("A", "C")}x faster than Claude at almost no cost, while the local LLM I expected to be quick was the slowest by far.
-      <span class="thesis">The right AI isn't just the most powerful model. It's the one that best fits your objective and constraints, whether that means paying for nuance or prioritizing speed and cost.</span>`;
+  const bal = (D.hybrid || {}).balanced_example;
+  let k = `<div class="tt">Key takeaway: model routing</div><p class="takeaway-p">`;
+  if (ov.C && ov.A && ov.B && bal && isNum(bal.full_c_usd_per_1k) && byK.A && byK.B) {
+    const share = Math.round(100 * bal.share_escalated), costPart = Math.round(100 * bal.usd_per_1k / bal.full_c_usd_per_1k);
+    k += `The best result didn't come from picking one model. It came from routing between them. The specialized model labels every review,
+      and only the ~${share}% it is least sure about go to Claude. That matched Claude's accuracy (${pct(bal.accuracy)} on the ${bal.n} hand-labeled reviews)
+      at about ${costPart}% of Claude's cost. The small local LLM I expected to be a cheap middle ground was the weakest option:
+      ${pct(ov.B.accuracy)} accurate versus ${pct(ov.A.accuracy)} for the specialized model, and about ${x("A", "B")}x slower.
+      <span class="thesis">You don't need a frontier LLM for every request, only for the ones a cheaper model can't handle confidently.</span>`;
   } else k += PENDING;
   $("takeaway").innerHTML = k + `</p>`;
 
@@ -225,8 +229,8 @@ function renderOpps() {
 /* ---------- benchmark ---------- */
 const LAYOUT = {
   paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", margin: {l: 48, r: 12, t: 8, b: 44},
-  font: {family: "Inter, system-ui, sans-serif", color: "#AEB6C4", size: 12}, showlegend: false,
-  xaxis: {gridcolor: "rgba(255,255,255,.06)", zeroline: false}, yaxis: {gridcolor: "rgba(255,255,255,.06)", zeroline: false},
+  font: {family: "Roboto, system-ui, sans-serif", color: "#525252", size: 12}, showlegend: false,
+  xaxis: {gridcolor: "rgba(0,0,0,.07)", zeroline: false}, yaxis: {gridcolor: "rgba(0,0,0,.07)", zeroline: false},
 };
 const CFG = {displayModeBar: false, responsive: true};
 function plot(id, data, layout) {
@@ -242,7 +246,7 @@ function renderBenchmark() {
     plot("ch-acc", [{type: "bar", x: ks.map(pipeName), y: ks.map(k => 100 * ov[k].accuracy),
       marker: {color: ks.map(k => P[k].color + "B3"), line: {color: ks.map(k => P[k].color), width: 1}},
       error_y: {type: "data", symmetric: false, array: ks.map(k => 100 * (ov[k].ci_high - ov[k].accuracy)),
-        arrayminus: ks.map(k => 100 * (ov[k].accuracy - ov[k].ci_low)), color: "#E6E9EF", thickness: 1.2, width: 6},
+        arrayminus: ks.map(k => 100 * (ov[k].accuracy - ov[k].ci_low)), color: "#404040", thickness: 1.2, width: 6},
       text: ks.map(k => (100 * ov[k].accuracy).toFixed(0) + "%"), textposition: "inside", insidetextanchor: "start", textfont: {color: "#FFFFFF", size: 14},
       hovertemplate: "%{x}: %{y:.0f}%<extra></extra>"}],
       {margin: {l: 52, r: 12, t: 8, b: 84},
