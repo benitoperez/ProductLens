@@ -87,7 +87,7 @@ function renderFindings() {
   let k = `<div class="tt">Key takeaway: model routing</div><p class="takeaway-p">`;
   if (ov.C && ov.A && ov.B && bal && isNum(bal.full_c_usd_per_1k) && byK.A && byK.B) {
     const share = Math.round(100 * bal.share_escalated), costPart = Math.round(100 * bal.usd_per_1k / bal.full_c_usd_per_1k);
-    k += `The best result didn't come from picking one model. It came from routing between them. The specialized model labels every review,
+    k += `<b>Model routing seems like the best approach.</b> Instead of picking one model, the specialized model labels every review,
       and only the ~${share}% it is least sure about go to Claude. That matched Claude's accuracy (${pct(bal.accuracy)} on the ${bal.n} hand-labeled reviews)
       at about ${costPart}% of Claude's cost. The small local LLM I expected to be a cheap middle ground was the weakest option:
       ${pct(ov.B.accuracy)} accurate versus ${pct(ov.A.accuracy)} for the specialized model, and about ${x("A", "B")}x slower.
