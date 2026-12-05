@@ -310,7 +310,7 @@ function renderBenchmark() {
       const pts = v => (v > 0 ? "+" : "") + (100 * v).toFixed(0);
       const onlyW = aWins ? s.a_only_correct : s.b_only_correct, onlyL = aWins ? s.b_only_correct : s.a_only_correct;
       return `<tr><td>${pipeName(s.a)} vs ${pipeName(s.b)}</td>
-      <td><span class="chip"><i style="background:${P[w].color}"></i>${esc(pipeName(w))}</span></td>
+      <td><span class="chip"><img src="${LOGO[w]}" alt="" width="16" height="16">${esc(pipeName(w))}</span></td>
       <td class="nw"><b>+${(100 * (ovA[w].accuracy - ovA[l].accuracy)).toFixed(0)} pts</b><div class="dim">${pct(ovA[w].accuracy)} vs ${pct(ovA[l].accuracy)}</div></td>
       <td class="nw">${lo !== null ? pts(lo) + " to " + pts(hi) + " pts" : PENDING}</td>
       <td><b>${s.discordant}</b><div class="dim">${esc(pipeName(w))} ${onlyW}, ${esc(pipeName(l))} ${onlyL}</div></td>

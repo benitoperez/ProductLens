@@ -361,3 +361,4 @@ blockquote{color:#404040}
 .hy-mark{color:#2f60bc;font-family:Roboto,system-ui,sans-serif}.hy-mark i{background:#2f60bc}
 .hy-mark:hover,.hy-mark:focus-visible{color:#011c6f}.hy-mark:hover i{background:#011c6f}
 .big-play{color:#fff}
+.chip img{width:16px;height:16px;flex:none;display:block}
